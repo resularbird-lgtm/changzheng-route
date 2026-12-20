@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" class="v7-svg">
+  <title>遵义十二天大休整恢复曲线</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .place { font-size: 20px; fill: #2c261f; font-weight: 700; }
+      .place-r { font-size: 22px; fill: #c31b1b; font-weight: 700; }
+      .place-b { font-size: 19px; fill: #2b4c7e; font-weight: 700; }
+      .place-g { font-size: 19px; fill: #8a6017; font-weight: 700; }
+      .tag { font-size: 15px; fill: #6e675c; font-weight: 600; }
+      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }
+      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.42; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f6f1e6"/>
+  <path class="contour" d="M-20,88 C170,56 300,136 490,96 C695,56 820,118 980,84"/>
+  <path class="contour" d="M-20,456 C190,418 340,492 560,446 C745,412 855,478 980,442"/>
+  <path class="contour" d="M130,-10 C160,150 96,340 165,550" opacity="0.45"/>
+  <path class="contour" d="M800,-10 C768,160 842,360 775,550" opacity="0.45"/>
+
+  <!-- Timeline axis -->
+  <line x1="115" y1="415" x2="845" y2="415" stroke="#c8bc9f" stroke-width="3"/>
+  <text x="150" y="452" text-anchor="middle" class="sans tag">1.7 进驻遵义</text>
+  <text x="800" y="452" text-anchor="middle" class="sans tag">1.19 挥师北上</text>
+
+  <!-- Rising morale / strength curve -->
+  <path data-step="1" data-anim="draw" d="M145,355 C320,340 480,235 805,135" fill="none" stroke="#c31b1b" stroke-width="8" stroke-linecap="round" pathLength="1" marker-end="url(#arr-red)"/>
+
+  <!-- 3 milestone markers along curve -->
+  <g data-step="1" data-anim="fade">
+    <circle cx="240" cy="336" r="10" fill="#c31b1b"/>
+    <text x="240" y="298" text-anchor="middle" class="serif place">盐足粮饱</text>
+  </g>
+  <g data-step="2" data-anim="fade">
+    <circle cx="495" cy="242" r="10" fill="#c31b1b"/>
+    <text x="495" y="202" text-anchor="middle" class="serif place-r">换上新棉衣</text>
+  </g>
+  <g data-step="3" data-anim="fade">
+    <circle cx="748" cy="154" r="12" fill="#c31b1b"/>
+    <text x="748" y="114" text-anchor="middle" class="serif place-r" font-size="25">扩红数千 · 休整12天</text>
+  </g>
+
+</svg>

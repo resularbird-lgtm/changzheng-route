@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" class="v8-svg">
+  <title>兵棋推演③：飞夺泸定桥十三根铁索</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <marker id="arr-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#4b6b4d"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .place { font-size: 18px; fill: #2c261f; font-weight: 700; }
+      .place-r { font-size: 20px; fill: #c31b1b; font-weight: 700; }
+      .place-b { font-size: 18px; fill: #2b4c7e; font-weight: 700; }
+      .place-g { font-size: 18px; fill: #8a6017; font-weight: 700; }
+      .tag { font-size: 13.5px; fill: #6e675c; font-weight: 600; }
+      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }
+      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.42; }
+      .river-accent { fill: none; stroke: #4a6b7c; stroke-width: 2; stroke-dasharray: 7 5; opacity: 0.55; }
+      .past-track { fill: none; stroke: #9e9382; stroke-width: 4.2; stroke-dasharray: 6 5; opacity: 0.56; stroke-linecap: round; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f6f1e6"/>
+  <path class="contour" d="M-20,96 C180,62 320,140 520,100 C720,60 830,122 980,88"/>
+  <path class="contour" d="M-20,462 C200,425 350,498 570,452 C755,418 865,482 980,446"/>
+  <!-- River Gorge Below -->
+  <rect x="150" y="330" width="660" height="210" fill="rgba(95,127,145,0.28)"/>
+  <path d="M160,395 Q280,368 400,395 T640,395 T800,395" fill="none" stroke="#4a6b7c" stroke-width="3" opacity="0.5"/>
+  <path d="M160,448 Q280,420 400,448 T640,448 T800,448" fill="none" stroke="#4a6b7c" stroke-width="3" opacity="0.45"/>
+
+  <!-- Stone Bridge Piers -->
+  <rect x="0" y="200" width="175" height="340" fill="#d9cfb8" stroke="#6e675c" stroke-width="2"/>
+  <rect x="785" y="200" width="175" height="340" fill="#d9cfb8" stroke="#6e675c" stroke-width="2"/>
+  <text x="86" y="492" text-anchor="middle" class="serif place">西岸出发</text>
+  <text x="872" y="492" text-anchor="middle" class="serif place-r">东岸桥头堡</text>
+
+  <!-- 13 Bare Iron Chains Spanning Gorge -->
+  <path d="M170,225 Q480,262 790,225" fill="none" stroke="#2c261f" stroke-width="3.2"/>
+  <path d="M170,248 Q480,286 790,248" fill="none" stroke="#2c261f" stroke-width="3.2"/>
+  <path d="M170,272 Q480,310 790,272" fill="none" stroke="#2c261f" stroke-width="4.2"/>
+  <path d="M170,290 Q480,328 790,290" fill="none" stroke="#2c261f" stroke-width="4.2"/>
+  <path d="M170,308 Q480,346 790,308" fill="none" stroke="#2c261f" stroke-width="4.2"/>
+  <text x="480" y="96" text-anchor="middle" class="serif place-r" font-size="28">十三根光铁索 · 边铺木板边冲锋</text>
+  <text x="480" y="132" text-anchor="middle" class="sans tag">廖大珠二十二勇士背大刀冲过烈火桥头堡</text>
+
+</svg>

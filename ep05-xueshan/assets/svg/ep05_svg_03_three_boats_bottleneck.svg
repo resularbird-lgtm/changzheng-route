@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" class="v8-svg">
+  <title>兵棋推演①：安顺场三条小船算术死局</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <marker id="arr-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#4b6b4d"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .place { font-size: 18px; fill: #2c261f; font-weight: 700; }
+      .place-r { font-size: 20px; fill: #c31b1b; font-weight: 700; }
+      .place-b { font-size: 18px; fill: #2b4c7e; font-weight: 700; }
+      .place-g { font-size: 18px; fill: #8a6017; font-weight: 700; }
+      .tag { font-size: 13.5px; fill: #6e675c; font-weight: 600; }
+      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }
+      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.42; }
+      .river-accent { fill: none; stroke: #4a6b7c; stroke-width: 2; stroke-dasharray: 7 5; opacity: 0.55; }
+      .past-track { fill: none; stroke: #9e9382; stroke-width: 4.2; stroke-dasharray: 6 5; opacity: 0.56; stroke-linecap: round; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f6f1e6"/>
+  <path class="contour" d="M-20,96 C180,62 320,140 520,100 C720,60 830,122 980,88"/>
+  <path class="contour" d="M-20,462 C200,425 350,498 570,452 C755,418 865,482 980,446"/>
+  <!-- Roaring Dadu River horizontally across middle -->
+  <path d="M-20,255 C240,215 680,295 980,245" fill="none" stroke="#5c7d8e" stroke-width="118" opacity="0.34"/>
+  <path d="M20,255 C240,225 680,285 940,248" fill="none" stroke="#4a6b7c" stroke-width="2.2" stroke-dasharray="10 8" opacity="0.55"/>
+  <text x="905" y="182" text-anchor="end" class="serif place-b">大渡河 · 安顺场激流（无法架桥）</text>
+
+  <!-- South Bank Waiting Zone & North Bank Landing -->
+  <rect x="44" y="346" width="872" height="148" rx="10" fill="rgba(235,225,204,0.72)" stroke="#c8bc9f" stroke-width="1.6"/>
+  <text x="72" y="378" class="serif place">南岸滞留：中央红军两万余人 ＋ 骡马辎重</text>
+  <text x="72" y="476" class="sans place-b">后方国民党追兵：预计 3–4 天压境！</text>
+
+  <!-- Big Math Equation Top -->
+  <g data-step="1" data-anim="fade">
+    <rect x="48" y="36" width="864" height="104" rx="10" fill="#fbf7ef" stroke="#c31b1b" stroke-width="2.2"/>
+    <text x="190" y="96" text-anchor="middle" class="serif place-r" font-size="34">仅 3 条小船</text>
+    <text x="330" y="94" text-anchor="middle" class="serif place" font-size="26">×</text>
+    <text x="480" y="96" text-anchor="middle" class="serif place" font-size="30">40分钟 / 往返</text>
+    <text x="640" y="94" text-anchor="middle" class="serif place" font-size="26">＝</text>
+    <text x="790" y="96" text-anchor="middle" class="serif place-r" font-size="34">需 30+ 天！</text>
+  </g>
+
+</svg>

@@ -1,0 +1,2348 @@
+{
+  "schema_version": "v8.1-watercolor-wargame",
+  "meta": {
+    "project": "地图里的长征",
+    "episode": "EP05_彝海结盟泸定桥与雪山草地",
+    "title": "第五站：彝海结盟、泸定桥与雪山草地",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "plate_count": 28,
+    "wargame_plate_count": 5,
+    "chapter_count": 9,
+    "line_count": 48,
+    "spoken_chars_total": 3206,
+    "evidence_count": 41,
+    "evidence_breakdown": {
+      "photo": 6,
+      "portrait": 14,
+      "doc_quote": 13,
+      "video_clip": 5,
+      "cipher_compare": 3
+    },
+    "crossing_steps": [
+      "① 避盆地入凉山",
+      "② 彝海歃血结盟",
+      "③ 安顺场十七勇士",
+      "④ 飞夺泸定铁索",
+      "⑤ 翻越夹金雪山",
+      "⑥ 会师草地腊子口"
+    ]
+  },
+  "timing_config": {
+    "mode": "estimate",
+    "speech_rate": 4.3,
+    "line_base_sec": 0.65,
+    "line_gap_sec": 0.3,
+    "chapter_extra_gap_sec": 0.45,
+    "outro_hold_sec": 2.0,
+    "align_file": null
+  },
+  "style_tokens": {
+    "paper": "#f6f1e6",
+    "cream": "#fbf7ef",
+    "ink": "#2c261f",
+    "red": "#c31b1b",
+    "gold": "#b0893e",
+    "kmt_blue": "#2b4c7e",
+    "photo_grade_css": "saturate(0.76) sepia(0.16) contrast(0.98)"
+  },
+  "chapters": [
+    {
+      "id": "ch01",
+      "name": "川西边缘",
+      "plate_count": 2,
+      "plate_ids": [
+        "P01",
+        "P02"
+      ]
+    },
+    {
+      "id": "ch02",
+      "name": "彝海结盟",
+      "plate_count": 3,
+      "plate_ids": [
+        "P03",
+        "P04",
+        "P05"
+      ]
+    },
+    {
+      "id": "ch03",
+      "name": "强渡大渡河",
+      "plate_count": 4,
+      "plate_ids": [
+        "P06",
+        "P07",
+        "P08",
+        "P09"
+      ]
+    },
+    {
+      "id": "ch04",
+      "name": "飞夺泸定桥",
+      "plate_count": 4,
+      "plate_ids": [
+        "P10",
+        "P11",
+        "P12",
+        "P13"
+      ]
+    },
+    {
+      "id": "ch05",
+      "name": "翻越夹金山",
+      "plate_count": 3,
+      "plate_ids": [
+        "P14",
+        "P15",
+        "P16"
+      ]
+    },
+    {
+      "id": "ch06",
+      "name": "懋功会师",
+      "plate_count": 2,
+      "plate_ids": [
+        "P17",
+        "P18"
+      ]
+    },
+    {
+      "id": "ch07",
+      "name": "死亡草地",
+      "plate_count": 4,
+      "plate_ids": [
+        "P19",
+        "P20",
+        "P21",
+        "P22"
+      ]
+    },
+    {
+      "id": "ch08",
+      "name": "包座破围",
+      "plate_count": 2,
+      "plate_ids": [
+        "P23",
+        "P24"
+      ]
+    },
+    {
+      "id": "ch09",
+      "name": "腊子口哈达铺",
+      "plate_count": 4,
+      "plate_ids": [
+        "P25",
+        "P26",
+        "P27",
+        "P28"
+      ]
+    }
+  ],
+  "plates": [
+    {
+      "id": "P01",
+      "chapter_id": "ch01",
+      "chapter_name": "川西边缘",
+      "index_in_chapter": 0,
+      "crossing_step": 0,
+      "thumb_label": "为何不进盆地",
+      "visual": {
+        "type": "svg_route",
+        "asset": "assets/svg/ep05_svg_01_avoid_sichuan_basin.svg",
+        "fallback_asset": null,
+        "wargame_id": null,
+        "badge": "共享沙盘① · 盆地死局",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L01",
+          "text": "上一集结尾咱们留了个悬念：1935年5月上旬，中央红军靠着七条小木船、七天七夜巧渡金沙江，把几十万追兵甩在了长江以南，正式踏进了四川地界。",
+          "spoken_chars": 63
+        },
+        {
+          "id": "L02",
+          "text": "可摊开地图一看，所有人都会纳闷：往东北走没多远，就是沃野千里、粮仓满地的四川盆地和成都平原，红军为什么偏偏一眼都不看，反而一头扎进了人迹罕至、到处是绝壁高山的川西边缘？",
+          "spoken_chars": 76
+        },
+        {
+          "id": "L03",
+          "text": "答案就写在地理格局里：四川盆地四周群山环抱、出口狭窄，四川军阀刘湘、刘文辉、邓锡侯的二十多万川军只要往出口一堵，再加上身后紧追的薛岳中央军，钻进去瞬间就会变成瓮中捉鳖！",
+          "spoken_chars": 76
+        }
+      ],
+      "svg_triggers": [
+        {
+          "line_id": "L02",
+          "phrase": "四川盆地",
+          "step": 1
+        },
+        {
+          "line_id": "L03",
+          "phrase": "川西边缘",
+          "step": 2
+        },
+        {
+          "line_id": "L03",
+          "phrase": "薛岳",
+          "step": 3
+        }
+      ],
+      "journal": {
+        "kicker": "川西边缘 · P01",
+        "title": "绝不进四川盆地",
+        "lines": [
+          {
+            "id": "p01_j1",
+            "line_id": "L02",
+            "before": "富饶成都平原近在咫尺，为何偏偏",
+            "mark": "一眼都不看",
+            "after": "？",
+            "mark_type": "circle"
+          },
+          {
+            "id": "p01_j2",
+            "line_id": "L03",
+            "before": "二十余万川军堵出口，钻进去必成",
+            "mark": "瓮中捉鳖",
+            "after": "！",
+            "mark_type": "wave"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L01",
+            "phrase": "金沙江"
+          },
+          "card_type": "photo",
+          "asset": "assets/evidence/ev_site_jinsha_river.jpg",
+          "fallback_asset": "assets/evidence/ev_site_jinsha_river-fallback.svg",
+          "title": "前情承接：云南金沙江峡谷",
+          "subtitle": "EP04 伏笔回收 · 巧渡金沙江后踏入四川",
+          "note": "七条船七天七夜甩开追兵，但过江后迎接红军的是更复杂的川西死锁。",
+          "credit": "Wikimedia Commons · 实景档案",
+          "id": "p01_ev1"
+        },
+        {
+          "trigger": {
+            "line_id": "L03",
+            "phrase": "刘湘"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_liuxiang.jpg",
+          "fallback_asset": "assets/evidence/ev_person_liuxiang-fallback.svg",
+          "title": "刘湘（四川王）与川军铁壁",
+          "subtitle": "二十余万川军严防盆地出口",
+          "note": "刘湘、刘文辉、邓锡侯盘踞川中，与身后薛岳中央军南北对进。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p01_ev2"
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "chapter_id": "ch01",
+      "chapter_name": "川西边缘",
+      "index_in_chapter": 1,
+      "crossing_step": 0,
+      "thumb_label": "紧贴川西北上",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep05_art_01_west_sichuan_edge.jpg",
+        "fallback_asset": "assets/art/ep05_art_01_west_sichuan_edge-placeholder.svg",
+        "wargame_id": null,
+        "badge": "水墨总述 · 会理定策",
+        "motion": {
+          "from_scale": 1.06,
+          "to_scale": 1.0,
+          "from_x": 0.015,
+          "to_x": -0.012
+        }
+      },
+      "lines": [
+        {
+          "id": "L04",
+          "text": "而且当时张国焘统率的红四方面军已经打到了川西北。中央在会理会议上定下铁律：绝不进盆地拼消耗，紧贴川西高原最西边的少数民族走廊一路北上，用自然天险换取追兵够不着的战略生路！",
+          "spoken_chars": 80
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "川西边缘 · P02",
+        "title": "会理定策 · 走廊北上",
+        "lines": [
+          {
+            "id": "p02_j1",
+            "line_id": "L04",
+            "before": "会理会议定铁律：紧贴",
+            "mark": "川西高原边缘",
+            "after": "北上会师！",
+            "mark_type": "dunder"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L04",
+            "phrase": "薛岳"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_xueyue.jpg",
+          "fallback_asset": "assets/evidence/ev_person_xueyue-fallback.svg",
+          "title": "薛岳中央军紧咬后尾",
+          "subtitle": "被迫与红军在川西高原拼脚力",
+          "note": "用自然天险消耗追兵，是红军摆脱重兵合围的冷酷算计。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p02_ev1"
+        },
+        {
+          "trigger": {
+            "line_id": "L04",
+            "phrase": "会理会议"
+          },
+          "card_type": "doc_quote",
+          "stamp": "战略铁律",
+          "title": "1935年5月12日 · 四川会理会议",
+          "quote": "中央政治局扩大会议统一思想，坚决批驳动摇情绪，决定全军继续沿川西边缘北上，抢渡大渡河与红四方面军会合。",
+          "highlight": "紧贴川西边缘 · 抢渡大渡河",
+          "credit": "中共党史文献 · 会理会议纪要",
+          "id": "p02_ev2"
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "chapter_id": "ch02",
+      "chapter_name": "彝海结盟",
+      "index_in_chapter": 0,
+      "crossing_step": 1,
+      "thumb_label": "走进大凉山",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep05_art_02_daliangshan_forest.jpg",
+        "fallback_asset": "assets/art/ep05_art_02_daliangshan_forest-placeholder.svg",
+        "wargame_id": null,
+        "badge": "水墨总述 · 禁区彝海",
+        "motion": {
+          "from_scale": 1.01,
+          "to_scale": 1.07,
+          "from_x": 0.0,
+          "to_x": -0.018
+        }
+      },
+      "lines": [
+        {
+          "id": "L05",
+          "text": "要紧贴川西边缘北上，第一道绕不开的关口，就是被历代官府视为禁区的四川大凉山彝族聚居区。",
+          "spoken_chars": 40
+        },
+        {
+          "id": "L06",
+          "text": "由于反动军阀长期实行民族压迫和挑拨，彝汉之间仇恨极深。国民党军队更是提前放风造谣，企图借彝族武装把红军死死困在深山密林里。",
+          "spoken_chars": 57
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "彝海结盟 · P03",
+        "title": "首关：大凉山禁区",
+        "lines": [
+          {
+            "id": "p03_j1",
+            "line_id": "L05",
+            "before": "第一道绕不开的关口：",
+            "mark": "大凉山彝族聚居区",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p03_j2",
+            "line_id": "L06",
+            "before": "军阀挑拨造谣，企图借彝民",
+            "mark": "困死红军",
+            "after": "。",
+            "mark_type": "wave"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L06",
+            "phrase": "民族压迫"
+          },
+          "card_type": "doc_quote",
+          "stamp": "历史背景",
+          "title": "大凉山百年坚冰",
+          "quote": "国民党军临撤前故意释放关押在冕宁监狱的彝族头人并散布谣言，企图制造冲突拖住红军主力，好让大渡河守军从容布防。",
+          "highlight": "以冲突拖住红军 · 配合大渡河合围",
+          "credit": "红军长征民族工作史料",
+          "id": "p03_ev1"
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "chapter_id": "ch02",
+      "chapter_name": "彝海结盟",
+      "index_in_chapter": 1,
+      "crossing_step": 1,
+      "thumb_label": "彝海歃血盟誓",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep05_art_03_yihai_blood_oath.jpg",
+        "fallback_asset": "assets/art/ep05_art_03_yihai_blood_oath-placeholder.svg",
+        "wargame_id": null,
+        "badge": "水墨总述 · 彝海结盟",
+        "motion": {
+          "from_scale": 1.05,
+          "to_scale": 1.0,
+          "from_x": -0.012,
+          "to_x": 0.012
+        }
+      },
+      "lines": [
+        {
+          "id": "L07",
+          "text": "5月22日，先遣队司令员刘伯承、政委聂荣臻率部来到冕宁彝海边。面对山头上手持长矛火铳的彝族果基支队首领小叶丹，刘伯承严令部队绝对不准还击，只身走上前坦诚相见。",
+          "spoken_chars": 73
+        },
+        {
+          "id": "L08",
+          "text": "当天在湛蓝的彝海湖畔，刘伯承与小叶丹按照彝族最隆重的礼节，宰杀雄鸡、滴血入水，端起大碗一饮而尽——这就是彪炳史册的“彝海结盟”。",
+          "spoken_chars": 55
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "彝海结盟 · P04",
+        "title": "5.22 彝海歃血结盟",
+        "lines": [
+          {
+            "id": "p04_j1",
+            "line_id": "L07",
+            "before": "刘伯承严令",
+            "mark": "一枪不发",
+            "after": "，单身会见果基首领小叶丹。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p04_j2",
+            "line_id": "L08",
+            "before": "彝海湖畔宰鸡滴血饮水：",
+            "mark": "彝海结盟",
+            "after": "！",
+            "mark_type": "circle"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L07",
+            "phrase": "刘伯承"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_liubocheng.jpg",
+          "fallback_asset": "assets/evidence/ev_person_liubocheng-fallback.svg",
+          "title": "刘伯承（先遣队司令员）",
+          "subtitle": "严格执行民族政策、只身赴约",
+          "note": "以真诚与平等化解百年民族坚冰，与小叶丹结为安达兄弟。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p04_ev1"
+        },
+        {
+          "trigger": {
+            "line_id": "L08",
+            "phrase": "彝海结盟"
+          },
+          "card_type": "video_clip",
+          "asset": "assets/clips/clip_01_yihai.mp4",
+          "fallback_asset": "assets/clips/clip_01_yihai-fallback.svg",
+          "trim_start": 0.0,
+          "trim_end": 4.0,
+          "title": "冕宁彝海与大凉山林海空镜",
+          "subtitle": "纪录片资料影像槽位 (4s)",
+          "credit": "资料影像：运行 scripts/cut_ep05_clips.sh 载入实景",
+          "id": "p04_ev2"
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "chapter_id": "ch02",
+      "chapter_name": "彝海结盟",
+      "index_in_chapter": 2,
+      "crossing_step": 1,
+      "thumb_label": "七天无枪声护送",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep05_art_04_yi_escort_march.jpg",
+        "fallback_asset": "assets/art/ep05_art_04_yi_escort_march-placeholder.svg",
+        "wargame_id": null,
+        "badge": "水墨总述 · 抢出五天",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.06,
+          "from_x": -0.015,
+          "to_x": 0.015
+        }
+      },
+      "lines": [
+        {
+          "id": "L09",
+          "text": "刘伯承当场将一面绣着“中国夷民红军沽鸡支队”的红旗授予小叶丹。随后整整七天七夜，小叶丹亲率彝族兄弟带路护送，红军安全穿过百余里彝区没放一枪，硬生生抢出了最宝贵的五天时间！",
+          "spoken_chars": 78
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "彝海结盟 · P05",
+        "title": "抢出救命的五天时间",
+        "lines": [
+          {
+            "id": "p05_j1",
+            "line_id": "L09",
+            "before": "授予红旗，七天七夜",
+            "mark": "无枪声穿过百里彝区",
+            "after": "，抢出五天！",
+            "mark_type": "dunder"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L09",
+            "phrase": "彝区"
+          },
+          "card_type": "photo",
+          "asset": "assets/evidence/ev_site_yihai.jpg",
+          "fallback_asset": "assets/evidence/ev_site_yihai-fallback.svg",
+          "title": "四川冕宁彝海结盟旧址",
+          "subtitle": "民族团结改写军事时间表",
+          "note": "正是彝海结盟抢出的宝贵五天，让红军得以抢在川军合围完成前直扑安顺场与泸定桥。",
+          "credit": "Wikimedia Commons · 实景档案",
+          "id": "p05_ev1"
+        },
+        {
+          "trigger": {
+            "line_id": "L09",
+            "phrase": "红军"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_nierongzhen.jpg",
+          "fallback_asset": "assets/evidence/ev_person_nierongzhen-fallback.svg",
+          "title": "聂荣臻（红一军团政委）",
+          "subtitle": "协同刘伯承落实民族纪律",
+          "note": "全军秋毫无犯，小叶丹后来冒死珍藏这面红旗长达十五年直至解放。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p05_ev2"
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "chapter_id": "ch03",
+      "chapter_name": "强渡大渡河",
+      "index_in_chapter": 0,
+      "crossing_step": 2,
+      "thumb_label": "石达开的阴影",
+      "visual": {
+        "type": "svg_route",
+        "asset": "assets/svg/ep05_svg_02_dadu_river_trap.svg",
+        "fallback_asset": null,
+        "wargame_id": null,
+        "badge": "共享沙盘② · 大渡河绝境",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L10",
+          "text": "走出大凉山，横在眼前的，是比金沙江还要凶险百倍的天险——大渡河。",
+          "spoken_chars": 27
+        },
+        {
+          "id": "L11",
+          "text": "七十二年前的1863年，太平天国翼王石达开正是渡过金沙江后，在大渡河边的安顺场耽搁了三天庆贺儿子降生，遇山洪暴发四面被围，最终全军覆没。蒋介石在成都狂妄撒传单，扬言要让朱毛成为“石达开第二”！",
+          "spoken_chars": 87
+        }
+      ],
+      "svg_triggers": [
+        {
+          "line_id": "L10",
+          "phrase": "大渡河",
+          "step": 1
+        },
+        {
+          "line_id": "L11",
+          "phrase": "石达开",
+          "step": 2
+        },
+        {
+          "line_id": "L11",
+          "phrase": "石达开第二",
+          "step": 3
+        }
+      ],
+      "journal": {
+        "kicker": "强渡大渡河 · P06",
+        "title": "72年前石达开阴影",
+        "lines": [
+          {
+            "id": "p06_j1",
+            "line_id": "L11",
+            "before": "1863年石达开在",
+            "mark": "安顺场全军覆没",
+            "after": "，",
+            "mark_type": "wave"
+          },
+          {
+            "id": "p06_j2",
+            "line_id": "L11",
+            "before": "蒋介石狂言：让朱毛成",
+            "mark": "石达开第二",
+            "after": "！",
+            "mark_type": "circle"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L11",
+            "phrase": "蒋介石"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_chiang.jpg",
+          "fallback_asset": "assets/evidence/ev_person_chiang-fallback.svg",
+          "title": "蒋介石飞抵成都督战",
+          "subtitle": "企图依托大渡河重演1863悲剧",
+          "note": "调集刘文辉24军守河、薛岳中央军尾追，欲将红军聚歼于大渡河南岸。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p06_ev1"
+        },
+        {
+          "trigger": {
+            "line_id": "L11",
+            "phrase": "石达开第二"
+          },
+          "card_type": "cipher_compare",
+          "title": "历史对照：石达开悲剧 vs 红军破局",
+          "left_tag": "1863 石达开（死局）",
+          "left_text": "抵安顺场未即刻强渡，停兵三日庆生，待山洪暴涨、清军合围后粮尽覆灭。",
+          "right_tag": "1935 红军（生路）",
+          "right_text": "抵达当夜冒暴雨奇袭夺船，强渡撕开缺口后立刻两岸分兵320里奔袭泸定桥！",
+          "credit": "大渡河历史战例对照",
+          "id": "p06_ev2"
+        }
+      ]
+    },
+    {
+      "id": "P07",
+      "chapter_id": "ch03",
+      "chapter_name": "强渡大渡河",
+      "index_in_chapter": 1,
+      "crossing_step": 2,
+      "thumb_label": "暴雨夜夺唯一船",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep05_art_05_anshunchang_night_raid.jpg",
+        "fallback_asset": "assets/art/ep05_art_05_anshunchang_night_raid-placeholder.svg",
+        "wargame_id": null,
+        "badge": "水墨总述 · 奇袭安顺场",
+        "motion": {
+          "from_scale": 1.01,
+          "to_scale": 1.07,
+          "from_x": 0.0,
+          "to_x": -0.018
+        }
+      },
+      "lines": [
+        {
+          "id": "L12",
+          "text": "绝不能重演石达开的悲剧！5月24日深夜，杨得志率红一团冒着暴雨急行军突袭安顺场，万幸在敌营长还没来得及烧船前，生生夺下了岸边唯一一条木船，随后又在下游搜出两条，凑齐了三条小船。",
+          "spoken_chars": 81
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "强渡大渡河 · P07",
+        "title": "5.24 夜袭夺下三船",
+        "lines": [
+          {
+            "id": "p07_j1",
+            "line_id": "L12",
+            "before": "杨得志率红一团暴雨夜袭，抢下",
+            "mark": "唯一一条木船",
+            "after": "后凑齐三条！",
+            "mark_type": "hl"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L12",
+            "phrase": "杨得志"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_yangdezhi.jpg",
+          "fallback_asset": "assets/evidence/ev_person_yangdezhi-fallback.svg",
+          "title": "杨得志（红一团团长）",
+          "subtitle": "冒雨急行突袭安顺场",
+          "note": "川军守备营长因过河探亲留了一条自用木船未烧毁，成了撬开大渡河的第一根杠杆。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p07_ev1"
+        }
+      ]
+    },
+    {
+      "id": "P08",
+      "chapter_id": "ch03",
+      "chapter_name": "强渡大渡河",
+      "index_in_chapter": 2,
+      "crossing_step": 2,
+      "thumb_label": "十七勇士强渡",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep05_art_06_17_warriors_crossing.jpg",
+        "fallback_asset": "assets/art/ep05_art_06_17_warriors_crossing-placeholder.svg",
+        "wargame_id": null,
+        "badge": "水墨总述 · 怒涛抢滩",
+        "motion": {
+          "from_scale": 1.05,
+          "to_scale": 1.0,
+          "from_x": -0.012,
+          "to_x": 0.012
+        }
+      },
+      "lines": [
+        {
+          "id": "L13",
+          "text": "5月25日上午，大渡河浊浪滔天。一营长孙继先挑出十七名勇士，在炮火掩护下乘着一叶小舟劈波斩浪，顶着对岸川军密集机枪硬生生杀上北岸滩头，把大渡河铁桶防线撕开了一道血口子！",
+          "spoken_chars": 78
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "强渡大渡河 · P08",
+        "title": "5.25 十七勇士强渡",
+        "lines": [
+          {
+            "id": "p08_j1",
+            "line_id": "L13",
+            "before": "孙继先率",
+            "mark": "十七勇士",
+            "after": "乘小舟顶枪林弹雨杀上北岸！",
+            "mark_type": "dunder"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L13",
+            "phrase": "十七勇士"
+          },
+          "card_type": "doc_quote",
+          "stamp": "强渡壮举",
+          "title": "“大渡河浪高三丈，神炮手三发定乾坤”",
+          "quote": "赵章成连发三发迫击炮弹精准端掉对岸碉堡与援兵，十七勇士乘船在激流漩涡中惊险靠岸，一举夺占安顺场北岸渡口。",
+          "highlight": "一叶小舟撕开防线",
+          "credit": "《红军长征史》强渡大渡河战报",
+          "id": "p08_ev1"
+        }
+      ]
+    },
+    {
+      "id": "P09",
+      "chapter_id": "ch03",
+      "chapter_name": "强渡大渡河",
+      "index_in_chapter": 3,
+      "crossing_step": 2,
+      "thumb_label": "三船算术死局",
+      "visual": {
+        "type": "svg_wargame",
+        "asset": "assets/svg/ep05_svg_03_three_boats_bottleneck.svg",
+        "fallback_asset": null,
+        "wargame_id": "wg_anshunchang_boats",
+        "badge": "兵棋推演① · 三船死账",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L14",
+          "text": "可撕开缺口后，刘伯承和聂荣臻掏出本子一算账，冷汗瞬间下来了：大渡河水流太急根本架不了浮桥，全军两万多人加上骡马大炮，靠这三条小船往返一趟就要四十分钟。",
+          "spoken_chars": 69
+        },
+        {
+          "id": "L15",
+          "text": "算下来全部渡完至少得整整一个月！可身后薛岳的十几万追兵，三四天之内就会压上来——继续在这里排队等船，还是死路一条！",
+          "spoken_chars": 51
+        }
+      ],
+      "svg_triggers": [
+        {
+          "line_id": "L14",
+          "phrase": "三条小船",
+          "step": 1
+        }
+      ],
+      "journal": {
+        "kicker": "强渡大渡河 · P09",
+        "title": "算术死局：需渡30天！",
+        "lines": [
+          {
+            "id": "p09_j1",
+            "line_id": "L14",
+            "before": "仅3条小船×40分钟往返，渡两万人需",
+            "mark": "整整一个月",
+            "after": "！",
+            "mark_type": "circle"
+          },
+          {
+            "id": "p09_j2",
+            "line_id": "L15",
+            "before": "身后十几万追兵",
+            "mark": "三四天即到",
+            "after": "，继续等船必死！",
+            "mark_type": "wave"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L15",
+            "phrase": "死路一条"
+          },
+          "card_type": "doc_quote",
+          "stamp": "算术危机",
+          "title": "为什么必须立刻放弃安顺场主渡？",
+          "quote": "20,000人 ÷ (3船 × 每船约35人) ≈ 190趟；每趟往返40分钟加上夜间风险与骡马装卸，至少耗时30天以上，而国民党追兵仅距3–4天路程！",
+          "highlight": "30天渡河 vs 3天追兵",
+          "credit": "中革军委大渡河渡江测算",
+          "id": "p09_ev1"
+        }
+      ]
+    },
+    {
+      "id": "P10",
+      "chapter_id": "ch04",
+      "chapter_name": "飞夺泸定桥",
+      "index_in_chapter": 0,
+      "crossing_step": 3,
+      "thumb_label": "夹江分兵320里",
+      "visual": {
+        "type": "svg_route",
+        "asset": "assets/svg/ep05_svg_04_pincer_to_luding.svg",
+        "fallback_asset": null,
+        "wargame_id": null,
+        "badge": "共享沙盘③ · 惊天变阵",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L16",
+          "text": "绝境之下，毛泽东与军委立刻下达惊天变阵：兵分两路，沿大渡河东西两岸向北狂奔三百二十里，去抢上游唯一一座铁索桥——泸定桥！",
+          "spoken_chars": 53
+        },
+        {
+          "id": "L17",
+          "text": "已经过河的红一师沿着东岸急进，还没过河的主力尖刀——王开湘、杨成武率领的红四团，沿着西岸悬崖峭壁拼死奔袭！",
+          "spoken_chars": 47
+        }
+      ],
+      "svg_triggers": [
+        {
+          "line_id": "L16",
+          "phrase": "三百二十里",
+          "step": 1
+        },
+        {
+          "line_id": "L17",
+          "phrase": "红四团",
+          "step": 2
+        },
+        {
+          "line_id": "L16",
+          "phrase": "泸定桥",
+          "step": 3
+        }
+      ],
+      "journal": {
+        "kicker": "飞夺泸定桥 · P10",
+        "title": "夹江奔袭320里",
+        "lines": [
+          {
+            "id": "p10_j1",
+            "line_id": "L16",
+            "before": "立刻变阵：两岸分兵北奔",
+            "mark": "320里",
+            "after": "抢夺泸定桥！",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p10_j2",
+            "line_id": "L17",
+            "before": "王开湘、",
+            "mark": "杨成武红四团",
+            "after": "担纲西岸主攻尖刀！",
+            "mark_type": "circle"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L17",
+            "phrase": "杨成武"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_yangchengwu.jpg",
+          "fallback_asset": "assets/evidence/ev_person_yangchengwu-fallback.svg",
+          "title": "杨成武（红四团政委）",
+          "subtitle": "与团长王开湘率尖刀团奔袭泸定",
+          "note": "这支铁血红四团不仅将飞夺泸定桥，四个月后还将承担攻克腊子口的主攻重任！",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p10_ev1"
+        },
+        {
+          "trigger": {
+            "line_id": "L16",
+            "phrase": "泸定桥"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_liuwanhui.jpg",
+          "fallback_asset": "assets/evidence/ev_person_liuwanhui-fallback.svg",
+          "title": "刘文辉（西康王 · 第24军）",
+          "subtitle": "急令两个旅增援泸定桥并准备焚桥",
+          "note": "一旦川军主力赶到毁掉铁索，中央红军将彻底被锁死在大渡河南岸。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p10_ev2"
+        }
+      ]
+    },
+    {
+      "id": "P11",
+      "chapter_id": "ch04",
+      "chapter_name": "飞夺泸定桥",
+      "index_in_chapter": 1,
+      "crossing_step": 3,
+      "thumb_label": "火把240里竞速",
+      "visual": {
+        "type": "svg_wargame",
+        "asset": "assets/svg/ep05_svg_05_torch_race_wargame.svg",
+        "fallback_asset": null,
+        "wargame_id": "wg_torch_race",
+        "badge": "兵棋推演② · 隔河双龙竞速",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L18",
+          "text": "5月28日清晨，红四团接到死命令：明天早晨必须拿下泸定桥！这意味着要在泥泞悬崖上，一昼夜强行军二百四十里——整整一百二十公里！",
+          "spoken_chars": 56
+        },
+        {
+          "id": "L19",
+          "text": "那天夜里暴雨倾盆，对岸川军两个旅也在打着火把往泸定桥狂奔。黑暗中对面打灯光问口令，红四团灵机一动，用刚俘虏的川军番号高声对答，两支死敌竟然隔着大渡河打着火把齐头并进！",
+          "spoken_chars": 77
+        },
+        {
+          "id": "L20",
+          "text": "半夜暴雨越下越大，川军实在受不了停下来搭帐篷宿营；红四团却咬牙扔掉背包、啃着生米一口气狂奔到天亮，硬是把敌军狠狠甩在了身后！",
+          "spoken_chars": 57
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "飞夺泸定桥 · P11",
+        "title": "一昼夜狂飙240里",
+        "lines": [
+          {
+            "id": "p11_j1",
+            "line_id": "L19",
+            "before": "隔河打火把齐头并进，竟用",
+            "mark": "俘虏番号对暗号",
+            "after": "！",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p11_j2",
+            "line_id": "L20",
+            "before": "暴雨夜川军",
+            "mark": "停下宿营",
+            "after": "，红军扔背包狂奔240里！",
+            "mark_type": "dunder"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L20",
+            "phrase": "停下来"
+          },
+          "card_type": "cipher_compare",
+          "title": "隔河火把双龙竞速对照",
+          "left_tag": "东岸 · 刘文辉川军援兵",
+          "left_text": "同样举火把急行军，见对岸火把误以为是友军；半夜暴雨倾盆、道路泥泞，全军停步宿营避雨。",
+          "right_tag": "西岸 · 红四团（王开湘/杨成武）",
+          "right_text": "借俘虏番号对暗号稳住敌军，半夜暴雨不仅不停反扔掉背包、啃生米冲刺，创造一昼夜240里奇迹！",
+          "credit": "1935.5.28 暴雨夜行军竞速",
+          "id": "p11_ev1"
+        }
+      ]
+    },
+    {
+      "id": "P12",
+      "chapter_id": "ch04",
+      "chapter_name": "飞夺泸定桥",
+      "index_in_chapter": 2,
+      "crossing_step": 3,
+      "thumb_label": "十三根光铁索",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep05_art_08_luding_bare_chains.jpg",
+        "fallback_asset": "assets/art/ep05_art_08_luding_bare_chains-placeholder.svg",
+        "wargame_id": null,
+        "badge": "水墨总述 · 铁索寒光",
+        "motion": {
+          "from_scale": 1.05,
+          "to_scale": 1.0,
+          "from_x": -0.012,
+          "to_x": 0.012
+        }
+      },
+      "lines": [
+        {
+          "id": "L21",
+          "text": "5月29日凌晨，红四团神兵天降般抢先杀到泸定桥西岸。可眼前一幕令人倒吸凉气：一百多米宽的怒涛之上，桥面木板早被守敌拆得精光，只剩下十三根光溜溜、晃悠悠的铁索，对岸桥头堡还燃起了冲天大火！",
+          "spoken_chars": 85
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "飞夺泸定桥 · P12",
+        "title": "十三根光溜溜铁索",
+        "lines": [
+          {
+            "id": "p12_j1",
+            "line_id": "L21",
+            "before": "木板被拆光，只剩",
+            "mark": "十三根光铁索",
+            "after": "与桥头冲天烈火！",
+            "mark_type": "circle"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L21",
+            "phrase": "泸定桥"
+          },
+          "card_type": "photo",
+          "asset": "assets/evidence/ev_site_luding_bridge.jpg",
+          "fallback_asset": "assets/evidence/ev_site_luding_bridge-fallback.svg",
+          "title": "四川甘孜泸定桥实景",
+          "subtitle": "始建于清康熙年间 · 宽2.8米、长103米",
+          "note": "由9根底链与4根扶手铁链组成，失掉木板后脚下便是震耳欲聋的大渡河激流。",
+          "credit": "Wikimedia Commons · 实景档案",
+          "id": "p12_ev1"
+        },
+        {
+          "trigger": {
+            "line_id": "L21",
+            "phrase": "十三根"
+          },
+          "card_type": "video_clip",
+          "asset": "assets/clips/clip_02_luding_chains.mp4",
+          "fallback_asset": "assets/clips/clip_02_luding_chains-fallback.svg",
+          "trim_start": 0.0,
+          "trim_end": 4.0,
+          "title": "泸定桥铁索与大渡河激流空镜",
+          "subtitle": "纪录片资料影像槽位 (4s)",
+          "credit": "资料影像：运行 scripts/cut_ep05_clips.sh 载入实景",
+          "id": "p12_ev2"
+        }
+      ]
+    },
+    {
+      "id": "P13",
+      "chapter_id": "ch04",
+      "chapter_name": "飞夺泸定桥",
+      "index_in_chapter": 3,
+      "crossing_step": 3,
+      "thumb_label": "二十二勇士夺桥",
+      "visual": {
+        "type": "svg_wargame",
+        "asset": "assets/svg/ep05_svg_06_luding_chains_wargame.svg",
+        "fallback_asset": null,
+        "wargame_id": "wg_luding_chains",
+        "badge": "兵棋推演③ · 踏火铺板冲锋",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L22",
+          "text": "下午四点总攻打响！二连连长廖大珠带着二十二名突击队员，背着大刀、揣着手榴弹，抓住滚烫摇晃的铁索一寸寸向前攀爬；后面战士扛着门板紧随其后边铺桥边冲锋，硬是顶着烈火和子弹拿下了泸定城！",
+          "spoken_chars": 83
+        },
+        {
+          "id": "L23",
+          "text": "三天后主力全军顺利跨过大渡河，蒋介石想让红军变成“石达开第二”的如意算盘，彻底砸了个粉碎！",
+          "spoken_chars": 40
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "飞夺泸定桥 · P13",
+        "title": "边铺木板边踏火冲锋",
+        "lines": [
+          {
+            "id": "p13_j1",
+            "line_id": "L22",
+            "before": "廖大珠",
+            "mark": "二十二勇士",
+            "after": "攀铁索，身后边铺门板边冲锋！",
+            "mark_type": "dunder"
+          },
+          {
+            "id": "p13_j2",
+            "line_id": "L23",
+            "before": "主力跨过大渡河，粉碎",
+            "mark": "石达开第二",
+            "after": "算盘！",
+            "mark_type": "hl"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L22",
+            "phrase": "二十二名"
+          },
+          "card_type": "doc_quote",
+          "stamp": "夺桥史实",
+          "title": "毛泽东诗赞：“大渡桥横铁索寒”",
+          "quote": "二十二名勇士冒死攀越铁索冲入火海，三连连长王友才率部紧随铺设木板，两小时激战全歼守敌并击退援军，打通全军北上生命线。",
+          "highlight": "二十二勇士踏火破桥",
+          "credit": "《星火燎原》杨成武回忆录",
+          "id": "p13_ev1"
+        }
+      ]
+    },
+    {
+      "id": "P14",
+      "chapter_id": "ch05",
+      "chapter_name": "翻越夹金山",
+      "index_in_chapter": 0,
+      "crossing_step": 4,
+      "thumb_label": "海拔四千神仙山",
+      "visual": {
+        "type": "svg_route",
+        "asset": "assets/svg/ep05_svg_07_jiajin_snow_route.svg",
+        "fallback_asset": null,
+        "wargame_id": null,
+        "badge": "共享沙盘④ · 翻越夹金山",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L24",
+          "text": "甩开大渡河追兵，红军以为终于能喘口气了。可抬头一看，一座海拔四千一百多米、终年积雪的巨大雪山横在面前——夹金山。当地藏族老乡管它叫“神仙山”，连山鹰都飞不过去。",
+          "spoken_chars": 69
+        }
+      ],
+      "svg_triggers": [
+        {
+          "line_id": "L24",
+          "phrase": "夹金山",
+          "step": 1
+        },
+        {
+          "line_id": "L24",
+          "phrase": "神仙山",
+          "step": 2
+        },
+        {
+          "line_id": "L24",
+          "phrase": "飞不过去",
+          "step": 3
+        }
+      ],
+      "journal": {
+        "kicker": "翻越夹金山 · P14",
+        "title": "海拔4100m+ 神仙山",
+        "lines": [
+          {
+            "id": "p14_j1",
+            "line_id": "L24",
+            "before": "横在面前的第一座大雪山：",
+            "mark": "夹金山（神仙山）",
+            "after": "。",
+            "mark_type": "circle"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L24",
+            "phrase": "夹金山"
+          },
+          "card_type": "photo",
+          "asset": "assets/evidence/ev_site_jiajin_mtn.jpg",
+          "fallback_asset": "assets/evidence/ev_site_jiajin_mtn-fallback.svg",
+          "title": "四川宝兴—小金 · 夹金山雪峰",
+          "subtitle": "垭口海拔4114米 · 空气含氧量不足平原六成",
+          "note": "当地民谣唱道：“夹金山，夹金山，鸟儿飞不过，凡人不可攀。”",
+          "credit": "Wikimedia Commons · 实景档案",
+          "id": "p14_ev1"
+        }
+      ]
+    },
+    {
+      "id": "P15",
+      "chapter_id": "ch05",
+      "chapter_name": "翻越夹金山",
+      "index_in_chapter": 1,
+      "crossing_step": 4,
+      "thumb_label": "单衣草鞋战严寒",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep05_art_10_jiajin_snow_climb.jpg",
+        "fallback_asset": "assets/art/ep05_art_10_jiajin_snow_climb-placeholder.svg",
+        "wargame_id": null,
+        "badge": "水墨总述 · 辣汤爬雪山",
+        "motion": {
+          "from_scale": 1.01,
+          "to_scale": 1.07,
+          "from_x": 0.0,
+          "to_x": -0.018
+        }
+      },
+      "lines": [
+        {
+          "id": "L25",
+          "text": "红军战士大多是南方小伙，6月天身上还穿着单衣、脚上蹬着草鞋。翻山前大家只能把辣椒、生姜熬成辣汤灌进肚子御寒，拄着竹竿排成一条长龙往雪线以上硬爬。",
+          "spoken_chars": 66
+        },
+        {
+          "id": "L26",
+          "text": "山上空气稀薄、冰雹说下就下，当地向导叮嘱了三条保命铁规矩：必须上午九点后上山、下午三点前下山；绝不准大声说话；最关键的一条——走得再累，千万不能坐下休息！",
+          "spoken_chars": 67
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "翻越夹金山 · P15",
+        "title": "翻雪山三条保命铁律",
+        "lines": [
+          {
+            "id": "p15_j1",
+            "line_id": "L25",
+            "before": "单衣草鞋喝",
+            "mark": "辣椒生姜汤",
+            "after": "，拄竹竿硬爬雪线。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p15_j2",
+            "line_id": "L26",
+            "before": "铁律：九点上三点下、禁大声、",
+            "mark": "绝不能坐下休息",
+            "after": "！",
+            "mark_type": "wave"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L25",
+            "phrase": "雪线"
+          },
+          "card_type": "video_clip",
+          "asset": "assets/clips/clip_03_jiajin_snow.mp4",
+          "fallback_asset": "assets/clips/clip_03_jiajin_snow-fallback.svg",
+          "trim_start": 0.0,
+          "trim_end": 4.0,
+          "title": "夹金山雪峰风雪航拍空镜",
+          "subtitle": "纪录片资料影像槽位 (4s)",
+          "credit": "资料影像：运行 scripts/cut_ep05_clips.sh 载入实景",
+          "id": "p15_ev1"
+        },
+        {
+          "trigger": {
+            "line_id": "L26",
+            "phrase": "坐下休息"
+          },
+          "card_type": "doc_quote",
+          "stamp": "生理极限",
+          "title": "为什么在夹金山坐下就再也起不来？",
+          "quote": "海拔四千多米重度缺氧叠加单衣失温，一旦坐入雪窝休息，体温与心跳迅速下降进入休克状态，许多战士就是靠着雪堆“睡”了过去。",
+          "highlight": "缺氧＋失温＝坐下即长眠",
+          "credit": "长征亲历老兵口述史",
+          "id": "p15_ev2"
+        }
+      ]
+    },
+    {
+      "id": "P16",
+      "chapter_id": "ch05",
+      "chapter_name": "翻越夹金山",
+      "index_in_chapter": 2,
+      "crossing_step": 4,
+      "thumb_label": "雪线生死接力",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep05_art_11_snow_ridge_rescue.jpg",
+        "fallback_asset": "assets/art/ep05_art_11_snow_ridge_rescue-placeholder.svg",
+        "wargame_id": null,
+        "badge": "水墨总述 · 战友相扶",
+        "motion": {
+          "from_scale": 1.05,
+          "to_scale": 1.0,
+          "from_x": -0.012,
+          "to_x": 0.012
+        }
+      },
+      "lines": [
+        {
+          "id": "L27",
+          "text": "指挥员们把战马全让给伤病员骑，自己和战士手拉手在齐膝深的雪窝里一步步挪。无数十几岁的南方小战士把最后的干粮和单衣留给战友，自己永远长眠在了洁白的雪峰上。",
+          "spoken_chars": 72
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "翻越夹金山 · P16",
+        "title": "永远长眠在雪峰之上",
+        "lines": [
+          {
+            "id": "p16_j1",
+            "line_id": "L27",
+            "before": "让马给伤员、手拉手挪步，无数小战士",
+            "mark": "长眠雪线",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L27",
+            "phrase": "长眠"
+          },
+          "card_type": "doc_quote",
+          "stamp": "悲壮细节",
+          "title": "军需处长的棉衣与脚印路标",
+          "quote": "1935年6月12日至18日，中央红军主力陆续翻越夹金山，以极大牺牲完成了人类轻装步兵征服高原雪山的奇迹。",
+          "highlight": "单衣草鞋征服四千米雪峰",
+          "credit": "《红军长征史》雪山卷",
+          "id": "p16_ev1"
+        }
+      ]
+    },
+    {
+      "id": "P17",
+      "chapter_id": "ch06",
+      "chapter_name": "懋功会师",
+      "index_in_chapter": 0,
+      "crossing_step": 5,
+      "thumb_label": "懋功达维会师",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep05_art_12_maogong_reunion.jpg",
+        "fallback_asset": "assets/art/ep05_art_12_maogong_reunion-placeholder.svg",
+        "wargame_id": null,
+        "badge": "水墨总述 · 两军相拥",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.06,
+          "from_x": -0.015,
+          "to_x": 0.015
+        }
+      },
+      "lines": [
+        {
+          "id": "L28",
+          "text": "翻过夹金山，1935年6月中旬，中央红军在四川懋功和达维桥头，终于见到了盼望已久的红四方面军！从瑞金出发血战整整八个月，两大主力在雪山脚下抱头痛哭、欢呼雀跃！",
+          "spoken_chars": 72
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "懋功会师 · P17",
+        "title": "6月中旬 · 懋功大会师",
+        "lines": [
+          {
+            "id": "p17_j1",
+            "line_id": "L28",
+            "before": "血战八个月，一、四方面军在",
+            "mark": "懋功达维",
+            "after": "激动会师！",
+            "mark_type": "circle"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L28",
+            "phrase": "红四方面军"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_xuxiangqian.jpg",
+          "fallback_asset": "assets/evidence/ev_person_xuxiangqian-fallback.svg",
+          "title": "徐向前（红四方面军总指挥）",
+          "subtitle": "率部西渡嘉陵江接应中央红军",
+          "note": "得知中央红军物资匮乏，红四方面军立刻筹措大批粮食、棉衣与草鞋送往达维。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p17_ev1"
+        }
+      ]
+    },
+    {
+      "id": "P18",
+      "chapter_id": "ch06",
+      "chapter_name": "懋功会师",
+      "index_in_chapter": 1,
+      "crossing_step": 5,
+      "thumb_label": "两万疲师对八万",
+      "visual": {
+        "type": "svg_route",
+        "asset": "assets/svg/ep05_svg_08_1st_vs_4th_army.svg",
+        "fallback_asset": null,
+        "wargame_id": null,
+        "badge": "动态对照 · 路线分歧",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L29",
+          "text": "可欢呼声背后，一个冷酷的现实摆在了桌面上：中央红军一路血战减员，只剩下两万余人，衣衫褴褛、弹药紧缺；而张国焘统率的红四方面军却有八万多兵强马壮、粮足弹丰的雄师！",
+          "spoken_chars": 72
+        },
+        {
+          "id": "L30",
+          "text": "悬殊的兵力对比让野心膨胀的张国焘动了心思：他明着反对中央北上川陕甘的方针，企图挟兵自重争权夺位，逼着红军南下川康！",
+          "spoken_chars": 53
+        }
+      ],
+      "svg_triggers": [
+        {
+          "line_id": "L29",
+          "phrase": "两万余人",
+          "step": 1
+        },
+        {
+          "line_id": "L29",
+          "phrase": "八万多",
+          "step": 2
+        }
+      ],
+      "journal": {
+        "kicker": "懋功会师 · P18",
+        "title": "两万瘦兵 vs 八万雄师",
+        "lines": [
+          {
+            "id": "p18_j1",
+            "line_id": "L29",
+            "before": "实力悬殊：中央红军",
+            "mark": "2万余疲师",
+            "after": " vs 四方面军8万雄师。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p18_j2",
+            "line_id": "L30",
+            "before": "张国焘挟兵自重，反对北上、企图",
+            "mark": "南下川康",
+            "after": "！",
+            "mark_type": "wave"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L30",
+            "phrase": "张国焘"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_zhangguotao.jpg",
+          "fallback_asset": "assets/evidence/ev_person_zhangguotao-fallback.svg",
+          "title": "张国焘（时任四方面军政委）",
+          "subtitle": "以“枪多兵壮”向党中央伸手要权",
+          "note": "两河口会议虽通过北上决议，但张国焘阳奉阴违、故意拖延部队北进整整一个月。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p18_ev1"
+        },
+        {
+          "trigger": {
+            "line_id": "L30",
+            "phrase": "南下川康"
+          },
+          "card_type": "cipher_compare",
+          "title": "战略交锋：北上川陕甘 vs 南下川康",
+          "left_tag": "张国焘主张（南下）",
+          "left_text": "迷恋天府之国川西边缘，企图南下打成都或退往西康藏区，结果后来南下百丈关惨败减员过半。",
+          "right_tag": "毛泽东与中央（北上）",
+          "right_text": "川西人口稀少无粮可筹，必须趁敌未稳抢占松潘北上陕甘，背靠全国抗日大后方！",
+          "credit": "1935年6–7月两河口路线之争",
+          "id": "p18_ev2"
+        }
+      ]
+    },
+    {
+      "id": "P19",
+      "chapter_id": "ch07",
+      "chapter_name": "死亡草地",
+      "index_in_chapter": 0,
+      "crossing_step": 5,
+      "thumb_label": "为何非走草地",
+      "visual": {
+        "type": "svg_wargame",
+        "asset": "assets/svg/ep05_svg_09_songpan_blocked_wargame.svg",
+        "fallback_asset": null,
+        "wargame_id": "wg_songpan_blocked",
+        "badge": "兵棋推演④ · 官道被封真相",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L31",
+          "text": "很多人以为红军过草地是为了硬闯绝境，其实大错特错——红军原本根本不想走草地！两河口会议原定的《松潘战役计划》，是要抢先夺取东侧有粮、有村落的松潘大路顺畅北上。",
+          "spoken_chars": 70
+        },
+        {
+          "id": "L32",
+          "text": "可张国焘为了争权故意按兵不动、白白拖延了近一个月！就趁这一个月的内耗窗口，蒋介石嫡系王牌胡宗南把重兵和碉堡源源不断塞进了松潘城，把绿色官道死死堵死了！大路走不通，中央才被迫在毛儿盖改道，一头扎进了连藏民都绕着走的松潘死亡草地！",
+          "spoken_chars": 105
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "死亡草地 · P19",
+        "title": "真相：大路被堵才走草地",
+        "lines": [
+          {
+            "id": "p19_j1",
+            "line_id": "L31",
+            "before": "红军原本根本不想过草地，原计划走",
+            "mark": "松潘大路",
+            "after": "！",
+            "mark_type": "circle"
+          },
+          {
+            "id": "p19_j2",
+            "line_id": "L32",
+            "before": "张国焘拖延一月，",
+            "mark": "胡宗南封死官道",
+            "after": "，被迫钻入死亡草地！",
+            "mark_type": "dunder"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L32",
+            "phrase": "胡宗南"
+          },
+          "card_type": "doc_quote",
+          "stamp": "惊人反差史料",
+          "title": "连城里有补给的胡宗南部都在草地边缘崩溃！",
+          "quote": "据胡宗南部战史自述：驻守松潘的嫡系部队吃不惯青稞、水土不服，每天病死二三十人，甚至有一个整班的士兵因挖食毒野菜全部身亡！侧面可见红军徒步横穿草地何等恐怖！",
+          "highlight": "敌军在城内都日病死二三十人",
+          "credit": "国民党军第1军松潘驻防史料",
+          "id": "p19_ev1"
+        }
+      ]
+    },
+    {
+      "id": "P20",
+      "chapter_id": "ch07",
+      "chapter_name": "死亡草地",
+      "index_in_chapter": 1,
+      "crossing_step": 5,
+      "thumb_label": "七分水三分草",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep05_art_13_grassland_swamp_trap.jpg",
+        "fallback_asset": "assets/art/ep05_art_13_grassland_swamp_trap-placeholder.svg",
+        "wargame_id": null,
+        "badge": "水墨总述 · 吞人黑泥潭",
+        "motion": {
+          "from_scale": 1.05,
+          "to_scale": 1.0,
+          "from_x": -0.012,
+          "to_x": 0.012
+        }
+      },
+      "lines": [
+        {
+          "id": "L33",
+          "text": "松潘若尔盖草地根本不是风吹草低见牛羊的草原，而是海拔三千五百米的高寒沼泽，脚下“七分水、三分草”。表面看着绿油油，一脚踩偏就是深不见底的黑臭泥潭，越挣扎陷得越深！",
+          "spoken_chars": 72
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "死亡草地 · P20",
+        "title": "死亡陷阱：高寒黑沼泽",
+        "lines": [
+          {
+            "id": "p20_j1",
+            "line_id": "L33",
+            "before": "海拔3500m",
+            "mark": "七分水、三分草",
+            "after": "，一脚踏错坠黑泥潭！",
+            "mark_type": "wave"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L33",
+            "phrase": "松潘若尔盖"
+          },
+          "card_type": "photo",
+          "asset": "assets/evidence/ev_site_grassland.jpg",
+          "fallback_asset": "assets/evidence/ev_site_grassland-fallback.svg",
+          "title": "川西北若尔盖松潘草地实景",
+          "subtitle": "方圆数百里无村落、无道路、无饮用水",
+          "note": "遍地毒水淤泥，昼夜温差极大，白天冰雹暴雨、夜里寒风刺骨降至零下。",
+          "credit": "Wikimedia Commons · 实景档案",
+          "id": "p20_ev1"
+        },
+        {
+          "trigger": {
+            "line_id": "L33",
+            "phrase": "黑臭泥潭"
+          },
+          "card_type": "video_clip",
+          "asset": "assets/clips/clip_04_songpan_marsh.mp4",
+          "fallback_asset": "assets/clips/clip_04_songpan_marsh-fallback.svg",
+          "trim_start": 0.0,
+          "trim_end": 4.0,
+          "title": "若尔盖松潘草地沼泽实景",
+          "subtitle": "纪录片资料影像槽位 (4s)",
+          "credit": "资料影像：运行 scripts/cut_ep05_clips.sh 载入实景",
+          "id": "p20_ev2"
+        }
+      ]
+    },
+    {
+      "id": "P21",
+      "chapter_id": "ch07",
+      "chapter_name": "死亡草地",
+      "index_in_chapter": 2,
+      "crossing_step": 5,
+      "thumb_label": "煮皮带与挑青稞",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep05_art_14_boiling_leather_belt.jpg",
+        "fallback_asset": "assets/art/ep05_art_14_boiling_leather_belt-placeholder.svg",
+        "wargame_id": null,
+        "badge": "水墨总述 · 绝粮七昼夜",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.06,
+          "from_x": -0.015,
+          "to_x": 0.015
+        }
+      },
+      "lines": [
+        {
+          "id": "L34",
+          "text": "草地里没有一粒粮、没有一根干柴。干粮吃光了，战士们就把牛皮腰带剪成小段放在水壶里煮着嚼，甚至从前面部队骡马的粪便里，挑出没消化的青稞粒洗干净咽下去！",
+          "spoken_chars": 68
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "死亡草地 · P21",
+        "title": "煮牛皮带 · 挑青稞粒",
+        "lines": [
+          {
+            "id": "p21_j1",
+            "line_id": "L34",
+            "before": "无粮无柴：剪碎",
+            "mark": "牛皮腰带煮食",
+            "after": "，甚至马粪挑青稞！",
+            "mark_type": "hl"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L34",
+            "phrase": "牛皮腰带"
+          },
+          "card_type": "doc_quote",
+          "stamp": "草地记忆",
+          "title": "“煮皮带”与草地七昼夜饥寒",
+          "quote": "战士们戏称煮软的皮带是“吃煮牛肉”；因无干柴且不敢随便饮用腐水，腹泻与饥饿成为草地里比子弹更致命的杀手。",
+          "highlight": "绝粮七昼夜的极限求生",
+          "credit": "《红军不怕远征难》回忆录",
+          "id": "p21_ev1"
+        }
+      ]
+    },
+    {
+      "id": "P22",
+      "chapter_id": "ch07",
+      "chapter_name": "死亡草地",
+      "index_in_chapter": 3,
+      "crossing_step": 5,
+      "thumb_label": "担架上的周恩来",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep05_art_15_zhou_stretcher_marsh.jpg",
+        "fallback_asset": "assets/art/ep05_art_15_zhou_stretcher_marsh-placeholder.svg",
+        "wargame_id": null,
+        "badge": "水墨总述 · 泥水护送",
+        "motion": {
+          "from_scale": 1.06,
+          "to_scale": 1.0,
+          "from_x": 0.015,
+          "to_x": -0.012
+        }
+      },
+      "lines": [
+        {
+          "id": "L35",
+          "text": "极度的饥寒交迫让病魔肆虐，连周恩来都因肝脓肿高烧四十度陷入昏迷。陈赓和几十名战士轮流抬着竹担架，在齐腰深的泥水里一步一滑把周恩来抬出了草地。",
+          "spoken_chars": 66
+        },
+        {
+          "id": "L36",
+          "text": "更多的无名战士晚上背靠背挤着取暖，天亮后再也没醒来——他们坐在泥水里的身影，成了后续部队辨认方向的无声路标。",
+          "spoken_chars": 49
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "死亡草地 · P22",
+        "title": "无声路标 · 走出草地",
+        "lines": [
+          {
+            "id": "p22_j1",
+            "line_id": "L35",
+            "before": "周恩来高烧昏迷，",
+            "mark": "陈赓",
+            "after": "率战士泥水里抬担架救出！",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p22_j2",
+            "line_id": "L36",
+            "before": "牺牲战友成为后续部队辨认方向的",
+            "mark": "无声路标",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L35",
+            "phrase": "周恩来"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_zhou.jpg",
+          "fallback_asset": "assets/evidence/ev_person_zhou-fallback.svg",
+          "title": "周恩来（草地重病险些牺牲）",
+          "subtitle": "肝脓肿高烧40度陷入昏迷",
+          "note": "毛儿盖出发前便已病倒，全靠杨立三、陈赓与干部团战士死命轮班抬出死亡沼泽。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p22_ev1"
+        },
+        {
+          "trigger": {
+            "line_id": "L35",
+            "phrase": "陈赓"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_chengeng.jpg",
+          "fallback_asset": "assets/evidence/ev_person_chengeng-fallback.svg",
+          "title": "陈赓（红军干部团团长）",
+          "subtitle": "亲手组织担架队涉水护送周恩来",
+          "note": "多年后周恩来在陈赓与杨立三追悼会上曾动情落泪，铭记草地抬担架之恩。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p22_ev2"
+        }
+      ]
+    },
+    {
+      "id": "P23",
+      "chapter_id": "ch08",
+      "chapter_name": "包座破围",
+      "index_in_chapter": 0,
+      "crossing_step": 5,
+      "thumb_label": "包座救命大捷",
+      "visual": {
+        "type": "svg_route",
+        "asset": "assets/svg/ep05_svg_10_west_sichuan_grand.svg",
+        "fallback_asset": null,
+        "wargame_id": null,
+        "badge": "共享沙盘全景 · 包座砸开口",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L37",
+          "text": "8月底，红军拖着半条命刚走出草地，迎面就撞上了胡宗南卡在甘南咽喉的防线——如果这一仗打不赢，全军就会被逼回草地活活饿死！",
+          "spoken_chars": 54
+        },
+        {
+          "id": "L38",
+          "text": "万幸胡宗南做梦也没想到大军真能穿过草地，最初在包座只放了一个团。8月29日至31日，徐向前指挥红四方面军主力以迅雷不及掩耳之势发起包座战役，一举歼灭仓促增援的胡宗南王牌第49师大部，生生把北上甘南的生门砸开了！",
+          "spoken_chars": 99
+        }
+      ],
+      "svg_triggers": [
+        {
+          "line_id": "L37",
+          "phrase": "走出草地",
+          "step": 1
+        },
+        {
+          "line_id": "L38",
+          "phrase": "包座战役",
+          "step": 2
+        },
+        {
+          "line_id": "L38",
+          "phrase": "砸开了",
+          "step": 3
+        }
+      ],
+      "journal": {
+        "kicker": "包座破围 · P23",
+        "title": "8.29 包座救命大捷",
+        "lines": [
+          {
+            "id": "p23_j1",
+            "line_id": "L37",
+            "before": "刚出草地撞上胡宗南防线，输了就要",
+            "mark": "被逼回草地",
+            "after": "！",
+            "mark_type": "wave"
+          },
+          {
+            "id": "p23_j2",
+            "line_id": "L38",
+            "before": "徐向前打赢",
+            "mark": "包座战役",
+            "after": "，歼敌49师砸开北上生门！",
+            "mark_type": "dunder"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L38",
+            "phrase": "包座战役"
+          },
+          "card_type": "doc_quote",
+          "stamp": "关键硬仗",
+          "title": "1935.8.29–31 包座大捷（毙俘近五千）",
+          "quote": "胡宗南自以为草地是天然屏障，放松警戒。红军右路军以疲惫之师奇袭包座，歼灭国民党精锐第49师大部、击毙师长伍诚仁（重伤逃脱），缴获大批宝贵粮食与弹药！",
+          "highlight": "出草地后的救命一战",
+          "credit": "《红军长征战史》包座战役档案",
+          "id": "p23_ev1"
+        }
+      ]
+    },
+    {
+      "id": "P24",
+      "chapter_id": "ch08",
+      "chapter_name": "包座破围",
+      "index_in_chapter": 1,
+      "crossing_step": 5,
+      "thumb_label": "百日绝地全景",
+      "visual": {
+        "type": "svg_route",
+        "asset": "assets/svg/ep05_svg_10_west_sichuan_grand.svg",
+        "fallback_asset": null,
+        "wargame_id": null,
+        "badge": "共享沙盘复盘 · 极限刻度",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L39",
+          "text": "回头看这短短一百多天：红军没有踏进富饶四川盆地半步，硬是踩着川西高原的生死边缘，连过彝海、大渡河、泸定桥、夹金山、松潘草地与包座防线，把蒋介石几十万追兵彻底甩在了身后！",
+          "spoken_chars": 75
+        }
+      ],
+      "svg_triggers": [
+        {
+          "line_id": "L39",
+          "phrase": "彝海",
+          "step": 1
+        },
+        {
+          "line_id": "L39",
+          "phrase": "夹金山",
+          "step": 2
+        },
+        {
+          "line_id": "L39",
+          "phrase": "包座",
+          "step": 3
+        }
+      ],
+      "journal": {
+        "kicker": "包座破围 · P24",
+        "title": "川西百日极限大突围",
+        "lines": [
+          {
+            "id": "p24_j1",
+            "line_id": "L39",
+            "before": "一百余天踩着川西绝壁连闯六关，彻底",
+            "mark": "甩开追兵",
+            "after": "！",
+            "mark_type": "circle"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L39",
+            "phrase": "一百多天"
+          },
+          "card_type": "doc_quote",
+          "stamp": "极限刻度",
+          "title": "1935.5 — 1935.8 人类意志奇迹",
+          "quote": "一昼夜240里夺泸定 · 海拔4114米单衣翻雪山 · 海拔3500米绝粮穿沼泽 · 出草地即破胡宗南王牌49师。",
+          "highlight": "每一步都是脚板丈量的信念",
+          "credit": "《地图里的长征》EP05 战局复盘",
+          "id": "p24_ev1"
+        }
+      ]
+    },
+    {
+      "id": "P25",
+      "chapter_id": "ch09",
+      "chapter_name": "腊子口哈达铺",
+      "index_in_chapter": 0,
+      "crossing_step": 5,
+      "thumb_label": "巴西暗夜危局",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep05_art_16_baxi_midnight_decision.jpg",
+        "fallback_asset": "assets/art/ep05_art_16_baxi_midnight_decision-placeholder.svg",
+        "wargame_id": null,
+        "badge": "水墨总述 · 深夜密电",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.06,
+          "from_x": -0.015,
+          "to_x": 0.015
+        }
+      },
+      "lines": [
+        {
+          "id": "L40",
+          "text": "然而自然绝境刚走完，一场比雪山草地更凶险的内部危机突然爆发了！",
+          "spoken_chars": 29
+        },
+        {
+          "id": "L41",
+          "text": "9月初在川甘边界的巴西，率领左路军的张国焘公开违抗中央，甚至发来密电企图武力裹挟党中央南下！千钧一发之际，前敌总指挥部参谋长叶剑英连夜把密电送到毛泽东手中。",
+          "spoken_chars": 73
+        },
+        {
+          "id": "L42",
+          "text": "毛泽东后来回忆说，那是自己“一生中最黑暗的时刻”。当机立断，毛泽东、周恩来、张闻天半夜果断率领红一、红三军团悄然北上脱离险境！",
+          "spoken_chars": 54
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "腊子口哈达铺 · P25",
+        "title": "巴西暗夜：一生最暗时刻",
+        "lines": [
+          {
+            "id": "p25_j1",
+            "line_id": "L41",
+            "before": "张国焘密电企图胁迫南下，",
+            "mark": "叶剑英",
+            "after": "连夜送来救命密电！",
+            "mark_type": "circle"
+          },
+          {
+            "id": "p25_j2",
+            "line_id": "L42",
+            "before": "毛泽东果断率红一、三军团",
+            "mark": "半夜悄然北上",
+            "after": "！",
+            "mark_type": "dunder"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L41",
+            "phrase": "叶剑英"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_yejianying.jpg",
+          "fallback_asset": "assets/evidence/ev_person_yejianying-fallback.svg",
+          "title": "叶剑英（前敌总指挥部参谋长）",
+          "subtitle": "巴西暗夜机智送密电",
+          "note": "毛泽东后来多次由衷称赞：“诸葛一生唯谨慎，吕端大事不糊涂！”",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p25_ev1"
+        },
+        {
+          "trigger": {
+            "line_id": "L42",
+            "phrase": "毛泽东"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_mao.jpg",
+          "fallback_asset": "assets/evidence/ev_person_mao-fallback.svg",
+          "title": "毛泽东：一生中最黑暗的时刻",
+          "subtitle": "1935.9.9 巴西连夜紧急决断",
+          "note": "在毫无内斗流血的前提下，果断带核心火种率先北上，保住了中国革命的希望。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p25_ev2"
+        }
+      ]
+    },
+    {
+      "id": "P26",
+      "chapter_id": "ch09",
+      "chapter_name": "腊子口哈达铺",
+      "index_in_chapter": 1,
+      "crossing_step": 5,
+      "thumb_label": "腊子口绝壁破关",
+      "visual": {
+        "type": "svg_wargame",
+        "asset": "assets/svg/ep05_svg_11_lazikou_cliff_wargame.svg",
+        "fallback_asset": null,
+        "wargame_id": "wg_lazikou_cliff",
+        "badge": "兵棋推演⑤ · 一线天吊绳破关",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L43",
+          "text": "北上刚走到川甘交界，长征最后一道“鬼门关”——腊子口挡住了去路。峡口宽仅八米、两侧是百米悬崖，木桥和碉堡构成死亡交叉火力网，正面冲锋十几次全被压了下来。",
+          "spoken_chars": 66
+        },
+        {
+          "id": "L44",
+          "text": "关键时刻挺身而出的，正是四个月前飞夺泸定桥的同一支尖刀——王开湘、杨成武的红四团！一名绰号“云贵川”的苗族战士徒手攀上百米绝壁，放下绑腿拧成的长绳吊兵上崖，居高临下把手榴弹雨点般砸进敌军碉堡，一夜踏平腊子口！",
+          "spoken_chars": 93
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "腊子口哈达铺 · P26",
+        "title": "红四团再破最后鬼门关",
+        "lines": [
+          {
+            "id": "p26_j1",
+            "line_id": "L43",
+            "before": "宽仅8米百米悬崖",
+            "mark": "腊子口",
+            "after": "，正面强攻受阻。",
+            "mark_type": "wave"
+          },
+          {
+            "id": "p26_j2",
+            "line_id": "L44",
+            "before": "飞夺泸定桥的",
+            "mark": "红四团",
+            "after": "再出奇兵：苗族战士攀崖吊绳破关！",
+            "mark_type": "dunder"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L43",
+            "phrase": "腊子口"
+          },
+          "card_type": "photo",
+          "asset": "assets/evidence/ev_site_lazikou.jpg",
+          "fallback_asset": "assets/evidence/ev_site_lazikou-fallback.svg",
+          "title": "甘肃迭部腊子口“一线天”",
+          "subtitle": "两山对峙宽仅8米 · 一夫当关万夫莫开",
+          "note": "这仗若输，红军将被逼回无粮草地；赢了，眼前就是开阔的甘肃黄土高原！",
+          "credit": "Wikimedia Commons · 实景档案",
+          "id": "p26_ev1"
+        },
+        {
+          "trigger": {
+            "line_id": "L44",
+            "phrase": "手榴弹"
+          },
+          "card_type": "video_clip",
+          "asset": "assets/clips/clip_05_lazikou_gorge.mp4",
+          "fallback_asset": "assets/clips/clip_05_lazikou_gorge-fallback.svg",
+          "trim_start": 0.0,
+          "trim_end": 4.0,
+          "title": "腊子口一线天与哈达铺实景",
+          "subtitle": "纪录片资料影像槽位 (4s)",
+          "credit": "资料影像：运行 scripts/cut_ep05_clips.sh 载入实景",
+          "id": "p26_ev2"
+        }
+      ]
+    },
+    {
+      "id": "P27",
+      "chapter_id": "ch09",
+      "chapter_name": "腊子口哈达铺",
+      "index_in_chapter": 2,
+      "crossing_step": 5,
+      "thumb_label": "旧报纸改写命运",
+      "visual": {
+        "type": "svg_route",
+        "asset": "assets/svg/ep05_svg_12_hadapu_to_shaanbei.svg",
+        "fallback_asset": null,
+        "wargame_id": null,
+        "badge": "情报反转 · 哈达铺旧报",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L45",
+          "text": "踏破腊子口冲进甘肃哈达铺，一个令人意想不到的反转发生了：红军在深山里转战整整一年、走了两万里，其实和外界早就断了联系，最终到底去哪儿落脚还没敲定！",
+          "spoken_chars": 67
+        },
+        {
+          "id": "L46",
+          "text": "就在哈达铺的邮政代办所里，侦察连意外翻出一大捆国民党《大公报》和《晋阳日报》。毛泽东和聂荣臻在油灯下一翻，眼睛瞬间亮了——报纸上赫然登着“剿匪”消息：陕北刘志丹、徐海东的红军根据地不仅还在，而且正打得风生水起！",
+          "spoken_chars": 90
+        }
+      ],
+      "svg_triggers": [
+        {
+          "line_id": "L45",
+          "phrase": "哈达铺",
+          "step": 1
+        },
+        {
+          "line_id": "L46",
+          "phrase": "刘志丹",
+          "step": 3
+        }
+      ],
+      "journal": {
+        "kicker": "腊子口哈达铺 · P27",
+        "title": "一摞旧报纸定乾坤！",
+        "lines": [
+          {
+            "id": "p27_j1",
+            "line_id": "L45",
+            "before": "走了两万里其实还不知道去哪落脚！",
+            "mark": "哈达铺",
+            "after": "迎来大反转！",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p27_j2",
+            "line_id": "L46",
+            "before": "从国民党",
+            "mark": "《大公报》",
+            "after": "意外得知：陕北还有刘志丹红军！",
+            "mark_type": "circle"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L46",
+            "phrase": "大公报"
+          },
+          "card_type": "doc_quote",
+          "stamp": "历史奇观",
+          "title": "1935.7 国民党报纸意外送来“大礼包”",
+          "quote": "报纸原本吹嘘围剿进展，却无意间泄露了陕北红25军与陕甘红26、27军胜利会师、控制六座县城的详尽位置——中央红军终于找到了家！",
+          "highlight": "感谢国民党报纸送来好消息！",
+          "credit": "甘肃宕昌哈达铺长征纪念馆档案",
+          "id": "p27_ev1"
+        }
+      ]
+    },
+    {
+      "id": "P28",
+      "chapter_id": "ch09",
+      "chapter_name": "腊子口哈达铺",
+      "index_in_chapter": 3,
+      "crossing_step": 5,
+      "thumb_label": "下一站直抵陕北",
+      "visual": {
+        "type": "svg_route",
+        "asset": "assets/svg/ep05_svg_12_hadapu_to_shaanbei.svg",
+        "fallback_asset": null,
+        "wargame_id": null,
+        "badge": "下集预告 · 六盘山吴起镇",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L47",
+          "text": "那一夜，毛泽东在哈达铺关帝庙里激动地向全军宣布：“感谢国民党的报纸给我们送来了好消息——到陕北去，那里有刘志丹的红军，就是我们的落脚点！”",
+          "spoken_chars": 60
+        },
+        {
+          "id": "L48",
+          "text": "下一站大结局，咱们看这支历经两万五千里淬火的铁军，如何翻越最后一道高峰六盘山、吴起镇切尾巴，最终在陕北黄土高原胜利大会师！",
+          "spoken_chars": 56
+        }
+      ],
+      "svg_triggers": [
+        {
+          "line_id": "L47",
+          "phrase": "哈达铺",
+          "step": 1
+        },
+        {
+          "line_id": "L48",
+          "phrase": "六盘山",
+          "step": 2
+        },
+        {
+          "line_id": "L48",
+          "phrase": "陕北",
+          "step": 3
+        }
+      ],
+      "journal": {
+        "kicker": "腊子口哈达铺 · P28",
+        "title": "下一站：六盘山与陕北",
+        "lines": [
+          {
+            "id": "p28_j1",
+            "line_id": "L47",
+            "before": "哈达铺定方向：",
+            "mark": "到陕北去，那里就是我们的家",
+            "after": "！",
+            "mark_type": "dunder"
+          },
+          {
+            "id": "p28_j2",
+            "line_id": "L48",
+            "before": "大结局预告：",
+            "mark": "六盘山 · 吴起镇 · 三军大会师",
+            "after": "。",
+            "mark_type": "hl"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L48",
+            "phrase": "六盘山"
+          },
+          "card_type": "doc_quote",
+          "stamp": "EP06 终章预告",
+          "title": "“今日长缨在手，何时缚住苍龙？”",
+          "quote": "从哈达铺休整出发，翻越海拔近三千米的六盘山，1935年10月19日抵达陕北吴起镇——中央红军二万五千里长征即将画上壮丽句号。",
+          "highlight": "EP06 陕北会师大结局",
+          "credit": "《地图里的长征》EP06 预告",
+          "id": "p28_ev1"
+        }
+      ]
+    }
+  ]
+}

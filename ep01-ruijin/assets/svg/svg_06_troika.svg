@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <title>红军三人团指挥权与毛泽东边缘化</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <marker id="arr-ink" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#3a332c"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .kicker { font-size: 15px; fill: #8a2a22; letter-spacing: 3px; font-weight: 600; }
+      .h1 { font-size: 32px; fill: #2c261f; font-weight: 700; }
+      .h2 { font-size: 22px; fill: #2c261f; font-weight: 700; }
+      .body { font-size: 16px; fill: #3a332c; }
+      .muted { font-size: 13px; fill: #6e675c; }
+      .stamp { fill: none; stroke: #c31b1b; stroke-width: 2.2; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f6f1e6"/>
+  <rect x="18" y="18" width="924" height="504" fill="none" stroke="#c8bc9f" stroke-width="1.2"/>
+  <rect x="24" y="24" width="912" height="492" fill="none" stroke="#d8ceb7" stroke-width="0.8" stroke-dasharray="4 3"/>
+  <path d="M18,38 L18,18 L38,18 M922,18 L942,18 L942,38 M18,502 L18,522 L38,522 M922,522 L942,522 L942,502" fill="none" stroke="#c31b1b" stroke-width="2.2"/>
+
+  <text x="64" y="74" class="sans kicker">COMMAND SHIFT · 1934 中央苏区</text>
+  <text x="64" y="116" class="serif h1">最危险的节骨眼，红军指挥权换人了</text>
+  <line x1="64" y1="134" x2="600" y2="134" stroke="#c31b1b" stroke-width="2"/>
+
+  <!-- Top box: Troika -->
+  <rect x="64" y="164" width="832" height="186" rx="8" fill="#fbf7ef" stroke="#c31b1b" stroke-width="1.6"/>
+  <rect x="64" y="164" width="832" height="40" rx="8" fill="#f2dfd9"/>
+  <text x="86" y="190" class="serif" font-size="18" font-weight="700" fill="#8a2a22">最高军事决策核心：「三人团」</text>
+
+  <g transform="translate(94,224)">
+    <rect width="230" height="104" rx="6" fill="#f6f1e6" stroke="#c8bc9f" stroke-width="1.2"/>
+    <text x="115" y="36" text-anchor="middle" class="serif" font-size="24" font-weight="700" fill="#2c261f">博 古</text>
+    <text x="115" y="64" text-anchor="middle" class="sans" font-size="15" fill="#8a2a22" font-weight="700">政治总负责</text>
+    <text x="115" y="88" text-anchor="middle" class="sans muted">中共临时中央总负责人</text>
+  </g>
+  <g transform="translate(365,224)">
+    <rect width="230" height="104" rx="6" fill="#f6f1e6" stroke="#c31b1b" stroke-width="1.6"/>
+    <text x="115" y="36" text-anchor="middle" class="serif" font-size="24" font-weight="700" fill="#c31b1b">李 德</text>
+    <text x="115" y="64" text-anchor="middle" class="sans" font-size="15" fill="#c31b1b" font-weight="700">实际拍板军事</text>
+    <text x="115" y="88" text-anchor="middle" class="sans muted">共产国际顾问 · 照搬欧洲阵地战</text>
+  </g>
+  <g transform="translate(636,224)">
+    <rect width="230" height="104" rx="6" fill="#f6f1e6" stroke="#c8bc9f" stroke-width="1.2"/>
+    <text x="115" y="36" text-anchor="middle" class="serif" font-size="24" font-weight="700" fill="#2c261f">周恩来</text>
+    <text x="115" y="64" text-anchor="middle" class="sans" font-size="15" fill="#2b4c7e" font-weight="700">统筹与军事执行</text>
+    <text x="115" y="88" text-anchor="middle" class="sans muted">负责部队调度、后勤与秘密统战</text>
+  </g>
+
+  <!-- Divider & Marginalized box -->
+  <line x1="64" y1="376" x2="896" y2="376" stroke="#c8bc9f" stroke-width="1.2" stroke-dasharray="6 5"/>
+  <rect x="64" y="396" width="832" height="84" rx="6" fill="#ece6da" stroke="#b0a592" stroke-width="1.2"/>
+  <text x="92" y="432" class="serif" font-size="22" font-weight="700" fill="#5c5348">毛泽东（被排挤出军事指挥核心）</text>
+  <text x="92" y="460" class="sans muted">曾指挥赢下前三次反“围剿”，此时靠边站，后赴于都何屋养病并做基层调研</text>
+  <rect x="756" y="416" width="112" height="40" rx="4" fill="none" stroke="#6e675c" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <text x="812" y="442" text-anchor="middle" class="serif" font-size="18" fill="#6e675c">靠边站</text>
+
+</svg>

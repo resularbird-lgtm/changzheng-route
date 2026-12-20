@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>《地图里的长征》EP05 · 彝海结盟、泸定桥与雪山草地（v8.1 宣纸Q版兵棋引擎）</title>
+<style>
+:root{
+  --paper:#f6f1e6; --cream:#fbf7ef; --ink:#2c261f; --muted:#6e675c;
+  --red:#c31b1b; --gold:#b0893e; --blue:#2b4c7e;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:100%;height:100%;background:#1e1b17;display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;}
+#stage{position:relative;width:min(100vw,calc(100vh * 16 / 9));aspect-ratio:16/9;background:var(--paper);color:var(--ink);overflow:hidden;container-type:inline-size;box-shadow:0 16px 60px rgba(0,0,0,.55);}
+
+/* Top Bar */
+#topbar{position:absolute;left:1.5%;right:1.5%;top:1.15%;z-index:12;display:flex;justify-content:space-between;align-items:center;pointer-events:none;}
+#badge{background:rgba(255,252,245,.94);border:1px solid rgba(176,137,62,.52);padding:.24em .92em;border-radius:999px;font-size:1.0cqw;letter-spacing:.08em;color:#3a332c;font-weight:600;}
+#clock-pill{background:rgba(255,252,245,.88);border:1px solid rgba(44,38,31,.16);padding:.2em .78em;border-radius:999px;font-size:.84cqw;color:var(--muted);font-variant-numeric:tabular-nums;}
+
+/* v8.1 3-Zone Grid */
+#explain{position:absolute;z-index:6;left:1.4%;right:1.4%;top:5.8%;bottom:12.8%;display:grid;grid-template-columns:58% minmax(0,1fr);grid-template-rows:13% auto minmax(0,1fr);gap:.85% 1.35%;}
+
+/* Left Row 1: Chapter Filmstrip */
+#strip{grid-column:1;grid-row:1;min-width:0;min-height:0;display:flex;gap:1.2%;}
+.thumb{position:relative;flex:1;min-width:0;overflow:hidden;border-radius:.42cqw;background:#e7e0d0;box-shadow:0 .26cqw .8cqw rgba(60,45,20,.10);cursor:pointer;transition:box-shadow .22s ease;display:flex;align-items:center;justify-content:center;}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+.thumb .svg-mini{font-family:"Songti SC",serif;font-size:.86cqw;color:#6e675c;padding:.3em;text-align:center;}
+.thumb.held{box-shadow:0 0 0 2.4px var(--red), 0 .32cqw 1cqw rgba(60,45,20,.16);}
+.thumb figcaption{position:absolute;left:.36cqw;bottom:.26cqw;font-size:.72cqw;letter-spacing:.04em;color:#fffdf8;background:rgba(28,22,16,.68);padding:.08em .42em;border-radius:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:92%;}
+.thumb.held figcaption{background:var(--red);}
+
+/* Left Row 2: 6-Step Progress Bar */
+#crossing-bar{grid-column:1;grid-row:2;display:grid;grid-template-columns:repeat(6,1fr);gap:.46cqw;padding:.26cqw .38cqw;background:#efe7d6;border:1px solid #dfd4be;border-radius:.4cqw;}
+.c-pill{text-align:center;font-size:.74cqw;font-weight:600;color:#7a7165;padding:.24em .18em;border-radius:.28cqw;background:rgba(255,252,245,.58);border:1px solid transparent;transition:all .22s ease;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.c-pill.done{color:#5c4d3c;background:#f7f1e4;border-color:#d4c6a8;}
+.c-pill.active{color:#fffdf8;background:var(--red);border-color:var(--red);box-shadow:0 .18cqw .55cqw rgba(195,27,27,.28);}
+
+/* Left Row 3: Overview & Wargame Canvas */
+#lighttable{grid-column:1;grid-row:3;min-width:0;min-height:0;background:#e6eaee;border-radius:.55cqw;padding:.58cqw;box-shadow:inset 0 0 0 1px #c5cad1, 0 .5cqw 1.3cqw rgba(40,40,40,.08);}
+.lt-glass{position:relative;width:100%;height:100%;background:var(--paper);border-radius:.38cqw;overflow:hidden;box-shadow:inset 0 0 1.6cqw rgba(150,140,120,.25);perspective:1500px;}
+.corner{position:absolute;width:1.1cqw;height:1.1cqw;border:1.6px solid var(--red);z-index:8;pointer-events:none;}
+.c1{left:1.4%;top:2.2%;border-right:0;border-bottom:0;}
+.c2{right:1.4%;top:2.2%;border-left:0;border-bottom:0;}
+.c3{left:1.4%;bottom:2.2%;border-right:0;border-top:0;}
+.c4{right:1.4%;bottom:2.2%;border-left:0;border-top:0;}
+
+.lt-slot{position:absolute;inset:0;opacity:0;transform:rotateY(-64deg);transform-origin:left center;transform-style:preserve-3d;backface-visibility:hidden;transition:transform .62s cubic-bezier(.22,.7,.25,1), opacity .32s ease;overflow:hidden;background:var(--paper);}
+.lt-slot.instant{transition:none !important;}
+.lt-slot.on{opacity:1;transform:rotateY(0deg);z-index:3;}
+.lt-slot.leaving{opacity:0;transform:rotateY(68deg);z-index:2;}
+
+.lt-media{position:relative;width:100%;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--paper);}
+.lt-media img.lt-img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform;}
+.lt-media .svg-host{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;}
+.lt-media .svg-host svg{width:100%;height:100%;display:block;}
+.lt-badge{position:absolute;left:2%;bottom:3.2%;z-index:7;font-size:.8cqw;letter-spacing:.06em;color:#fffdf8;background:rgba(28,22,16,.72);padding:.18em .65em;border-radius:3px;}
+.wg-hud{position:absolute;right:2%;top:3%;z-index:7;font-size:.76cqw;font-weight:700;color:#8a2a22;background:rgba(251,247,239,.92);border:1px solid #d5c7a7;padding:.18em .65em;border-radius:999px;display:none;}
+
+/* Right Column: Stacked Dual Deck */
+#right-col{grid-column:2;grid-row:1 / span 3;min-width:0;min-height:0;height:100%;display:flex;flex-direction:column;gap:1.1cqw;}
+#journal{flex:0 0 40%;min-height:0;background:#f7f1e4;color:var(--ink);border-radius:.55cqw;border:1px solid #e4d8c0;box-shadow:0 .4cqw 1.1cqw rgba(60,45,20,.08);padding:1.12cqw 1.8cqw .98cqw 1.32cqw;overflow:hidden;display:flex;flex-direction:column;}
+.j-kicker{font-size:.84cqw;letter-spacing:.14em;color:#8a2a22;margin-bottom:.28cqw;font-weight:600;}
+.j-title{font-family:"Kaiti SC","STKaiti","KaiTi","Songti SC",serif;font-size:1.64cqw;font-weight:700;line-height:1.25;position:relative;display:inline-block;align-self:flex-start;margin-bottom:.65cqw;}
+.j-title .ule{position:absolute;left:0;right:0;bottom:-.16em;height:.22em;width:100%;}
+.j-title .ule path{fill:none;stroke:#b42318;stroke-width:3.2;stroke-linecap:round;}
+.j-body{font-family:"Kaiti SC","STKaiti","KaiTi","Songti SC",serif;display:flex;flex-direction:column;gap:.44cqw;padding-right:.4cqw;overflow:hidden;}
+.j-line{font-size:1.05cqw;line-height:1.6;color:#2c261f;}
+
+.mark{position:relative;display:inline-block;padding:0 .12em;}
+.hl-bar{position:absolute;left:-.1em;right:-.1em;top:.14em;bottom:.08em;background:rgba(255,214,70,.58);transform:scaleX(0);transform-origin:left center;z-index:0;border-radius:2px;}
+.mark-txt{position:relative;z-index:1;}
+.mark.is-circle .mark-txt,.mark.is-dunder .mark-txt{font-weight:700;color:#9d1717;}
+.circle-svg,.wave-svg,.dunder-svg{position:absolute;pointer-events:none;overflow:visible;z-index:2;}
+.circle-svg{left:-10%;top:-24%;width:120%;height:148%;}
+.circle-svg ellipse{fill:none;stroke:var(--red);stroke-width:2.3;}
+.wave-svg{left:0;top:88%;width:100%;height:.46em;}
+.wave-svg path{fill:none;stroke:var(--red);stroke-width:2.3;stroke-linecap:round;}
+.dunder-svg{left:0;top:90%;width:100%;height:.44em;}
+.dunder-svg path{fill:none;stroke:var(--red);stroke-width:1.8;stroke-linecap:round;}
+
+/* Evidence Deck */
+#evidence-deck{flex:1 1 57.5%;min-height:0;background:#fbf7ef;border-radius:.55cqw;border:1px solid #dcd0b8;box-shadow:0 .45cqw 1.3cqw rgba(60,45,20,.10);display:flex;flex-direction:column;overflow:hidden;position:relative;}
+#ev-header{display:flex;align-items:center;justify-content:space-between;padding:.54cqw 1.1cqw;background:#efe7d5;border-bottom:1px solid #dfd4be;flex:0 0 auto;}
+.ev-head-left{display:flex;align-items:center;gap:.55cqw;}
+.ev-tag{font-size:.76cqw;font-weight:700;letter-spacing:.1em;padding:.14em .58em;border-radius:3px;background:#8a2a22;color:#fffdf8;}
+.ev-tag.t-photo{background:#8a6017;}
+.ev-tag.t-doc{background:#3a332c;}
+.ev-tag.t-cipher{background:#2b4c7e;}
+.ev-tag.t-video{background:#c31b1b;}
+#ev-counter{font-size:.8cqw;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums;}
+.ev-dots{display:flex;gap:.35cqw;align-items:center;}
+.ev-dot{width:.5cqw;height:.5cqw;border-radius:50%;background:#cfc2a7;cursor:pointer;}
+.ev-dot.on{background:var(--red);transform:scale(1.22);}
+
+#ev-stage{position:relative;flex:1;min-height:0;overflow:hidden;}
+.ev-card{position:absolute;inset:0;padding:.9cqw 1.08cqw .8cqw;display:flex;opacity:0;transform:translateX(14%);transition:transform .38s cubic-bezier(.22,.72,.24,1), opacity .28s ease;background:#fbf7ef;}
+.ev-card.instant{transition:none !important;}
+.ev-card.on{opacity:1;transform:translateX(0);z-index:3;}
+.ev-card.leaving{opacity:0;transform:translateX(-12%);z-index:2;}
+
+.ev-portrait{display:grid;grid-template-columns:40% minmax(0,1fr);gap:1.02cqw;width:100%;height:100%;align-items:center;}
+.ev-photo-frame{position:relative;width:100%;height:100%;background:#e7dfd0;border:2px solid #d5c8ad;border-radius:.35cqw;overflow:hidden;}
+.ev-photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:saturate(0.76) sepia(0.16) contrast(0.98);}
+.ev-bio{display:flex;flex-direction:column;justify-content:center;gap:.38cqw;min-width:0;height:100%;}
+.ev-bio h3{font-family:"Songti SC","Noto Serif SC",serif;font-size:1.38cqw;font-weight:700;color:var(--ink);line-height:1.22;}
+.ev-bio .ev-sub{font-size:.85cqw;color:#8a2a22;font-weight:600;}
+.ev-bio .ev-note{font-size:.92cqw;line-height:1.54;color:#3a332c;}
+.ev-credit{margin-top:auto;font-size:.71cqw;color:#857d71;border-top:1px dashed #dfd4be;padding-top:.3cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+.ev-landscape{display:flex;flex-direction:column;gap:.5cqw;width:100%;height:100%;}
+.ev-landscape .ev-photo-frame{flex:1 1 68%;min-height:0;}
+.ev-landscape .ev-photo-frame img{object-position:center center;}
+.ev-cap-bar h3{font-family:"Songti SC",serif;font-size:1.15cqw;font-weight:700;}
+.ev-cap-bar p{font-size:.85cqw;color:#4a433a;line-height:1.44;}
+
+.ev-doc{width:100%;height:100%;background:#f5edd9;border:1px solid #d5c7a7;border-radius:.35cqw;padding:.92cqw 1.1cqw;display:flex;flex-direction:column;position:relative;overflow:hidden;}
+.ev-doc::before{content:"";position:absolute;inset:.34cqw;border:1px dashed rgba(176,137,62,.45);pointer-events:none;border-radius:.22cqw;}
+.ev-stamp{position:absolute;right:1.02cqw;top:.8cqw;border:1.8px solid var(--red);color:var(--red);font-family:"Songti SC",serif;font-size:.82cqw;font-weight:700;padding:.12em .46em;border-radius:3px;transform:rotate(-6deg);opacity:.86;}
+.ev-doc h3{font-family:"Songti SC",serif;font-size:1.18cqw;font-weight:700;padding-right:6.5cqw;margin-bottom:.46cqw;}
+.ev-doc blockquote{font-family:"Kaiti SC","STKaiti","Songti SC",serif;font-size:1.02cqw;line-height:1.64;color:#2c261f;border-left:3px solid var(--red);padding-left:.72cqw;margin:auto 0;}
+.ev-doc .doc-hl{background:rgba(255,214,70,.56);padding:0 .16em;border-radius:2px;font-weight:700;color:#8a1a1a;}
+
+.ev-cipher{width:100%;height:100%;display:flex;flex-direction:column;gap:.52cqw;}
+.ev-cipher h3{font-family:"Songti SC",serif;font-size:1.16cqw;font-weight:700;}
+.cipher-cols{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:.72cqw;}
+.c-box{border-radius:.35cqw;padding:.72cqw .82cqw;display:flex;flex-direction:column;gap:.38cqw;overflow:hidden;}
+.c-box.blue{background:#e7edf5;border:1.5px solid #8ea6c5;}
+.c-box.red{background:#f7e4df;border:1.5px solid #d58b84;}
+.c-box .c-lbl{font-size:.79cqw;font-weight:700;}
+.c-box.blue .c-lbl{color:var(--blue);}
+.c-box.red .c-lbl{color:var(--red);}
+.c-box p{font-family:"Kaiti SC","Songti SC",serif;font-size:.94cqw;line-height:1.54;}
+
+.ev-video{display:flex;flex-direction:column;gap:.46cqw;width:100%;height:100%;}
+.ev-vid-frame{position:relative;flex:1 1 74%;min-height:0;background:#1e1b18;border-radius:.35cqw;overflow:hidden;border:1.5px solid #c8bc9f;}
+.ev-vid-frame video,.ev-vid-frame img{width:100%;height:100%;object-fit:cover;display:block;}
+.ev-vid-pill{position:absolute;left:.55cqw;top:.5cqw;background:rgba(195,27,27,.88);color:#fff;font-size:.72cqw;font-weight:700;padding:.14em .54em;border-radius:3px;}
+
+#ev-prog-track{height:.22cqw;background:#e6dcc8;width:100%;flex:0 0 auto;}
+#ev-prog-fill{height:100%;width:0%;background:var(--red);}
+
+/* Subtitles & Controls */
+#subtitles{position:absolute;left:6%;right:6%;bottom:5.6%;z-index:14;text-align:center;pointer-events:none;min-height:2.2em;}
+#subtitles span{display:inline-block;max-width:100%;background:rgba(255,252,245,.95);color:var(--ink);font-size:1.26cqw;line-height:1.48;padding:.26em .82em;border-radius:.3em;border-bottom:2px solid var(--red);box-shadow:0 .25cqw .8cqw rgba(40,30,15,.09);}
+#subtitles.off,#subtitles:empty{display:none;}
+
+#controls{position:absolute;left:0;right:0;bottom:0;z-index:16;display:flex;align-items:center;gap:.42cqw;padding:.45cqw .9cqw .56cqw;background:linear-gradient(transparent,rgba(243,238,228,.97) 28%);font-size:.82cqw;color:#3a332c;}
+#controls button,#controls label.file-btn{appearance:none;border:1px solid rgba(60,48,30,.24);background:rgba(255,252,245,.92);color:#3a332c;border-radius:999px;padding:.22em .62em;cursor:pointer;font-size:.8cqw;white-space:nowrap;}
+#controls button:hover,#controls label.file-btn:hover{border-color:var(--gold);background:#fff;}
+#controls input[type="file"]{display:none;}
+#seek{flex:1;cursor:pointer;accent-color:var(--red);min-width:8cqw;}
+.ctl-pill{display:flex;align-items:center;gap:.26cqw;background:rgba(255,252,245,.88);border:1px solid rgba(60,48,30,.18);padding:.12em .48em;border-radius:999px;white-space:nowrap;}
+.ctl-pill input{width:4.8cqw;accent-color:var(--gold);cursor:pointer;}
+#time-lab{min-width:7.6cqw;text-align:right;font-variant-numeric:tabular-nums;}
+#ch-select{border:1px solid rgba(60,48,30,.22);background:rgba(255,252,245,.92);color:#3a332c;border-radius:999px;padding:.18em .48em;font-size:.8cqw;cursor:pointer;}
+
+#start-gate{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(246,241,230,.82);backdrop-filter:blur(2px);cursor:pointer;text-align:center;padding:3%;}
+#start-gate h1{font-family:"Songti SC","Noto Serif SC",serif;font-size:2.65cqw;margin-bottom:.5cqw;color:var(--ink);}
+#start-gate .sub{font-size:1.05cqw;color:#5c5348;margin-bottom:1.3cqw;max-width:78%;}
+#start-gate .go{font-size:1.32cqw;padding:.62em 1.55em;background:var(--red);color:#fff;border:none;border-radius:999px;letter-spacing:.08em;cursor:pointer;box-shadow:0 .4cqw 1.2cqw rgba(195,27,27,.28);}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="topbar">
+    <div id="badge">地图里的长征 · EP05 彝海结盟、泸定桥与雪山草地</div>
+    <div id="clock-pill">v8.1 Q版兵棋 · 估速模式 4.3字/s</div>
+  </div>
+
+  <div id="explain">
+    <div id="strip"></div>
+    <div id="crossing-bar"></div>
+    <div id="lighttable">
+      <div class="lt-glass">
+        <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+        <div class="wg-hud" id="wg-hud">Q版兵棋实时推演</div>
+        <div class="lt-slot" id="lt-slot-a"></div>
+        <div class="lt-slot" id="lt-slot-b"></div>
+      </div>
+    </div>
+
+    <div id="right-col">
+      <div id="journal">
+        <div class="j-kicker" id="j-kicker">川西边缘 · P01</div>
+        <h2 class="j-title" id="j-title">
+          <span id="j-title-txt">绝不进四川盆地</span>
+          <svg class="ule" viewBox="0 0 260 8" preserveAspectRatio="none"><path id="j-title-ule" d="M2,5 C50,2 120,7 180,4 220,2 245,6 258,4" pathLength="1"/></svg>
+        </h2>
+        <div class="j-body" id="j-body"></div>
+      </div>
+
+      <div id="evidence-deck">
+        <div id="ev-header">
+          <div class="ev-head-left">
+            <span class="ev-tag" id="ev-tag">历史档案</span>
+            <span id="ev-counter">史料 1 / 2</span>
+          </div>
+          <div class="ev-dots" id="ev-dots"></div>
+        </div>
+        <div id="ev-stage">
+          <div class="ev-card" id="ev-slot-a"></div>
+          <div class="ev-card" id="ev-slot-b"></div>
+        </div>
+        <div id="ev-prog-track"><div id="ev-prog-fill"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="subtitles"></div>
+
+  <div id="controls">
+    <button type="button" id="btn-play">播放</button>
+    <button type="button" id="btn-replay">重播</button>
+    <select id="ch-select" title="快速跳转章节"></select>
+    <input id="seek" type="range" min="0" max="1000" value="0" step="1"/>
+    <span id="time-lab">00:00 / 00:00</span>
+    <div class="ctl-pill" title="兵棋精灵缩放比例">
+      <span>兵棋</span>
+      <input id="sprite-scale" type="range" min="0.8" max="1.6" step="0.05" value="1.05"/>
+      <span id="sprite-scale-val">1.05×</span>
+    </div>
+    <div class="ctl-pill" title="预演语速">
+      <span>语速</span>
+      <input id="rate-slider" type="range" min="3.5" max="5.2" step="0.1" value="4.3"/>
+      <span id="rate-val">4.3字/s</span>
+    </div>
+    <label class="file-btn" title="导入 Whisper 生成的 align.json">
+      align<input id="inp-align" type="file" accept=".json"/>
+    </label>
+    <label class="file-btn" title="加载本地配音 mp3/wav">
+      配音<input id="inp-audio" type="file" accept="audio/*"/>
+    </label>
+    <button type="button" id="btn-sub">字幕开</button>
+  </div>
+
+  <div id="start-gate">
+    <h1>《地图里的长征》EP05 · 彝海结盟、泸定桥与雪山草地</h1>
+    <div class="sub">v8.1 宣纸Q版兵棋引擎｜32格透明水墨兵棋 · 5场实时战术沙盘 · 6格川西进度条 · 41张高频史料卡</div>
+    <button type="button" class="go">点击开始预演</button>
+  </div>
+</div>
+
+<script>
+const SCRIPT = {"schema_version":"v8.1-watercolor-wargame","meta":{"project":"地图里的长征","episode":"EP05_彝海结盟泸定桥与雪山草地","title":"第五站：彝海结盟、泸定桥与雪山草地","resolution":[1920,1080],"plate_count":28,"wargame_plate_count":5,"chapter_count":9,"line_count":48,"spoken_chars_total":3206,"evidence_count":40,"evidence_breakdown":{"photo":10,"portrait":14,"doc_quote":13,"cipher_compare":3},"crossing_steps":["① 避盆地入凉山","② 彝海歃血结盟","③ 安顺场十七勇士","④ 飞夺泸定铁索","⑤ 翻越夹金雪山","⑥ 会师草地腊子口"]},"timing_config":{"mode":"estimate","speech_rate":4.3,"line_base_sec":0.65,"line_gap_sec":0.3,"chapter_extra_gap_sec":0.45,"outro_hold_sec":2.0,"align_file":null},"style_tokens":{"paper":"#f6f1e6","cream":"#fbf7ef","ink":"#2c261f","red":"#c31b1b","gold":"#b0893e","kmt_blue":"#2b4c7e","photo_grade_css":"saturate(0.76) sepia(0.16) contrast(0.98)"},"chapters":[{"id":"ch01","name":"川西边缘","plate_count":2,"plate_ids":["P01","P02"]},{"id":"ch02","name":"彝海结盟","plate_count":3,"plate_ids":["P03","P04","P05"]},{"id":"ch03","name":"强渡大渡河","plate_count":4,"plate_ids":["P06","P07","P08","P09"]},{"id":"ch04","name":"飞夺泸定桥","plate_count":4,"plate_ids":["P10","P11","P12","P13"]},{"id":"ch05","name":"翻越夹金山","plate_count":3,"plate_ids":["P14","P15","P16"]},{"id":"ch06","name":"懋功会师","plate_count":2,"plate_ids":["P17","P18"]},{"id":"ch07","name":"死亡草地","plate_count":4,"plate_ids":["P19","P20","P21","P22"]},{"id":"ch08","name":"包座破围","plate_count":2,"plate_ids":["P23","P24"]},{"id":"ch09","name":"腊子口哈达铺","plate_count":4,"plate_ids":["P25","P26","P27","P28"]}],"plates":[{"id":"P01","chapter_id":"ch01","chapter_name":"川西边缘","index_in_chapter":0,"crossing_step":0,"thumb_label":"为何不进盆地","visual":{"type":"svg_route","asset":"assets/svg/ep05_svg_01_avoid_sichuan_basin.svg","fallback_asset":null,"wargame_id":null,"badge":"共享沙盘① · 盆地死局","motion":{"from_scale":1.0,"to_scale":1.0,"from_x":0.0,"to_x":0.0}},"lines":[{"id":"L01","text":"上一集结尾咱们留了个悬念：1935年5月上旬，中央红军靠着七条小木船、七天七夜巧渡金沙江，把几十万追兵甩在了长江以南，正式踏进了四川地界。","spoken_chars":63},{"id":"L02","text":"可摊开地图一看，所有人都会纳闷：往东北走没多远，就是沃野千里、粮仓满地的四川盆地和成都平原，红军为什么偏偏一眼都不看，反而一头扎进了人迹罕至、到处是绝壁高山的川西边缘？","spoken_chars":76},{"id":"L03","text":"答案就写在地理格局里：四川盆地四周群山环抱、出口狭窄，四川军阀刘湘、刘文辉、邓锡侯的二十多万川军只要往出口一堵，再加上身后紧追的薛岳中央军，钻进去瞬间就会变成瓮中捉鳖！","spoken_chars":76}],"svg_triggers":[{"line_id":"L02","phrase":"四川盆地","step":1},{"line_id":"L03","phrase":"川西边缘","step":2},{"line_id":"L03","phrase":"薛岳","step":3}],"journal":{"kicker":"川西边缘 · P01","title":"绝不进四川盆地","lines":[{"id":"p01_j1","line_id":"L02","before":"富饶成都平原近在咫尺，为何偏偏","mark":"一眼都不看","after":"？","mark_type":"circle"},{"id":"p01_j2","line_id":"L03","before":"二十余万川军堵出口，钻进去必成","mark":"瓮中捉鳖","after":"！","mark_type":"wave"}]},"evidence":[{"trigger":{"line_id":"L01","phrase":"金沙江"},"card_type":"photo","asset":"assets/evidence/ev_site_jinsha_river.jpg","fallback_asset":"assets/evidence/ev_site_jinsha_river-fallback.svg","title":"前情承接：云南金沙江峡谷","subtitle":"EP04 伏笔回收 · 巧渡金沙江后踏入四川","note":"七条船七天七夜甩开追兵，但过江后迎接红军的是更复杂的川西死锁。","credit":"Wikimedia Commons · 实景档案","id":"p01_ev1"},{"trigger":{"line_id":"L03","phrase":"刘湘"},"card_type":"portrait","asset":"assets/evidence/ev_person_liuxiang.jpg","fallback_asset":"assets/evidence/ev_person_liuxiang-fallback.svg","title":"刘湘（四川王）与川军铁壁","subtitle":"二十余万川军严防盆地出口","note":"刘湘、刘文辉、邓锡侯盘踞川中，与身后薛岳中央军南北对进。","credit":"Wikimedia Commons · 历史档案","id":"p01_ev2"}]},{"id":"P02","chapter_id":"ch01","chapter_name":"川西边缘","index_in_chapter":1,"crossing_step":0,"thumb_label":"紧贴川西北上","visual":{"type":"art_local","asset":"assets/art/ep05_art_01_west_sichuan_edge.jpg","fallback_asset":"assets/art/ep05_art_01_west_sichuan_edge-placeholder.svg","wargame_id":null,"badge":"水墨总述 · 会理定策","motion":{"from_scale":1.06,"to_scale":1.0,"from_x":0.015,"to_x":-0.012}},"lines":[{"id":"L04","text":"而且当时张国焘统率的红四方面军已经打到了川西北。中央在会理会议上定下铁律：绝不进盆地拼消耗，紧贴川西高原最西边的少数民族走廊一路北上，用自然天险换取追兵够不着的战略生路！","spoken_chars":80}],"svg_triggers":[],"journal":{"kicker":"川西边缘 · P02","title":"会理定策 · 走廊北上","lines":[{"id":"p02_j1","line_id":"L04","before":"会理会议定铁律：紧贴","mark":"川西高原边缘","after":"北上会师！","mark_type":"dunder"}]},"evidence":[{"trigger":{"line_id":"L04","phrase":"薛岳"},"card_type":"portrait","asset":"assets/evidence/ev_person_xueyue.jpg","fallback_asset":"assets/evidence/ev_person_xueyue-fallback.svg","title":"薛岳中央军紧咬后尾","subtitle":"被迫与红军在川西高原拼脚力","note":"用自然天险消耗追兵，是红军摆脱重兵合围的冷酷算计。","credit":"Wikimedia Commons · 历史档案","id":"p02_ev1"},{"trigger":{"line_id":"L04","phrase":"会理会议"},"card_type":"doc_quote","stamp":"战略铁律","title":"1935年5月12日 · 四川会理会议","quote":"中央政治局扩大会议统一思想，坚决批驳动摇情绪，决定全军继续沿川西边缘北上，抢渡大渡河与红四方面军会合。","highlight":"紧贴川西边缘 · 抢渡大渡河","credit":"中共党史文献 · 会理会议纪要","id":"p02_ev2"}]},{"id":"P03","chapter_id":"ch02","chapter_name":"彝海结盟","index_in_chapter":0,"crossing_step":1,"thumb_label":"走进大凉山","visual":{"type":"art_local","asset":"assets/art/ep05_art_02_daliangshan_forest.jpg","fallback_asset":"assets/art/ep05_art_02_daliangshan_forest-placeholder.svg","wargame_id":null,"badge":"水墨总述 · 禁区彝海","motion":{"from_scale":1.01,"to_scale":1.07,"from_x":0.0,"to_x":-0.018}},"lines":[{"id":"L05","text":"要紧贴川西边缘北上，第一道绕不开的关口，就是被历代官府视为禁区的四川大凉山彝族聚居区。","spoken_chars":40},{"id":"L06","text":"由于反动军阀长期实行民族压迫和挑拨，彝汉之间仇恨极深。国民党军队更是提前放风造谣，企图借彝族武装把红军死死困在深山密林里。","spoken_chars":57}],"svg_triggers":[],"journal":{"kicker":"彝海结盟 · P03","title":"首关：大凉山禁区","lines":[{"id":"p03_j1","line_id":"L05","before":"第一道绕不开的关口：","mark":"大凉山彝族聚居区","after":"。","mark_type":"hl"},{"id":"p03_j2","line_id":"L06","before":"军阀挑拨造谣，企图借彝民","mark":"困死红军","after":"。","mark_type":"wave"}]},"evidence":[{"trigger":{"line_id":"L06","phrase":"民族压迫"},"card_type":"doc_quote","stamp":"历史背景","title":"大凉山百年坚冰","quote":"国民党军临撤前故意释放关押在冕宁监狱的彝族头人并散布谣言，企图制造冲突拖住红军主力，好让大渡河守军从容布防。","highlight":"以冲突拖住红军 · 配合大渡河合围","credit":"红军长征民族工作史料","id":"p03_ev1"}]},{"id":"P04","chapter_id":"ch02","chapter_name":"彝海结盟","index_in_chapter":1,"crossing_step":1,"thumb_label":"彝海歃血盟誓","visual":{"type":"art_local","asset":"assets/art/ep05_art_03_yihai_blood_oath.jpg","fallback_asset":"assets/art/ep05_art_03_yihai_blood_oath-placeholder.svg","wargame_id":null,"badge":"水墨总述 · 彝海结盟","motion":{"from_scale":1.05,"to_scale":1.0,"from_x":-0.012,"to_x":0.012}},"lines":[{"id":"L07","text":"5月22日，先遣队司令员刘伯承、政委聂荣臻率部来到冕宁彝海边。面对山头上手持长矛火铳的彝族果基支队首领小叶丹，刘伯承严令部队绝对不准还击，只身走上前坦诚相见。","spoken_chars":73},{"id":"L08","text":"当天在湛蓝的彝海湖畔，刘伯承与小叶丹按照彝族最隆重的礼节，宰杀雄鸡、滴血入水，端起大碗一饮而尽——这就是彪炳史册的“彝海结盟”。","spoken_chars":55}],"svg_triggers":[],"journal":{"kicker":"彝海结盟 · P04","title":"5.22 彝海歃血结盟","lines":[{"id":"p04_j1","line_id":"L07","before":"刘伯承严令","mark":"一枪不发","after":"，单身会见果基首领小叶丹。","mark_type":"hl"},{"id":"p04_j2","line_id":"L08","before":"彝海湖畔宰鸡滴血饮水：","mark":"彝海结盟","after":"！","mark_type":"circle"}]},"evidence":[{"trigger":{"line_id":"L07","phrase":"刘伯承"},"card_type":"portrait","asset":"assets/evidence/ev_person_liubocheng.jpg","fallback_asset":"assets/evidence/ev_person_liubocheng-fallback.svg","title":"刘伯承（先遣队司令员）","subtitle":"严格执行民族政策、只身赴约","note":"以真诚与平等化解百年民族坚冰，与小叶丹结为安达兄弟。","credit":"Wikimedia Commons · 历史档案","id":"p04_ev1"},{"trigger":{"line_id":"L08","phrase":"彝海结盟"},"card_type":"photo","asset":"assets/evidence/ev_site_yihai.jpg","fallback_asset":"assets/evidence/ev_site_yihai-fallback.svg","title":"冕宁彝海：结盟的湖边","subtitle":"1935.5.22 刘伯承与小叶丹彝海结盟处","credit":"新华网 · 记者卢哲 摄（2026-10-09）","id":"p04_ev2","note":"彝海原名鱼海子，彝语称乌勒苏泊。湖边树影与步道，是今天彝海结盟纪念地的一角。"}]},{"id":"P05","chapter_id":"ch02","chapter_name":"彝海结盟","index_in_chapter":2,"crossing_step":1,"thumb_label":"七天无枪声护送","visual":{"type":"art_local","asset":"assets/art/ep05_art_04_yi_escort_march.jpg","fallback_asset":"assets/art/ep05_art_04_yi_escort_march-placeholder.svg","wargame_id":null,"badge":"水墨总述 · 抢出五天","motion":{"from_scale":1.0,"to_scale":1.06,"from_x":-0.015,"to_x":0.015}},"lines":[{"id":"L09","text":"刘伯承当场将一面绣着“中国夷民红军沽鸡支队”的红旗授予小叶丹。随后整整七天七夜，小叶丹亲率彝族兄弟带路护送，红军安全穿过百余里彝区没放一枪，硬生生抢出了最宝贵的五天时间！","spoken_chars":78}],"svg_triggers":[],"journal":{"kicker":"彝海结盟 · P05","title":"抢出救命的五天时间","lines":[{"id":"p05_j1","line_id":"L09","before":"授予红旗，七天七夜","mark":"无枪声穿过百里彝区","after":"，抢出五天！","mark_type":"dunder"}]},"evidence":[{"trigger":{"line_id":"L09","phrase":"彝区"},"card_type":"photo","asset":"assets/evidence/ev_site_yihai.jpg","fallback_asset":"assets/evidence/ev_site_yihai-fallback.svg","title":"四川冕宁彝海结盟旧址","subtitle":"民族团结改写军事时间表","note":"正是彝海结盟抢出的宝贵五天，让红军得以抢在川军合围完成前直扑安顺场与泸定桥。","credit":"Wikimedia Commons · 实景档案","id":"p05_ev1"},{"trigger":{"line_id":"L09","phrase":"红军"},"card_type":"portrait","asset":"assets/evidence/ev_person_nierongzhen.jpg","fallback_asset":"assets/evidence/ev_person_nierongzhen-fallback.svg","title":"聂荣臻（红一军团政委）","subtitle":"协同刘伯承落实民族纪律","note":"全军秋毫无犯，小叶丹后来冒死珍藏这面红旗长达十五年直至解放。","credit":"Wikimedia Commons · 历史档案","id":"p05_ev2"}]},{"id":"P06","chapter_id":"ch03","chapter_name":"强渡大渡河","index_in_chapter":0,"crossing_step":2,"thumb_label":"石达开的阴影","visual":{"type":"svg_route","asset":"assets/svg/ep05_svg_02_dadu_river_trap.svg","fallback_asset":null,"wargame_id":null,"badge":"共享沙盘② · 大渡河绝境","motion":{"from_scale":1.0,"to_scale":1.0,"from_x":0.0,"to_x":0.0}},"lines":[{"id":"L10","text":"走出大凉山，横在眼前的，是比金沙江还要凶险百倍的天险——大渡河。","spoken_chars":27},{"id":"L11","text":"七十二年前的1863年，太平天国翼王石达开正是渡过金沙江后，在大渡河边的安顺场耽搁了三天庆贺儿子降生，遇山洪暴发四面被围，最终全军覆没。蒋介石在成都狂妄撒传单，扬言要让朱毛成为“石达开第二”！","spoken_chars":87}],"svg_triggers":[{"line_id":"L10","phrase":"大渡河","step":1},{"line_id":"L11","phrase":"石达开","step":2},{"line_id":"L11","phrase":"石达开第二","step":3}],"journal":{"kicker":"强渡大渡河 · P06","title":"72年前石达开阴影","lines":[{"id":"p06_j1","line_id":"L11","before":"1863年石达开在","mark":"安顺场全军覆没","after":"，","mark_type":"wave"},{"id":"p06_j2","line_id":"L11","before":"蒋介石狂言：让朱毛成","mark":"石达开第二","after":"！","mark_type":"circle"}]},"evidence":[{"trigger":{"line_id":"L11","phrase":"蒋介石"},"card_type":"portrait","asset":"assets/evidence/ev_person_chiang.jpg","fallback_asset":"assets/evidence/ev_person_chiang-fallback.svg","title":"蒋介石飞抵成都督战","subtitle":"企图依托大渡河重演1863悲剧","note":"调集刘文辉24军守河、薛岳中央军尾追，欲将红军聚歼于大渡河南岸。","credit":"Wikimedia Commons · 历史档案","id":"p06_ev1"},{"trigger":{"line_id":"L11","phrase":"石达开第二"},"card_type":"cipher_compare","title":"历史对照：石达开悲剧 vs 红军破局","left_tag":"1863 石达开（死局）","left_text":"抵安顺场未即刻强渡，停兵三日庆生，待山洪暴涨、清军合围后粮尽覆灭。","right_tag":"1935 红军（生路）","right_text":"抵达当夜冒暴雨奇袭夺船，强渡撕开缺口后立刻两岸分兵320里奔袭泸定桥！","credit":"大渡河历史战例对照","id":"p06_ev2"}]},{"id":"P07","chapter_id":"ch03","chapter_name":"强渡大渡河","index_in_chapter":1,"crossing_step":2,"thumb_label":"暴雨夜夺唯一船","visual":{"type":"art_local","asset":"assets/art/ep05_art_05_anshunchang_night_raid.jpg","fallback_asset":"assets/art/ep05_art_05_anshunchang_night_raid-placeholder.svg","wargame_id":null,"badge":"水墨总述 · 奇袭安顺场","motion":{"from_scale":1.01,"to_scale":1.07,"from_x":0.0,"to_x":-0.018}},"lines":[{"id":"L12","text":"绝不能重演石达开的悲剧！5月24日深夜，杨得志率红一团冒着暴雨急行军突袭安顺场，万幸在敌营长还没来得及烧船前，生生夺下了岸边唯一一条木船，随后又在下游搜出两条，凑齐了三条小船。","spoken_chars":81}],"svg_triggers":[],"journal":{"kicker":"强渡大渡河 · P07","title":"5.24 夜袭夺下三船","lines":[{"id":"p07_j1","line_id":"L12","before":"杨得志率红一团暴雨夜袭，抢下","mark":"唯一一条木船","after":"后凑齐三条！","mark_type":"hl"}]},"evidence":[{"trigger":{"line_id":"L12","phrase":"杨得志"},"card_type":"portrait","asset":"assets/evidence/ev_person_yangdezhi.jpg","fallback_asset":"assets/evidence/ev_person_yangdezhi-fallback.svg","title":"杨得志（红一团团长）","subtitle":"冒雨急行突袭安顺场","note":"川军守备营长因过河探亲留了一条自用木船未烧毁，成了撬开大渡河的第一根杠杆。","credit":"Wikimedia Commons · 历史档案","id":"p07_ev1"}]},{"id":"P08","chapter_id":"ch03","chapter_name":"强渡大渡河","index_in_chapter":2,"crossing_step":2,"thumb_label":"十七勇士强渡","visual":{"type":"art_local","asset":"assets/art/ep05_art_06_17_warriors_crossing.jpg","fallback_asset":"assets/art/ep05_art_06_17_warriors_crossing-placeholder.svg","wargame_id":null,"badge":"水墨总述 · 怒涛抢滩","motion":{"from_scale":1.05,"to_scale":1.0,"from_x":-0.012,"to_x":0.012}},"lines":[{"id":"L13","text":"5月25日上午，大渡河浊浪滔天。一营长孙继先挑出十七名勇士，在炮火掩护下乘着一叶小舟劈波斩浪，顶着对岸川军密集机枪硬生生杀上北岸滩头，把大渡河铁桶防线撕开了一道血口子！","spoken_chars":78}],"svg_triggers":[],"journal":{"kicker":"强渡大渡河 · P08","title":"5.25 十七勇士强渡","lines":[{"id":"p08_j1","line_id":"L13","before":"孙继先率","mark":"十七勇士","after":"乘小舟顶枪林弹雨杀上北岸！","mark_type":"dunder"}]},"evidence":[{"trigger":{"line_id":"L13","phrase":"十七勇士"},"card_type":"doc_quote","stamp":"强渡壮举","title":"“大渡河浪高三丈，神炮手三发定乾坤”","quote":"赵章成连发三发迫击炮弹精准端掉对岸碉堡与援兵，十七勇士乘船在激流漩涡中惊险靠岸，一举夺占安顺场北岸渡口。","highlight":"一叶小舟撕开防线","credit":"《红军长征史》强渡大渡河战报","id":"p08_ev1"}]},{"id":"P09","chapter_id":"ch03","chapter_name":"强渡大渡河","index_in_chapter":3,"crossing_step":2,"thumb_label":"三船算术死局","visual":{"type":"svg_wargame","asset":"assets/svg/ep05_svg_03_three_boats_bottleneck.svg","fallback_asset":null,"wargame_id":"wg_anshunchang_boats","badge":"兵棋推演① · 三船死账","motion":{"from_scale":1.0,"to_scale":1.0,"from_x":0.0,"to_x":0.0}},"lines":[{"id":"L14","text":"可撕开缺口后，刘伯承和聂荣臻掏出本子一算账，冷汗瞬间下来了：大渡河水流太急根本架不了浮桥，全军两万多人加上骡马大炮，靠这三条小船往返一趟就要四十分钟。","spoken_chars":69},{"id":"L15","text":"算下来全部渡完至少得整整一个月！可身后薛岳的十几万追兵，三四天之内就会压上来——继续在这里排队等船，还是死路一条！","spoken_chars":51}],"svg_triggers":[{"line_id":"L14","phrase":"三条小船","step":1}],"journal":{"kicker":"强渡大渡河 · P09","title":"算术死局：需渡30天！","lines":[{"id":"p09_j1","line_id":"L14","before":"仅3条小船×40分钟往返，渡两万人需","mark":"整整一个月","after":"！","mark_type":"circle"},{"id":"p09_j2","line_id":"L15","before":"身后十几万追兵","mark":"三四天即到","after":"，继续等船必死！","mark_type":"wave"}]},"evidence":[{"trigger":{"line_id":"L15","phrase":"死路一条"},"card_type":"doc_quote","stamp":"算术危机","title":"为什么必须立刻放弃安顺场主渡？","quote":"20,000人 ÷ (3船 × 每船约35人) ≈ 190趟；每趟往返40分钟加上夜间风险与骡马装卸，至少耗时30天以上，而国民党追兵仅距3–4天路程！","highlight":"30天渡河 vs 3天追兵","credit":"中革军委大渡河渡江测算","id":"p09_ev1"}]},{"id":"P10","chapter_id":"ch04","chapter_name":"飞夺泸定桥","index_in_chapter":0,"crossing_step":3,"thumb_label":"夹江分兵320里","visual":{"type":"svg_route","asset":"assets/svg/ep05_svg_04_pincer_to_luding.svg","fallback_asset":null,"wargame_id":null,"badge":"共享沙盘③ · 惊天变阵","motion":{"from_scale":1.0,"to_scale":1.0,"from_x":0.0,"to_x":0.0}},"lines":[{"id":"L16","text":"绝境之下，毛泽东与军委立刻下达惊天变阵：兵分两路，沿大渡河东西两岸向北狂奔三百二十里，去抢上游唯一一座铁索桥——泸定桥！","spoken_chars":53},{"id":"L17","text":"已经过河的红一师沿着东岸急进，还没过河的主力尖刀——王开湘、杨成武率领的红四团，沿着西岸悬崖峭壁拼死奔袭！","spoken_chars":47}],"svg_triggers":[{"line_id":"L16","phrase":"三百二十里","step":1},{"line_id":"L17","phrase":"红四团","step":2},{"line_id":"L16","phrase":"泸定桥","step":3}],"journal":{"kicker":"飞夺泸定桥 · P10","title":"夹江奔袭320里","lines":[{"id":"p10_j1","line_id":"L16","before":"立刻变阵：两岸分兵北奔","mark":"320里","after":"抢夺泸定桥！","mark_type":"hl"},{"id":"p10_j2","line_id":"L17","before":"王开湘、","mark":"杨成武红四团","after":"担纲西岸主攻尖刀！","mark_type":"circle"}]},"evidence":[{"trigger":{"line_id":"L17","phrase":"杨成武"},"card_type":"portrait","asset":"assets/evidence/ev_person_yangchengwu.jpg","fallback_asset":"assets/evidence/ev_person_yangchengwu-fallback.svg","title":"杨成武（红四团政委）","subtitle":"与团长王开湘率尖刀团奔袭泸定","note":"这支铁血红四团不仅将飞夺泸定桥，四个月后还将承担攻克腊子口的主攻重任！","credit":"Wikimedia Commons · 历史档案","id":"p10_ev1"},{"trigger":{"line_id":"L16","phrase":"泸定桥"},"card_type":"portrait","asset":"assets/evidence/ev_person_liuwanhui.jpg","fallback_asset":"assets/evidence/ev_person_liuwanhui-fallback.svg","title":"刘文辉（西康王 · 第24军）","subtitle":"急令两个旅增援泸定桥并准备焚桥","note":"一旦川军主力赶到毁掉铁索，中央红军将彻底被锁死在大渡河南岸。","credit":"Wikimedia Commons · 历史档案","id":"p10_ev2"}]},{"id":"P11","chapter_id":"ch04","chapter_name":"飞夺泸定桥","index_in_chapter":1,"crossing_step":3,"thumb_label":"火把240里竞速","visual":{"type":"svg_wargame","asset":"assets/svg/ep05_svg_05_torch_race_wargame.svg","fallback_asset":null,"wargame_id":"wg_torch_race","badge":"兵棋推演② · 隔河双龙竞速","motion":{"from_scale":1.0,"to_scale":1.0,"from_x":0.0,"to_x":0.0}},"lines":[{"id":"L18","text":"5月28日清晨，红四团接到死命令：明天早晨必须拿下泸定桥！这意味着要在泥泞悬崖上，一昼夜强行军二百四十里——整整一百二十公里！","spoken_chars":56},{"id":"L19","text":"那天夜里暴雨倾盆，对岸川军两个旅也在打着火把往泸定桥狂奔。黑暗中对面打灯光问口令，红四团灵机一动，用刚俘虏的川军番号高声对答，两支死敌竟然隔着大渡河打着火把齐头并进！","spoken_chars":77},{"id":"L20","text":"半夜暴雨越下越大，川军实在受不了停下来搭帐篷宿营；红四团却咬牙扔掉背包、啃着生米一口气狂奔到天亮，硬是把敌军狠狠甩在了身后！","spoken_chars":57}],"svg_triggers":[],"journal":{"kicker":"飞夺泸定桥 · P11","title":"一昼夜狂飙240里","lines":[{"id":"p11_j1","line_id":"L19","before":"隔河打火把齐头并进，竟用","mark":"俘虏番号对暗号","after":"！","mark_type":"hl"},{"id":"p11_j2","line_id":"L20","before":"暴雨夜川军","mark":"停下宿营","after":"，红军扔背包狂奔240里！","mark_type":"dunder"}]},"evidence":[{"trigger":{"line_id":"L20","phrase":"停下来"},"card_type":"cipher_compare","title":"隔河火把双龙竞速对照","left_tag":"东岸 · 刘文辉川军援兵","left_text":"同样举火把急行军，见对岸火把误以为是友军；半夜暴雨倾盆、道路泥泞，全军停步宿营避雨。","right_tag":"西岸 · 红四团（王开湘/杨成武）","right_text":"借俘虏番号对暗号稳住敌军，半夜暴雨不仅不停反扔掉背包、啃生米冲刺，创造一昼夜240里奇迹！","credit":"1935.5.28 暴雨夜行军竞速","id":"p11_ev1"}]},{"id":"P12","chapter_id":"ch04","chapter_name":"飞夺泸定桥","index_in_chapter":2,"crossing_step":3,"thumb_label":"十三根光铁索","visual":{"type":"art_local","asset":"assets/art/ep05_art_08_luding_bare_chains.jpg","fallback_asset":"assets/art/ep05_art_08_luding_bare_chains-placeholder.svg","wargame_id":null,"badge":"水墨总述 · 铁索寒光","motion":{"from_scale":1.05,"to_scale":1.0,"from_x":-0.012,"to_x":0.012}},"lines":[{"id":"L21","text":"5月29日凌晨，红四团神兵天降般抢先杀到泸定桥西岸。可眼前一幕令人倒吸凉气：一百多米宽的怒涛之上，桥面木板早被守敌拆得精光，只剩下十三根光溜溜、晃悠悠的铁索，对岸桥头堡还燃起了冲天大火！","spoken_chars":85}],"svg_triggers":[],"journal":{"kicker":"飞夺泸定桥 · P12","title":"十三根光溜溜铁索","lines":[{"id":"p12_j1","line_id":"L21","before":"木板被拆光，只剩","mark":"十三根光铁索","after":"与桥头冲天烈火！","mark_type":"circle"}]},"evidence":[{"trigger":{"line_id":"L21","phrase":"泸定桥"},"card_type":"photo","asset":"assets/evidence/ev_site_luding_bridge.jpg","fallback_asset":"assets/evidence/ev_site_luding_bridge-fallback.svg","title":"四川甘孜泸定桥实景","subtitle":"始建于清康熙年间 · 宽2.8米、长103米","note":"由9根底链与4根扶手铁链组成，失掉木板后脚下便是震耳欲聋的大渡河激流。","credit":"Wikimedia Commons · 实景档案","id":"p12_ev1"},{"trigger":{"line_id":"L21","phrase":"十三根"},"card_type":"photo","asset":"assets/evidence/ev_site_luding_bridge2.jpg","fallback_asset":"assets/evidence/ev_site_luding_bridge-fallback.svg","title":"泸定桥·十三根铁索横跨大渡河","subtitle":"清康熙四十四年建 · 1935.5.29 飞夺泸定桥","credit":"新华网 · 记者胥冰洁 摄（2026-05-19）","id":"p12_ev2","note":"桥身由十三根铁链锚固两岸。木板被拆后，二十二名勇士正是攀着这些铁索夺桥。"}]},{"id":"P13","chapter_id":"ch04","chapter_name":"飞夺泸定桥","index_in_chapter":3,"crossing_step":3,"thumb_label":"二十二勇士夺桥","visual":{"type":"svg_wargame","asset":"assets/svg/ep05_svg_06_luding_chains_wargame.svg","fallback_asset":null,"wargame_id":"wg_luding_chains","badge":"兵棋推演③ · 踏火铺板冲锋","motion":{"from_scale":1.0,"to_scale":1.0,"from_x":0.0,"to_x":0.0}},"lines":[{"id":"L22","text":"下午四点总攻打响！二连连长廖大珠带着二十二名突击队员，背着大刀、揣着手榴弹，抓住滚烫摇晃的铁索一寸寸向前攀爬；后面战士扛着门板紧随其后边铺桥边冲锋，硬是顶着烈火和子弹拿下了泸定城！","spoken_chars":83},{"id":"L23","text":"三天后主力全军顺利跨过大渡河，蒋介石想让红军变成“石达开第二”的如意算盘，彻底砸了个粉碎！","spoken_chars":40}],"svg_triggers":[],"journal":{"kicker":"飞夺泸定桥 · P13","title":"边铺木板边踏火冲锋","lines":[{"id":"p13_j1","line_id":"L22","before":"廖大珠","mark":"二十二勇士","after":"攀铁索，身后边铺门板边冲锋！","mark_type":"dunder"},{"id":"p13_j2","line_id":"L23","before":"主力跨过大渡河，粉碎","mark":"石达开第二","after":"算盘！","mark_type":"hl"}]},"evidence":[{"trigger":{"line_id":"L22","phrase":"二十二名"},"card_type":"doc_quote","stamp":"夺桥史实","title":"毛泽东诗赞：“大渡桥横铁索寒”","quote":"二十二名勇士冒死攀越铁索冲入火海，三连连长王友才率部紧随铺设木板，两小时激战全歼守敌并击退援军，打通全军北上生命线。","highlight":"二十二勇士踏火破桥","credit":"《星火燎原》杨成武回忆录","id":"p13_ev1"}]},{"id":"P14","chapter_id":"ch05","chapter_name":"翻越夹金山","index_in_chapter":0,"crossing_step":4,"thumb_label":"海拔四千神仙山","visual":{"type":"svg_route","asset":"assets/svg/ep05_svg_07_jiajin_snow_route.svg","fallback_asset":null,"wargame_id":null,"badge":"共享沙盘④ · 翻越夹金山","motion":{"from_scale":1.0,"to_scale":1.0,"from_x":0.0,"to_x":0.0}},"lines":[{"id":"L24","text":"甩开大渡河追兵，红军以为终于能喘口气了。可抬头一看，一座海拔四千一百多米、终年积雪的巨大雪山横在面前——夹金山。当地藏族老乡管它叫“神仙山”，连山鹰都飞不过去。","spoken_chars":69}],"svg_triggers":[{"line_id":"L24","phrase":"夹金山","step":1},{"line_id":"L24","phrase":"神仙山","step":2},{"line_id":"L24","phrase":"飞不过去","step":3}],"journal":{"kicker":"翻越夹金山 · P14","title":"海拔4100m+ 神仙山","lines":[{"id":"p14_j1","line_id":"L24","before":"横在面前的第一座大雪山：","mark":"夹金山（神仙山）","after":"。","mark_type":"circle"}]},"evidence":[{"trigger":{"line_id":"L24","phrase":"夹金山"},"card_type":"photo","asset":"assets/evidence/ev_site_jiajin_mtn.jpg","fallback_asset":"assets/evidence/ev_site_jiajin_mtn-fallback.svg","title":"四川宝兴—小金 · 夹金山雪峰","subtitle":"垭口海拔4114米 · 空气含氧量不足平原六成","note":"当地民谣唱道：“夹金山，夹金山，鸟儿飞不过，凡人不可攀。”","credit":"Wikimedia Commons · 实景档案","id":"p14_ev1"}]},{"id":"P15","chapter_id":"ch05","chapter_name":"翻越夹金山","index_in_chapter":1,"crossing_step":4,"thumb_label":"单衣草鞋战严寒","visual":{"type":"art_local","asset":"assets/art/ep05_art_10_jiajin_snow_climb.jpg","fallback_asset":"assets/art/ep05_art_10_jiajin_snow_climb-placeholder.svg","wargame_id":null,"badge":"水墨总述 · 辣汤爬雪山","motion":{"from_scale":1.01,"to_scale":1.07,"from_x":0.0,"to_x":-0.018}},"lines":[{"id":"L25","text":"红军战士大多是南方小伙，6月天身上还穿着单衣、脚上蹬着草鞋。翻山前大家只能把辣椒、生姜熬成辣汤灌进肚子御寒，拄着竹竿排成一条长龙往雪线以上硬爬。","spoken_chars":66},{"id":"L26","text":"山上空气稀薄、冰雹说下就下，当地向导叮嘱了三条保命铁规矩：必须上午九点后上山、下午三点前下山；绝不准大声说话；最关键的一条——走得再累，千万不能坐下休息！","spoken_chars":67}],"svg_triggers":[],"journal":{"kicker":"翻越夹金山 · P15","title":"翻雪山三条保命铁律","lines":[{"id":"p15_j1","line_id":"L25","before":"单衣草鞋喝","mark":"辣椒生姜汤","after":"，拄竹竿硬爬雪线。","mark_type":"hl"},{"id":"p15_j2","line_id":"L26","before":"铁律：九点上三点下、禁大声、","mark":"绝不能坐下休息","after":"！","mark_type":"wave"}]},"evidence":[{"trigger":{"line_id":"L25","phrase":"雪线"},"card_type":"photo","asset":"assets/evidence/ev_site_jiajin_mtn.jpg","fallback_asset":"assets/evidence/ev_site_jiajin_mtn-fallback.svg","title":"红军翻越夹金山（历史照片）","subtitle":"海拔四千余米 · 1935年6月","credit":"历史照片 · Wikimedia Commons（据1967年红军时期夹金山影像）","id":"p15_ev1","note":"单衣草鞋的红军指战员沿雪线行进的真实影像。"},{"trigger":{"line_id":"L26","phrase":"坐下休息"},"card_type":"doc_quote","stamp":"生理极限","title":"为什么在夹金山坐下就再也起不来？","quote":"海拔四千多米重度缺氧叠加单衣失温，一旦坐入雪窝休息，体温与心跳迅速下降进入休克状态，许多战士就是靠着雪堆“睡”了过去。","highlight":"缺氧＋失温＝坐下即长眠","credit":"长征亲历老兵口述史","id":"p15_ev2"}]},{"id":"P16","chapter_id":"ch05","chapter_name":"翻越夹金山","index_in_chapter":2,"crossing_step":4,"thumb_label":"雪线生死接力","visual":{"type":"art_local","asset":"assets/art/ep05_art_11_snow_ridge_rescue.jpg","fallback_asset":"assets/art/ep05_art_11_snow_ridge_rescue-placeholder.svg","wargame_id":null,"badge":"水墨总述 · 战友相扶","motion":{"from_scale":1.05,"to_scale":1.0,"from_x":-0.012,"to_x":0.012}},"lines":[{"id":"L27","text":"指挥员们把战马全让给伤病员骑，自己和战士手拉手在齐膝深的雪窝里一步步挪。无数十几岁的南方小战士把最后的干粮和单衣留给战友，自己永远长眠在了洁白的雪峰上。","spoken_chars":72}],"svg_triggers":[],"journal":{"kicker":"翻越夹金山 · P16","title":"永远长眠在雪峰之上","lines":[{"id":"p16_j1","line_id":"L27","before":"让马给伤员、手拉手挪步，无数小战士","mark":"长眠雪线","after":"。","mark_type":"dunder"}]},"evidence":[{"trigger":{"line_id":"L27","phrase":"长眠"},"card_type":"doc_quote","stamp":"悲壮细节","title":"军需处长的棉衣与脚印路标","quote":"1935年6月12日至18日，中央红军主力陆续翻越夹金山，以极大牺牲完成了人类轻装步兵征服高原雪山的奇迹。","highlight":"单衣草鞋征服四千米雪峰","credit":"《红军长征史》雪山卷","id":"p16_ev1"}]},{"id":"P17","chapter_id":"ch06","chapter_name":"懋功会师","index_in_chapter":0,"crossing_step":5,"thumb_label":"懋功达维会师","visual":{"type":"art_local","asset":"assets/art/ep05_art_12_maogong_reunion.jpg","fallback_asset":"assets/art/ep05_art_12_maogong_reunion-placeholder.svg","wargame_id":null,"badge":"水墨总述 · 两军相拥","motion":{"from_scale":1.0,"to_scale":1.06,"from_x":-0.015,"to_x":0.015}},"lines":[{"id":"L28","text":"翻过夹金山，1935年6月中旬，中央红军在四川懋功和达维桥头，终于见到了盼望已久的红四方面军！从瑞金出发血战整整八个月，两大主力在雪山脚下抱头痛哭、欢呼雀跃！","spoken_chars":72}],"svg_triggers":[],"journal":{"kicker":"懋功会师 · P17","title":"6月中旬 · 懋功大会师","lines":[{"id":"p17_j1","line_id":"L28","before":"血战八个月，一、四方面军在","mark":"懋功达维","after":"激动会师！","mark_type":"circle"}]},"evidence":[{"trigger":{"line_id":"L28","phrase":"红四方面军"},"card_type":"portrait","asset":"assets/evidence/ev_person_xuxiangqian.jpg","fallback_asset":"assets/evidence/ev_person_xuxiangqian-fallback.svg","title":"徐向前（红四方面军总指挥）","subtitle":"率部西渡嘉陵江接应中央红军","note":"得知中央红军物资匮乏，红四方面军立刻筹措大批粮食、棉衣与草鞋送往达维。","credit":"Wikimedia Commons · 历史档案","id":"p17_ev1"}]},{"id":"P18","chapter_id":"ch06","chapter_name":"懋功会师","index_in_chapter":1,"crossing_step":5,"thumb_label":"两万疲师对八万","visual":{"type":"svg_route","asset":"assets/svg/ep05_svg_08_1st_vs_4th_army.svg","fallback_asset":null,"wargame_id":null,"badge":"动态对照 · 路线分歧","motion":{"from_scale":1.0,"to_scale":1.0,"from_x":0.0,"to_x":0.0}},"lines":[{"id":"L29","text":"可欢呼声背后，一个冷酷的现实摆在了桌面上：中央红军一路血战减员，只剩下两万余人，衣衫褴褛、弹药紧缺；而张国焘统率的红四方面军却有八万多兵强马壮、粮足弹丰的雄师！","spoken_chars":72},{"id":"L30","text":"悬殊的兵力对比让野心膨胀的张国焘动了心思：他明着反对中央北上川陕甘的方针，企图挟兵自重争权夺位，逼着红军南下川康！","spoken_chars":53}],"svg_triggers":[{"line_id":"L29","phrase":"两万余人","step":1},{"line_id":"L29","phrase":"八万多","step":2}],"journal":{"kicker":"懋功会师 · P18","title":"两万瘦兵 vs 八万雄师","lines":[{"id":"p18_j1","line_id":"L29","before":"实力悬殊：中央红军","mark":"2万余疲师","after":" vs 四方面军8万雄师。","mark_type":"hl"},{"id":"p18_j2","line_id":"L30","before":"张国焘挟兵自重，反对北上、企图","mark":"南下川康","after":"！","mark_type":"wave"}]},"evidence":[{"trigger":{"line_id":"L30","phrase":"张国焘"},"card_type":"portrait","asset":"assets/evidence/ev_person_zhangguotao.jpg","fallback_asset":"assets/evidence/ev_person_zhangguotao-fallback.svg","title":"张国焘（时任四方面军政委）","subtitle":"以“枪多兵壮”向党中央伸手要权","note":"两河口会议虽通过北上决议，但张国焘阳奉阴违、故意拖延部队北进整整一个月。","credit":"Wikimedia Commons · 历史档案","id":"p18_ev1"},{"trigger":{"line_id":"L30","phrase":"南下川康"},"card_type":"cipher_compare","title":"战略交锋：北上川陕甘 vs 南下川康","left_tag":"张国焘主张（南下）","left_text":"迷恋天府之国川西边缘，企图南下打成都或退往西康藏区，结果后来南下百丈关惨败减员过半。","right_tag":"毛泽东与中央（北上）","right_text":"川西人口稀少无粮可筹，必须趁敌未稳抢占松潘北上陕甘，背靠全国抗日大后方！","credit":"1935年6–7月两河口路线之争","id":"p18_ev2"}]},{"id":"P19","chapter_id":"ch07","chapter_name":"死亡草地","index_in_chapter":0,"crossing_step":5,"thumb_label":"为何非走草地","visual":{"type":"svg_wargame","asset":"assets/svg/ep05_svg_09_songpan_blocked_wargame.svg","fallback_asset":null,"wargame_id":"wg_songpan_blocked","badge":"兵棋推演④ · 官道被封真相","motion":{"from_scale":1.0,"to_scale":1.0,"from_x":0.0,"to_x":0.0}},"lines":[{"id":"L31","text":"很多人以为红军过草地是为了硬闯绝境，其实大错特错——红军原本根本不想走草地！两河口会议原定的《松潘战役计划》，是要抢先夺取东侧有粮、有村落的松潘大路顺畅北上。","spoken_chars":70},{"id":"L32","text":"可张国焘为了争权故意按兵不动、白白拖延了近一个月！就趁这一个月的内耗窗口，蒋介石嫡系王牌胡宗南把重兵和碉堡源源不断塞进了松潘城，把绿色官道死死堵死了！大路走不通，中央才被迫在毛儿盖改道，一头扎进了连藏民都绕着走的松潘死亡草地！","spoken_chars":105}],"svg_triggers":[],"journal":{"kicker":"死亡草地 · P19","title":"真相：大路被堵才走草地","lines":[{"id":"p19_j1","line_id":"L31","before":"红军原本根本不想过草地，原计划走","mark":"松潘大路","after":"！","mark_type":"circle"},{"id":"p19_j2","line_id":"L32","before":"张国焘拖延一月，","mark":"胡宗南封死官道","after":"，被迫钻入死亡草地！","mark_type":"dunder"}]},"evidence":[{"trigger":{"line_id":"L32","phrase":"胡宗南"},"card_type":"doc_quote","stamp":"惊人反差史料","title":"连城里有补给的胡宗南部都在草地边缘崩溃！","quote":"据胡宗南部战史自述：驻守松潘的嫡系部队吃不惯青稞、水土不服，每天病死二三十人，甚至有一个整班的士兵因挖食毒野菜全部身亡！侧面可见红军徒步横穿草地何等恐怖！","highlight":"敌军在城内都日病死二三十人","credit":"国民党军第1军松潘驻防史料","id":"p19_ev1"}]},{"id":"P20","chapter_id":"ch07","chapter_name":"死亡草地","index_in_chapter":1,"crossing_step":5,"thumb_label":"七分水三分草","visual":{"type":"art_local","asset":"assets/art/ep05_art_13_grassland_swamp_trap.jpg","fallback_asset":"assets/art/ep05_art_13_grassland_swamp_trap-placeholder.svg","wargame_id":null,"badge":"水墨总述 · 吞人黑泥潭","motion":{"from_scale":1.05,"to_scale":1.0,"from_x":-0.012,"to_x":0.012}},"lines":[{"id":"L33","text":"松潘若尔盖草地根本不是风吹草低见牛羊的草原，而是海拔三千五百米的高寒沼泽，脚下“七分水、三分草”。表面看着绿油油，一脚踩偏就是深不见底的黑臭泥潭，越挣扎陷得越深！","spoken_chars":72}],"svg_triggers":[],"journal":{"kicker":"死亡草地 · P20","title":"死亡陷阱：高寒黑沼泽","lines":[{"id":"p20_j1","line_id":"L33","before":"海拔3500m","mark":"七分水、三分草","after":"，一脚踏错坠黑泥潭！","mark_type":"wave"}]},"evidence":[{"trigger":{"line_id":"L33","phrase":"松潘若尔盖"},"card_type":"photo","asset":"assets/evidence/ev_site_grassland.jpg","fallback_asset":"assets/evidence/ev_site_grassland-fallback.svg","title":"川西北若尔盖松潘草地实景","subtitle":"方圆数百里无村落、无道路、无饮用水","note":"遍地毒水淤泥，昼夜温差极大，白天冰雹暴雨、夜里寒风刺骨降至零下。","credit":"Wikimedia Commons · 实景档案","id":"p20_ev1"},{"trigger":{"line_id":"L33","phrase":"黑臭泥潭"},"card_type":"photo","asset":"assets/evidence/ev_site_grassland2.jpg","fallback_asset":"assets/evidence/ev_site_grassland-fallback.svg","title":"若尔盖草地：绿油油的表面之下","subtitle":"海拔约3500米的高寒沼泽","credit":"若尔盖县人民政府网站 · 长征革命遗址页配图","id":"p20_ev2","note":"看似平坦草甸，实则七分水三分草，一脚踩偏就可能陷入泥沼。"}]},{"id":"P21","chapter_id":"ch07","chapter_name":"死亡草地","index_in_chapter":2,"crossing_step":5,"thumb_label":"煮皮带与挑青稞","visual":{"type":"art_local","asset":"assets/art/ep05_art_14_boiling_leather_belt.jpg","fallback_asset":"assets/art/ep05_art_14_boiling_leather_belt-placeholder.svg","wargame_id":null,"badge":"水墨总述 · 绝粮七昼夜","motion":{"from_scale":1.0,"to_scale":1.06,"from_x":-0.015,"to_x":0.015}},"lines":[{"id":"L34","text":"草地里没有一粒粮、没有一根干柴。干粮吃光了，战士们就把牛皮腰带剪成小段放在水壶里煮着嚼，甚至从前面部队骡马的粪便里，挑出没消化的青稞粒洗干净咽下去！","spoken_chars":68}],"svg_triggers":[],"journal":{"kicker":"死亡草地 · P21","title":"煮牛皮带 · 挑青稞粒","lines":[{"id":"p21_j1","line_id":"L34","before":"无粮无柴：剪碎","mark":"牛皮腰带煮食","after":"，甚至马粪挑青稞！","mark_type":"hl"}]},"evidence":[{"trigger":{"line_id":"L34","phrase":"牛皮腰带"},"card_type":"doc_quote","stamp":"草地记忆","title":"“煮皮带”与草地七昼夜饥寒","quote":"战士们戏称煮软的皮带是“吃煮牛肉”；因无干柴且不敢随便饮用腐水，腹泻与饥饿成为草地里比子弹更致命的杀手。","highlight":"绝粮七昼夜的极限求生","credit":"《红军不怕远征难》回忆录","id":"p21_ev1"}]},{"id":"P22","chapter_id":"ch07","chapter_name":"死亡草地","index_in_chapter":3,"crossing_step":5,"thumb_label":"担架上的周恩来","visual":{"type":"art_local","asset":"assets/art/ep05_art_15_zhou_stretcher_marsh.jpg","fallback_asset":"assets/art/ep05_art_15_zhou_stretcher_marsh-placeholder.svg","wargame_id":null,"badge":"水墨总述 · 泥水护送","motion":{"from_scale":1.06,"to_scale":1.0,"from_x":0.015,"to_x":-0.012}},"lines":[{"id":"L35","text":"极度的饥寒交迫让病魔肆虐，连周恩来都因肝脓肿高烧四十度陷入昏迷。陈赓和几十名战士轮流抬着竹担架，在齐腰深的泥水里一步一滑把周恩来抬出了草地。","spoken_chars":66},{"id":"L36","text":"更多的无名战士晚上背靠背挤着取暖，天亮后再也没醒来——他们坐在泥水里的身影，成了后续部队辨认方向的无声路标。","spoken_chars":49}],"svg_triggers":[],"journal":{"kicker":"死亡草地 · P22","title":"无声路标 · 走出草地","lines":[{"id":"p22_j1","line_id":"L35","before":"周恩来高烧昏迷，","mark":"陈赓","after":"率战士泥水里抬担架救出！","mark_type":"hl"},{"id":"p22_j2","line_id":"L36","before":"牺牲战友成为后续部队辨认方向的","mark":"无声路标","after":"。","mark_type":"dunder"}]},"evidence":[{"trigger":{"line_id":"L35","phrase":"周恩来"},"card_type":"portrait","asset":"assets/evidence/ev_person_zhou.jpg","fallback_asset":"assets/evidence/ev_person_zhou-fallback.svg","title":"周恩来（草地重病险些牺牲）","subtitle":"肝脓肿高烧40度陷入昏迷","note":"毛儿盖出发前便已病倒，全靠杨立三、陈赓与干部团战士死命轮班抬出死亡沼泽。","credit":"Wikimedia Commons · 历史档案","id":"p22_ev1"},{"trigger":{"line_id":"L35","phrase":"陈赓"},"card_type":"portrait","asset":"assets/evidence/ev_person_chengeng.jpg","fallback_asset":"assets/evidence/ev_person_chengeng-fallback.svg","title":"陈赓（红军干部团团长）","subtitle":"亲手组织担架队涉水护送周恩来","note":"多年后周恩来在陈赓与杨立三追悼会上曾动情落泪，铭记草地抬担架之恩。","credit":"Wikimedia Commons · 历史档案","id":"p22_ev2"}]},{"id":"P23","chapter_id":"ch08","chapter_name":"包座破围","index_in_chapter":0,"crossing_step":5,"thumb_label":"包座救命大捷","visual":{"type":"svg_route","asset":"assets/svg/ep05_svg_10_west_sichuan_grand.svg","fallback_asset":null,"wargame_id":null,"badge":"共享沙盘全景 · 包座砸开口","motion":{"from_scale":1.0,"to_scale":1.0,"from_x":0.0,"to_x":0.0}},"lines":[{"id":"L37","text":"8月底，红军拖着半条命刚走出草地，迎面就撞上了胡宗南卡在甘南咽喉的防线——如果这一仗打不赢，全军就会被逼回草地活活饿死！","spoken_chars":54},{"id":"L38","text":"万幸胡宗南做梦也没想到大军真能穿过草地，最初在包座只放了一个团。8月29日至31日，徐向前指挥红四方面军主力以迅雷不及掩耳之势发起包座战役，一举歼灭仓促增援的胡宗南王牌第49师大部，生生把北上甘南的生门砸开了！","spoken_chars":99}],"svg_triggers":[{"line_id":"L37","phrase":"走出草地","step":1},{"line_id":"L38","phrase":"包座战役","step":2},{"line_id":"L38","phrase":"砸开了","step":3}],"journal":{"kicker":"包座破围 · P23","title":"8.29 包座救命大捷","lines":[{"id":"p23_j1","line_id":"L37","before":"刚出草地撞上胡宗南防线，输了就要","mark":"被逼回草地","after":"！","mark_type":"wave"},{"id":"p23_j2","line_id":"L38","before":"徐向前打赢","mark":"包座战役","after":"，歼敌49师砸开北上生门！","mark_type":"dunder"}]},"evidence":[{"trigger":{"line_id":"L38","phrase":"包座战役"},"card_type":"doc_quote","stamp":"关键硬仗","title":"1935.8.29–31 包座大捷（毙俘近五千）","quote":"胡宗南自以为草地是天然屏障，放松警戒。红军右路军以疲惫之师奇袭包座，歼灭国民党精锐第49师大部、击毙师长伍诚仁（重伤逃脱），缴获大批宝贵粮食与弹药！","highlight":"出草地后的救命一战","credit":"《红军长征战史》包座战役档案","id":"p23_ev1"}]},{"id":"P24","chapter_id":"ch08","chapter_name":"包座破围","index_in_chapter":1,"crossing_step":5,"thumb_label":"百日绝地全景","visual":{"type":"svg_route","asset":"assets/svg/ep05_svg_10_west_sichuan_grand.svg","fallback_asset":null,"wargame_id":null,"badge":"共享沙盘复盘 · 极限刻度","motion":{"from_scale":1.0,"to_scale":1.0,"from_x":0.0,"to_x":0.0}},"lines":[{"id":"L39","text":"回头看这短短一百多天：红军没有踏进富饶四川盆地半步，硬是踩着川西高原的生死边缘，连过彝海、大渡河、泸定桥、夹金山、松潘草地与包座防线，把蒋介石几十万追兵彻底甩在了身后！","spoken_chars":75}],"svg_triggers":[{"line_id":"L39","phrase":"彝海","step":1},{"line_id":"L39","phrase":"夹金山","step":2},{"line_id":"L39","phrase":"包座","step":3}],"journal":{"kicker":"包座破围 · P24","title":"川西百日极限大突围","lines":[{"id":"p24_j1","line_id":"L39","before":"一百余天踩着川西绝壁连闯六关，彻底","mark":"甩开追兵","after":"！","mark_type":"circle"}]},"evidence":[{"trigger":{"line_id":"L39","phrase":"一百多天"},"card_type":"doc_quote","stamp":"极限刻度","title":"1935.5 — 1935.8 人类意志奇迹","quote":"一昼夜240里夺泸定 · 海拔4114米单衣翻雪山 · 海拔3500米绝粮穿沼泽 · 出草地即破胡宗南王牌49师。","highlight":"每一步都是脚板丈量的信念","credit":"《地图里的长征》EP05 战局复盘","id":"p24_ev1"}]},{"id":"P25","chapter_id":"ch09","chapter_name":"腊子口哈达铺","index_in_chapter":0,"crossing_step":5,"thumb_label":"巴西暗夜危局","visual":{"type":"art_local","asset":"assets/art/ep05_art_16_baxi_midnight_decision.jpg","fallback_asset":"assets/art/ep05_art_16_baxi_midnight_decision-placeholder.svg","wargame_id":null,"badge":"水墨总述 · 深夜密电","motion":{"from_scale":1.0,"to_scale":1.06,"from_x":-0.015,"to_x":0.015}},"lines":[{"id":"L40","text":"然而自然绝境刚走完，一场比雪山草地更凶险的内部危机突然爆发了！","spoken_chars":29},{"id":"L41","text":"9月初在川甘边界的巴西，率领左路军的张国焘公开违抗中央，甚至发来密电企图武力裹挟党中央南下！千钧一发之际，前敌总指挥部参谋长叶剑英连夜把密电送到毛泽东手中。","spoken_chars":73},{"id":"L42","text":"毛泽东后来回忆说，那是自己“一生中最黑暗的时刻”。当机立断，毛泽东、周恩来、张闻天半夜果断率领红一、红三军团悄然北上脱离险境！","spoken_chars":54}],"svg_triggers":[],"journal":{"kicker":"腊子口哈达铺 · P25","title":"巴西暗夜：一生最暗时刻","lines":[{"id":"p25_j1","line_id":"L41","before":"张国焘密电企图胁迫南下，","mark":"叶剑英","after":"连夜送来救命密电！","mark_type":"circle"},{"id":"p25_j2","line_id":"L42","before":"毛泽东果断率红一、三军团","mark":"半夜悄然北上","after":"！","mark_type":"dunder"}]},"evidence":[{"trigger":{"line_id":"L41","phrase":"叶剑英"},"card_type":"portrait","asset":"assets/evidence/ev_person_yejianying.jpg","fallback_asset":"assets/evidence/ev_person_yejianying-fallback.svg","title":"叶剑英（前敌总指挥部参谋长）","subtitle":"巴西暗夜机智送密电","note":"毛泽东后来多次由衷称赞：“诸葛一生唯谨慎，吕端大事不糊涂！”","credit":"Wikimedia Commons · 历史档案","id":"p25_ev1"},{"trigger":{"line_id":"L42","phrase":"毛泽东"},"card_type":"portrait","asset":"assets/evidence/ev_person_mao.jpg","fallback_asset":"assets/evidence/ev_person_mao-fallback.svg","title":"毛泽东：一生中最黑暗的时刻","subtitle":"1935.9.9 巴西连夜紧急决断","note":"在毫无内斗流血的前提下，果断带核心火种率先北上，保住了中国革命的希望。","credit":"Wikimedia Commons · 历史档案","id":"p25_ev2"}]},{"id":"P26","chapter_id":"ch09","chapter_name":"腊子口哈达铺","index_in_chapter":1,"crossing_step":5,"thumb_label":"腊子口绝壁破关","visual":{"type":"svg_wargame","asset":"assets/svg/ep05_svg_11_lazikou_cliff_wargame.svg","fallback_asset":null,"wargame_id":"wg_lazikou_cliff","badge":"兵棋推演⑤ · 一线天吊绳破关","motion":{"from_scale":1.0,"to_scale":1.0,"from_x":0.0,"to_x":0.0}},"lines":[{"id":"L43","text":"北上刚走到川甘交界，长征最后一道“鬼门关”——腊子口挡住了去路。峡口宽仅八米、两侧是百米悬崖，木桥和碉堡构成死亡交叉火力网，正面冲锋十几次全被压了下来。","spoken_chars":66},{"id":"L44","text":"关键时刻挺身而出的，正是四个月前飞夺泸定桥的同一支尖刀——王开湘、杨成武的红四团！一名绰号“云贵川”的苗族战士徒手攀上百米绝壁，放下绑腿拧成的长绳吊兵上崖，居高临下把手榴弹雨点般砸进敌军碉堡，一夜踏平腊子口！","spoken_chars":93}],"svg_triggers":[],"journal":{"kicker":"腊子口哈达铺 · P26","title":"红四团再破最后鬼门关","lines":[{"id":"p26_j1","line_id":"L43","before":"宽仅8米百米悬崖","mark":"腊子口","after":"，正面强攻受阻。","mark_type":"wave"},{"id":"p26_j2","line_id":"L44","before":"飞夺泸定桥的","mark":"红四团","after":"再出奇兵：苗族战士攀崖吊绳破关！","mark_type":"dunder"}]},"evidence":[{"trigger":{"line_id":"L43","phrase":"腊子口"},"card_type":"photo","asset":"assets/evidence/ev_site_lazikou.jpg","fallback_asset":"assets/evidence/ev_site_lazikou-fallback.svg","title":"甘肃迭部腊子口“一线天”","subtitle":"两山对峙宽仅8米 · 一夫当关万夫莫开","note":"这仗若输，红军将被逼回无粮草地；赢了，眼前就是开阔的甘肃黄土高原！","credit":"腊子口战役纪念馆官网 · 实景图","id":"p26_ev1"}]},{"id":"P27","chapter_id":"ch09","chapter_name":"腊子口哈达铺","index_in_chapter":2,"crossing_step":5,"thumb_label":"旧报纸改写命运","visual":{"type":"svg_route","asset":"assets/svg/ep05_svg_12_hadapu_to_shaanbei.svg","fallback_asset":null,"wargame_id":null,"badge":"情报反转 · 哈达铺旧报","motion":{"from_scale":1.0,"to_scale":1.0,"from_x":0.0,"to_x":0.0}},"lines":[{"id":"L45","text":"踏破腊子口冲进甘肃哈达铺，一个令人意想不到的反转发生了：红军在深山里转战整整一年、走了两万里，其实和外界早就断了联系，最终到底去哪儿落脚还没敲定！","spoken_chars":67},{"id":"L46","text":"就在哈达铺的邮政代办所里，侦察连意外翻出一大捆国民党《大公报》和《晋阳日报》。毛泽东和聂荣臻在油灯下一翻，眼睛瞬间亮了——报纸上赫然登着“剿匪”消息：陕北刘志丹、徐海东的红军根据地不仅还在，而且正打得风生水起！","spoken_chars":90}],"svg_triggers":[{"line_id":"L45","phrase":"哈达铺","step":1},{"line_id":"L46","phrase":"刘志丹","step":3}],"journal":{"kicker":"腊子口哈达铺 · P27","title":"一摞旧报纸定乾坤！","lines":[{"id":"p27_j1","line_id":"L45","before":"走了两万里其实还不知道去哪落脚！","mark":"哈达铺","after":"迎来大反转！","mark_type":"hl"},{"id":"p27_j2","line_id":"L46","before":"从国民党","mark":"《大公报》","after":"意外得知：陕北还有刘志丹红军！","mark_type":"circle"}]},"evidence":[{"trigger":{"line_id":"L46","phrase":"大公报"},"card_type":"doc_quote","stamp":"历史奇观","title":"1935.7 国民党报纸意外送来“大礼包”","quote":"报纸原本吹嘘围剿进展，却无意间泄露了陕北红25军与陕甘红26、27军胜利会师、控制六座县城的详尽位置——中央红军终于找到了家！","highlight":"感谢国民党报纸送来好消息！","credit":"甘肃宕昌哈达铺长征纪念馆档案","id":"p27_ev1"}]},{"id":"P28","chapter_id":"ch09","chapter_name":"腊子口哈达铺","index_in_chapter":3,"crossing_step":5,"thumb_label":"下一站直抵陕北","visual":{"type":"svg_route","asset":"assets/svg/ep05_svg_12_hadapu_to_shaanbei.svg","fallback_asset":null,"wargame_id":null,"badge":"下集预告 · 六盘山吴起镇","motion":{"from_scale":1.0,"to_scale":1.0,"from_x":0.0,"to_x":0.0}},"lines":[{"id":"L47","text":"那一夜，毛泽东在哈达铺关帝庙里激动地向全军宣布：“感谢国民党的报纸给我们送来了好消息——到陕北去，那里有刘志丹的红军，就是我们的落脚点！”","spoken_chars":60},{"id":"L48","text":"下一站大结局，咱们看这支历经两万五千里淬火的铁军，如何翻越最后一道高峰六盘山、吴起镇切尾巴，最终在陕北黄土高原胜利大会师！","spoken_chars":56}],"svg_triggers":[{"line_id":"L47","phrase":"哈达铺","step":1},{"line_id":"L48","phrase":"六盘山","step":2},{"line_id":"L48","phrase":"陕北","step":3}],"journal":{"kicker":"腊子口哈达铺 · P28","title":"下一站：六盘山与陕北","lines":[{"id":"p28_j1","line_id":"L47","before":"哈达铺定方向：","mark":"到陕北去，那里就是我们的家","after":"！","mark_type":"dunder"},{"id":"p28_j2","line_id":"L48","before":"大结局预告：","mark":"六盘山 · 吴起镇 · 三军大会师","after":"。","mark_type":"hl"}]},"evidence":[{"trigger":{"line_id":"L48","phrase":"六盘山"},"card_type":"doc_quote","stamp":"EP06 终章预告","title":"“今日长缨在手，何时缚住苍龙？”","quote":"从哈达铺休整出发，翻越海拔近三千米的六盘山，1935年10月19日抵达陕北吴起镇——中央红军二万五千里长征即将画上壮丽句号。","highlight":"EP06 陕北会师大结局","credit":"《地图里的长征》EP06 预告","id":"p28_ev1"}]}]};
+const INLINE_SVGS = {"assets/svg/ep05_svg_01_avoid_sichuan_basin.svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 540\" width=\"960\" height=\"540\" class=\"v8-svg\">\n  <title>共享沙盘①：避开四川盆地进入大凉山<\/title>\n  <defs>\n    <marker id=\"arr-red\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#c31b1b\"/>\n    <\/marker>\n    <marker id=\"arr-blue\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#2b4c7e\"/>\n    <\/marker>\n    <marker id=\"arr-gold\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#b0893e\"/>\n    <\/marker>\n    <marker id=\"arr-green\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#4b6b4d\"/>\n    <\/marker>\n    <style>\n      .serif { font-family: \"Songti SC\", \"STSong\", \"Noto Serif SC\", serif; }\n      .sans { font-family: \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif; }\n      .place { font-size: 18px; fill: #2c261f; font-weight: 700; }\n      .place-r { font-size: 20px; fill: #c31b1b; font-weight: 700; }\n      .place-b { font-size: 18px; fill: #2b4c7e; font-weight: 700; }\n      .place-g { font-size: 18px; fill: #8a6017; font-weight: 700; }\n      .tag { font-size: 13.5px; fill: #6e675c; font-weight: 600; }\n      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }\n      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.42; }\n      .river-accent { fill: none; stroke: #4a6b7c; stroke-width: 2; stroke-dasharray: 7 5; opacity: 0.55; }\n      .past-track { fill: none; stroke: #9e9382; stroke-width: 4.2; stroke-dasharray: 6 5; opacity: 0.56; stroke-linecap: round; }\n    <\/style>\n  <\/defs>\n  <rect width=\"960\" height=\"540\" fill=\"#f6f1e6\"/>\n  <path class=\"contour\" d=\"M-20,96 C180,62 320,140 520,100 C720,60 830,122 980,88\"/>\n  <path class=\"contour\" d=\"M-20,462 C200,425 350,498 570,452 C755,418 865,482 980,446\"/>\n  <!-- East Forbidden Zone: Rich Sichuan Basin & Chengdu Plain -->\n  <ellipse cx=\"695\" cy=\"292\" rx=\"185\" ry=\"132\" fill=\"rgba(43,76,126,0.09)\" stroke=\"#2b4c7e\" stroke-width=\"2.2\" stroke-dasharray=\"8 6\"/>\n  <text x=\"695\" y=\"282\" text-anchor=\"middle\" class=\"serif place-b\" font-size=\"22\">富饶四川盆地<\/text>\n  <text x=\"695\" y=\"310\" text-anchor=\"middle\" class=\"sans tag\">成都平原 · 川军二十余万重兵<\/text>\n\n  <!-- South Jinsha River -->\n  <path class=\"river\" d=\"M75,478 C175,498 285,492 425,452 C540,420 695,435 905,400\" stroke-width=\"20\"/>\n  <text x=\"112\" y=\"468\" class=\"serif tag\" fill=\"#4a6b7c\">金沙江<\/text>\n\n  <!-- Dadu River cutting West -> Southeast -->\n  <path class=\"river\" d=\"M238,168 C278,225 316,272 292,342 C355,358 432,374 510,398\" stroke-width=\"16\"/>\n  <text x=\"412\" y=\"358\" class=\"serif tag\" fill=\"#4a6b7c\">大渡河<\/text>\n\n  <!-- Highland Western Edge Contour Shade -->\n  <path d=\"M60,40 L450,40 C398,170 368,288 338,440 L60,440 Z\" fill=\"rgba(176,137,62,0.06)\"/>\n  <text x=\"95\" y=\"88\" class=\"serif tag\" fill=\"#8a6017\">川西高原边缘<\/text>\n\n  <!-- Shared Locked Anchor Nodes -->\n  <circle cx=\"245\" cy=\"488\" r=\"5\" fill=\"#6e675c\"/><text x=\"232\" y=\"514\" text-anchor=\"middle\" class=\"sans tag\">金沙江渡口<\/text>\n  <circle cx=\"268\" cy=\"412\" r=\"5\" fill=\"#6e675c\"/><text x=\"252\" y=\"418\" text-anchor=\"end\" class=\"serif place\">大凉山·彝海<\/text>\n  <circle cx=\"292\" cy=\"342\" r=\"5\" fill=\"#6e675c\"/><text x=\"276\" y=\"348\" text-anchor=\"end\" class=\"serif place\">安顺场<\/text>\n  <circle cx=\"316\" cy=\"278\" r=\"5\" fill=\"#6e675c\"/><text x=\"300\" y=\"284\" text-anchor=\"end\" class=\"serif place\">泸定桥<\/text>\n  <circle cx=\"344\" cy=\"224\" r=\"5\" fill=\"#6e675c\"/><text x=\"328\" y=\"230\" text-anchor=\"end\" class=\"serif place\">夹金山<\/text>\n  <circle cx=\"366\" cy=\"186\" r=\"5\" fill=\"#6e675c\"/><text x=\"382\" y=\"192\" class=\"serif place\">懋功<\/text>\n  <circle cx=\"388\" cy=\"118\" r=\"5\" fill=\"#6e675c\"/><text x=\"372\" y=\"124\" text-anchor=\"end\" class=\"serif place\">松潘草地<\/text>\n  <circle cx=\"515\" cy=\"134\" r=\"5\" fill=\"#2b4c7e\"/><text x=\"530\" y=\"140\" class=\"sans place-b\">松潘城<\/text>\n  <circle cx=\"524\" cy=\"42\" r=\"5\" fill=\"#6e675c\"/><text x=\"542\" y=\"48\" class=\"serif place\">哈达铺<\/text>\n\n  <g data-step=\"1\" data-anim=\"fade\" transform=\"translate(695,292)\">\n    <path d=\"M-42,-42 L42,42 M42,-42 L-42,42\" stroke=\"#c31b1b\" stroke-width=\"8\" stroke-linecap=\"round\" opacity=\"0.82\"/>\n    <text x=\"0\" y=\"72\" text-anchor=\"middle\" class=\"serif place-r\">瓮中捉鳖死局 · 绝不入盆地<\/text>\n  <\/g>\n  <path data-step=\"2\" data-anim=\"draw\" d=\"M245,488 C256,448 262,430 268,412\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"7.5\" stroke-linecap=\"round\" pathLength=\"1\" marker-end=\"url(#arr-red)\"/>\n  <text x=\"165\" y=\"438\" text-anchor=\"middle\" class=\"serif place-r\" data-step=\"2\" data-anim=\"fade\">① 贴川西走廊北上<\/text>\n  <path data-step=\"3\" data-anim=\"draw\" d=\"M510,435 C418,452 342,468 272,482\" fill=\"none\" stroke=\"#2b4c7e\" stroke-width=\"5\" stroke-dasharray=\"8 5\" pathLength=\"1\" marker-end=\"url(#arr-blue)\"/>\n  <text x=\"415\" y=\"476\" text-anchor=\"middle\" class=\"sans place-b\" data-step=\"3\" data-anim=\"fade\">薛岳中央军追兵<\/text>\n\n<\/svg>", "assets/svg/ep05_svg_02_dadu_river_trap.svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 540\" width=\"960\" height=\"540\" class=\"v8-svg\">\n  <title>共享沙盘②：大渡河安顺场绝境<\/title>\n  <defs>\n    <marker id=\"arr-red\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#c31b1b\"/>\n    <\/marker>\n    <marker id=\"arr-blue\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#2b4c7e\"/>\n    <\/marker>\n    <marker id=\"arr-gold\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#b0893e\"/>\n    <\/marker>\n    <marker id=\"arr-green\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#4b6b4d\"/>\n    <\/marker>\n    <style>\n      .serif { font-family: \"Songti SC\", \"STSong\", \"Noto Serif SC\", serif; }\n      .sans { font-family: \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif; }\n      .place { font-size: 18px; fill: #2c261f; font-weight: 700; }\n      .place-r { font-size: 20px; fill: #c31b1b; font-weight: 700; }\n      .place-b { font-size: 18px; fill: #2b4c7e; font-weight: 700; }\n      .place-g { font-size: 18px; fill: #8a6017; font-weight: 700; }\n      .tag { font-size: 13.5px; fill: #6e675c; font-weight: 600; }\n      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }\n      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.42; }\n      .river-accent { fill: none; stroke: #4a6b7c; stroke-width: 2; stroke-dasharray: 7 5; opacity: 0.55; }\n      .past-track { fill: none; stroke: #9e9382; stroke-width: 4.2; stroke-dasharray: 6 5; opacity: 0.56; stroke-linecap: round; }\n    <\/style>\n  <\/defs>\n  <rect width=\"960\" height=\"540\" fill=\"#f6f1e6\"/>\n  <path class=\"contour\" d=\"M-20,96 C180,62 320,140 520,100 C720,60 830,122 980,88\"/>\n  <path class=\"contour\" d=\"M-20,462 C200,425 350,498 570,452 C755,418 865,482 980,446\"/>\n  <!-- East Forbidden Zone: Rich Sichuan Basin & Chengdu Plain -->\n  <ellipse cx=\"695\" cy=\"292\" rx=\"185\" ry=\"132\" fill=\"rgba(43,76,126,0.09)\" stroke=\"#2b4c7e\" stroke-width=\"2.2\" stroke-dasharray=\"8 6\"/>\n  <text x=\"695\" y=\"282\" text-anchor=\"middle\" class=\"serif place-b\" font-size=\"22\">富饶四川盆地<\/text>\n  <text x=\"695\" y=\"310\" text-anchor=\"middle\" class=\"sans tag\">成都平原 · 川军二十余万重兵<\/text>\n\n  <!-- South Jinsha River -->\n  <path class=\"river\" d=\"M75,478 C175,498 285,492 425,452 C540,420 695,435 905,400\" stroke-width=\"20\"/>\n  <text x=\"112\" y=\"468\" class=\"serif tag\" fill=\"#4a6b7c\">金沙江<\/text>\n\n  <!-- Dadu River cutting West -> Southeast -->\n  <path class=\"river\" d=\"M238,168 C278,225 316,272 292,342 C355,358 432,374 510,398\" stroke-width=\"16\"/>\n  <text x=\"412\" y=\"358\" class=\"serif tag\" fill=\"#4a6b7c\">大渡河<\/text>\n\n  <!-- Highland Western Edge Contour Shade -->\n  <path d=\"M60,40 L450,40 C398,170 368,288 338,440 L60,440 Z\" fill=\"rgba(176,137,62,0.06)\"/>\n  <text x=\"95\" y=\"88\" class=\"serif tag\" fill=\"#8a6017\">川西高原边缘<\/text>\n\n  <!-- Shared Locked Anchor Nodes -->\n  <circle cx=\"245\" cy=\"488\" r=\"5\" fill=\"#6e675c\"/><text x=\"232\" y=\"514\" text-anchor=\"middle\" class=\"sans tag\">金沙江渡口<\/text>\n  <circle cx=\"268\" cy=\"412\" r=\"5\" fill=\"#6e675c\"/><text x=\"252\" y=\"418\" text-anchor=\"end\" class=\"serif place\">大凉山·彝海<\/text>\n  <circle cx=\"292\" cy=\"342\" r=\"5\" fill=\"#6e675c\"/><text x=\"276\" y=\"348\" text-anchor=\"end\" class=\"serif place\">安顺场<\/text>\n  <circle cx=\"316\" cy=\"278\" r=\"5\" fill=\"#6e675c\"/><text x=\"300\" y=\"284\" text-anchor=\"end\" class=\"serif place\">泸定桥<\/text>\n  <circle cx=\"344\" cy=\"224\" r=\"5\" fill=\"#6e675c\"/><text x=\"328\" y=\"230\" text-anchor=\"end\" class=\"serif place\">夹金山<\/text>\n  <circle cx=\"366\" cy=\"186\" r=\"5\" fill=\"#6e675c\"/><text x=\"382\" y=\"192\" class=\"serif place\">懋功<\/text>\n  <circle cx=\"388\" cy=\"118\" r=\"5\" fill=\"#6e675c\"/><text x=\"372\" y=\"124\" text-anchor=\"end\" class=\"serif place\">松潘草地<\/text>\n  <circle cx=\"515\" cy=\"134\" r=\"5\" fill=\"#2b4c7e\"/><text x=\"530\" y=\"140\" class=\"sans place-b\">松潘城<\/text>\n  <circle cx=\"524\" cy=\"42\" r=\"5\" fill=\"#6e675c\"/><text x=\"542\" y=\"48\" class=\"serif place\">哈达铺<\/text>\n\n  <path class=\"past-track\" d=\"M245,488 C252,458 260,434 268,412\"/>\n  <path data-step=\"1\" data-anim=\"draw\" d=\"M268,412 C276,386 284,364 292,342\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"7.5\" stroke-linecap=\"round\" pathLength=\"1\" marker-end=\"url(#arr-red)\"/>\n  <g data-step=\"2\" data-anim=\"fade\">\n    <circle cx=\"292\" cy=\"342\" r=\"34\" fill=\"rgba(195,27,27,0.14)\" stroke=\"#c31b1b\" stroke-width=\"2.8\" stroke-dasharray=\"6 4\"/>\n    <text x=\"172\" y=\"318\" text-anchor=\"middle\" class=\"serif place-r\">1863 石达开覆灭处<\/text>\n  <\/g>\n  <g data-step=\"3\" data-anim=\"draw\">\n    <path d=\"M525,260 C445,275 372,300 320,332\" fill=\"none\" stroke=\"#2b4c7e\" stroke-width=\"5.5\" pathLength=\"1\" marker-end=\"url(#arr-blue)\"/>\n    <path d=\"M415,435 C375,402 340,378 310,356\" fill=\"none\" stroke=\"#2b4c7e\" stroke-width=\"5.5\" pathLength=\"1\" marker-end=\"url(#arr-blue)\"/>\n  <\/g>\n  <text x=\"455\" y=\"256\" text-anchor=\"middle\" class=\"sans place-b\" data-step=\"3\" data-anim=\"fade\">蒋介石扬言：让朱毛成石达开第二<\/text>\n\n<\/svg>", "assets/svg/ep05_svg_03_three_boats_bottleneck.svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 540\" width=\"960\" height=\"540\" class=\"v8-svg\">\n  <title>兵棋推演①：安顺场三条小船算术死局<\/title>\n  <defs>\n    <marker id=\"arr-red\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#c31b1b\"/>\n    <\/marker>\n    <marker id=\"arr-blue\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#2b4c7e\"/>\n    <\/marker>\n    <marker id=\"arr-gold\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#b0893e\"/>\n    <\/marker>\n    <marker id=\"arr-green\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#4b6b4d\"/>\n    <\/marker>\n    <style>\n      .serif { font-family: \"Songti SC\", \"STSong\", \"Noto Serif SC\", serif; }\n      .sans { font-family: \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif; }\n      .place { font-size: 18px; fill: #2c261f; font-weight: 700; }\n      .place-r { font-size: 20px; fill: #c31b1b; font-weight: 700; }\n      .place-b { font-size: 18px; fill: #2b4c7e; font-weight: 700; }\n      .place-g { font-size: 18px; fill: #8a6017; font-weight: 700; }\n      .tag { font-size: 13.5px; fill: #6e675c; font-weight: 600; }\n      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }\n      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.42; }\n      .river-accent { fill: none; stroke: #4a6b7c; stroke-width: 2; stroke-dasharray: 7 5; opacity: 0.55; }\n      .past-track { fill: none; stroke: #9e9382; stroke-width: 4.2; stroke-dasharray: 6 5; opacity: 0.56; stroke-linecap: round; }\n    <\/style>\n  <\/defs>\n  <rect width=\"960\" height=\"540\" fill=\"#f6f1e6\"/>\n  <path class=\"contour\" d=\"M-20,96 C180,62 320,140 520,100 C720,60 830,122 980,88\"/>\n  <path class=\"contour\" d=\"M-20,462 C200,425 350,498 570,452 C755,418 865,482 980,446\"/>\n  <!-- Roaring Dadu River horizontally across middle -->\n  <path d=\"M-20,255 C240,215 680,295 980,245\" fill=\"none\" stroke=\"#5c7d8e\" stroke-width=\"118\" opacity=\"0.34\"/>\n  <path d=\"M20,255 C240,225 680,285 940,248\" fill=\"none\" stroke=\"#4a6b7c\" stroke-width=\"2.2\" stroke-dasharray=\"10 8\" opacity=\"0.55\"/>\n  <text x=\"905\" y=\"182\" text-anchor=\"end\" class=\"serif place-b\">大渡河 · 安顺场激流（无法架桥）<\/text>\n\n  <!-- South Bank Waiting Zone & North Bank Landing -->\n  <rect x=\"44\" y=\"346\" width=\"872\" height=\"148\" rx=\"10\" fill=\"rgba(235,225,204,0.72)\" stroke=\"#c8bc9f\" stroke-width=\"1.6\"/>\n  <text x=\"72\" y=\"378\" class=\"serif place\">南岸滞留：中央红军两万余人 ＋ 骡马辎重<\/text>\n  <text x=\"72\" y=\"476\" class=\"sans place-b\">后方国民党追兵：预计 3–4 天压境！<\/text>\n\n  <!-- Big Math Equation Top -->\n  <g data-step=\"1\" data-anim=\"fade\">\n    <rect x=\"48\" y=\"36\" width=\"864\" height=\"104\" rx=\"10\" fill=\"#fbf7ef\" stroke=\"#c31b1b\" stroke-width=\"2.2\"/>\n    <text x=\"190\" y=\"96\" text-anchor=\"middle\" class=\"serif place-r\" font-size=\"34\">仅 3 条小船<\/text>\n    <text x=\"330\" y=\"94\" text-anchor=\"middle\" class=\"serif place\" font-size=\"26\">×<\/text>\n    <text x=\"480\" y=\"96\" text-anchor=\"middle\" class=\"serif place\" font-size=\"30\">40分钟 / 往返<\/text>\n    <text x=\"640\" y=\"94\" text-anchor=\"middle\" class=\"serif place\" font-size=\"26\">＝<\/text>\n    <text x=\"790\" y=\"96\" text-anchor=\"middle\" class=\"serif place-r\" font-size=\"34\">需 30+ 天！<\/text>\n  <\/g>\n\n<\/svg>", "assets/svg/ep05_svg_04_pincer_to_luding.svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 540\" width=\"960\" height=\"540\" class=\"v8-svg\">\n  <title>共享沙盘③：夹江分兵急袭泸定桥<\/title>\n  <defs>\n    <marker id=\"arr-red\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#c31b1b\"/>\n    <\/marker>\n    <marker id=\"arr-blue\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#2b4c7e\"/>\n    <\/marker>\n    <marker id=\"arr-gold\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#b0893e\"/>\n    <\/marker>\n    <marker id=\"arr-green\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#4b6b4d\"/>\n    <\/marker>\n    <style>\n      .serif { font-family: \"Songti SC\", \"STSong\", \"Noto Serif SC\", serif; }\n      .sans { font-family: \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif; }\n      .place { font-size: 18px; fill: #2c261f; font-weight: 700; }\n      .place-r { font-size: 20px; fill: #c31b1b; font-weight: 700; }\n      .place-b { font-size: 18px; fill: #2b4c7e; font-weight: 700; }\n      .place-g { font-size: 18px; fill: #8a6017; font-weight: 700; }\n      .tag { font-size: 13.5px; fill: #6e675c; font-weight: 600; }\n      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }\n      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.42; }\n      .river-accent { fill: none; stroke: #4a6b7c; stroke-width: 2; stroke-dasharray: 7 5; opacity: 0.55; }\n      .past-track { fill: none; stroke: #9e9382; stroke-width: 4.2; stroke-dasharray: 6 5; opacity: 0.56; stroke-linecap: round; }\n    <\/style>\n  <\/defs>\n  <rect width=\"960\" height=\"540\" fill=\"#f6f1e6\"/>\n  <path class=\"contour\" d=\"M-20,96 C180,62 320,140 520,100 C720,60 830,122 980,88\"/>\n  <path class=\"contour\" d=\"M-20,462 C200,425 350,498 570,452 C755,418 865,482 980,446\"/>\n  <!-- East Forbidden Zone: Rich Sichuan Basin & Chengdu Plain -->\n  <ellipse cx=\"695\" cy=\"292\" rx=\"185\" ry=\"132\" fill=\"rgba(43,76,126,0.09)\" stroke=\"#2b4c7e\" stroke-width=\"2.2\" stroke-dasharray=\"8 6\"/>\n  <text x=\"695\" y=\"282\" text-anchor=\"middle\" class=\"serif place-b\" font-size=\"22\">富饶四川盆地<\/text>\n  <text x=\"695\" y=\"310\" text-anchor=\"middle\" class=\"sans tag\">成都平原 · 川军二十余万重兵<\/text>\n\n  <!-- South Jinsha River -->\n  <path class=\"river\" d=\"M75,478 C175,498 285,492 425,452 C540,420 695,435 905,400\" stroke-width=\"20\"/>\n  <text x=\"112\" y=\"468\" class=\"serif tag\" fill=\"#4a6b7c\">金沙江<\/text>\n\n  <!-- Dadu River cutting West -> Southeast -->\n  <path class=\"river\" d=\"M238,168 C278,225 316,272 292,342 C355,358 432,374 510,398\" stroke-width=\"16\"/>\n  <text x=\"412\" y=\"358\" class=\"serif tag\" fill=\"#4a6b7c\">大渡河<\/text>\n\n  <!-- Highland Western Edge Contour Shade -->\n  <path d=\"M60,40 L450,40 C398,170 368,288 338,440 L60,440 Z\" fill=\"rgba(176,137,62,0.06)\"/>\n  <text x=\"95\" y=\"88\" class=\"serif tag\" fill=\"#8a6017\">川西高原边缘<\/text>\n\n  <!-- Shared Locked Anchor Nodes -->\n  <circle cx=\"245\" cy=\"488\" r=\"5\" fill=\"#6e675c\"/><text x=\"232\" y=\"514\" text-anchor=\"middle\" class=\"sans tag\">金沙江渡口<\/text>\n  <circle cx=\"268\" cy=\"412\" r=\"5\" fill=\"#6e675c\"/><text x=\"252\" y=\"418\" text-anchor=\"end\" class=\"serif place\">大凉山·彝海<\/text>\n  <circle cx=\"292\" cy=\"342\" r=\"5\" fill=\"#6e675c\"/><text x=\"276\" y=\"348\" text-anchor=\"end\" class=\"serif place\">安顺场<\/text>\n  <circle cx=\"316\" cy=\"278\" r=\"5\" fill=\"#6e675c\"/><text x=\"300\" y=\"284\" text-anchor=\"end\" class=\"serif place\">泸定桥<\/text>\n  <circle cx=\"344\" cy=\"224\" r=\"5\" fill=\"#6e675c\"/><text x=\"328\" y=\"230\" text-anchor=\"end\" class=\"serif place\">夹金山<\/text>\n  <circle cx=\"366\" cy=\"186\" r=\"5\" fill=\"#6e675c\"/><text x=\"382\" y=\"192\" class=\"serif place\">懋功<\/text>\n  <circle cx=\"388\" cy=\"118\" r=\"5\" fill=\"#6e675c\"/><text x=\"372\" y=\"124\" text-anchor=\"end\" class=\"serif place\">松潘草地<\/text>\n  <circle cx=\"515\" cy=\"134\" r=\"5\" fill=\"#2b4c7e\"/><text x=\"530\" y=\"140\" class=\"sans place-b\">松潘城<\/text>\n  <circle cx=\"524\" cy=\"42\" r=\"5\" fill=\"#6e675c\"/><text x=\"542\" y=\"48\" class=\"serif place\">哈达铺<\/text>\n\n  <path class=\"past-track\" d=\"M245,488 C252,458 260,434 268,412 C276,386 284,364 292,342\"/>\n  <!-- West Bank: Red 1st Division -->\n  <path data-step=\"1\" data-anim=\"draw\" d=\"M292,342 C282,318 286,295 306,278\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"6\" stroke-dasharray=\"9 5\" pathLength=\"1\" marker-end=\"url(#arr-red)\"/>\n  <text x=\"208\" y=\"308\" text-anchor=\"middle\" class=\"sans place-r\" data-step=\"1\" data-anim=\"fade\">西岸：红一师急进<\/text>\n  <!-- East Bank: Red 4th Regiment Spearhead -->\n  <path data-step=\"2\" data-anim=\"draw\" d=\"M292,342 C314,322 326,302 318,280\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"8\" stroke-linecap=\"round\" pathLength=\"1\" marker-end=\"url(#arr-red)\"/>\n  <text x=\"424\" y=\"314\" text-anchor=\"middle\" class=\"serif place-r\" data-step=\"2\" data-anim=\"fade\">东岸尖刀：红四团狂奔320里<\/text>\n  <g data-step=\"3\" data-anim=\"fade\">\n    <circle cx=\"316\" cy=\"278\" r=\"24\" fill=\"rgba(195,27,27,0.16)\" stroke=\"#c31b1b\" stroke-width=\"2.6\"/>\n    <text x=\"435\" y=\"268\" text-anchor=\"middle\" class=\"serif place-r\" font-size=\"22\">上游唯一铁索桥<\/text>\n  <\/g>\n\n<\/svg>", "assets/svg/ep05_svg_05_torch_race_wargame.svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 540\" width=\"960\" height=\"540\" class=\"v8-svg\">\n  <title>兵棋推演②：暴雨夜隔河火把240里双龙竞速<\/title>\n  <defs>\n    <marker id=\"arr-red\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#c31b1b\"/>\n    <\/marker>\n    <marker id=\"arr-blue\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#2b4c7e\"/>\n    <\/marker>\n    <marker id=\"arr-gold\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#b0893e\"/>\n    <\/marker>\n    <marker id=\"arr-green\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#4b6b4d\"/>\n    <\/marker>\n    <style>\n      .serif { font-family: \"Songti SC\", \"STSong\", \"Noto Serif SC\", serif; }\n      .sans { font-family: \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif; }\n      .place { font-size: 18px; fill: #2c261f; font-weight: 700; }\n      .place-r { font-size: 20px; fill: #c31b1b; font-weight: 700; }\n      .place-b { font-size: 18px; fill: #2b4c7e; font-weight: 700; }\n      .place-g { font-size: 18px; fill: #8a6017; font-weight: 700; }\n      .tag { font-size: 13.5px; fill: #6e675c; font-weight: 600; }\n      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }\n      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.42; }\n      .river-accent { fill: none; stroke: #4a6b7c; stroke-width: 2; stroke-dasharray: 7 5; opacity: 0.55; }\n      .past-track { fill: none; stroke: #9e9382; stroke-width: 4.2; stroke-dasharray: 6 5; opacity: 0.56; stroke-linecap: round; }\n    <\/style>\n  <\/defs>\n  <rect width=\"960\" height=\"540\" fill=\"#f6f1e6\"/>\n  <path class=\"contour\" d=\"M-20,96 C180,62 320,140 520,100 C720,60 830,122 980,88\"/>\n  <path class=\"contour\" d=\"M-20,462 C200,425 350,498 570,452 C755,418 865,482 980,446\"/>\n  <!-- Vertical-diagonal Dadu Gorge -->\n  <path d=\"M510,540 C480,400 500,260 462,130 C452,95 446,55 442,0\" fill=\"none\" stroke=\"#5f7f91\" stroke-width=\"82\" opacity=\"0.38\"/>\n  <path d=\"M510,540 C480,400 500,260 462,130 C452,95 446,55 442,0\" fill=\"none\" stroke=\"#4a6b7c\" stroke-width=\"2.2\" stroke-dasharray=\"10 7\" opacity=\"0.55\"/>\n  <text x=\"480\" y=\"310\" text-anchor=\"middle\" class=\"serif place-b\" transform=\"rotate(-78 480 310)\">大渡河暴雨峡谷<\/text>\n\n  <!-- Left Bank Track (Red 4th Regt 240 li) -->\n  <path id=\"wg-race-red\" d=\"M265,485 C235,380 280,295 258,205 C242,145 292,102 392,76\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"5.5\" stroke-dasharray=\"10 7\" opacity=\"0.72\"/>\n  <text x=\"132\" y=\"458\" class=\"serif place-r\">西岸 · 红四团<\/text>\n  <text x=\"132\" y=\"482\" class=\"sans tag\">一昼夜强行军 240 里<\/text>\n\n  <!-- Right Bank Track (Sichuan Army stops halfway) -->\n  <path id=\"wg-race-blue\" d=\"M705,485 C692,395 660,318 652,258\" fill=\"none\" stroke=\"#2b4c7e\" stroke-width=\"5\" stroke-dasharray=\"10 7\" opacity=\"0.65\"/>\n  <text x=\"720\" y=\"458\" class=\"serif place-b\">东岸 · 川军援兵<\/text>\n  <text x=\"720\" y=\"482\" class=\"sans tag\">半夜遇暴雨停下宿营<\/text>\n\n  <!-- Target Luding Bridge at Top -->\n  <rect x=\"372\" y=\"34\" width=\"166\" height=\"44\" rx=\"8\" fill=\"#fbf7ef\" stroke=\"#c31b1b\" stroke-width=\"2.4\"/>\n  <text x=\"455\" y=\"63\" text-anchor=\"middle\" class=\"serif place-r\" font-size=\"21\">终点 · 泸定桥<\/text>\n\n<\/svg>", "assets/svg/ep05_svg_06_luding_chains_wargame.svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 540\" width=\"960\" height=\"540\" class=\"v8-svg\">\n  <title>兵棋推演③：飞夺泸定桥十三根铁索<\/title>\n  <defs>\n    <marker id=\"arr-red\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#c31b1b\"/>\n    <\/marker>\n    <marker id=\"arr-blue\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#2b4c7e\"/>\n    <\/marker>\n    <marker id=\"arr-gold\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#b0893e\"/>\n    <\/marker>\n    <marker id=\"arr-green\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#4b6b4d\"/>\n    <\/marker>\n    <style>\n      .serif { font-family: \"Songti SC\", \"STSong\", \"Noto Serif SC\", serif; }\n      .sans { font-family: \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif; }\n      .place { font-size: 18px; fill: #2c261f; font-weight: 700; }\n      .place-r { font-size: 20px; fill: #c31b1b; font-weight: 700; }\n      .place-b { font-size: 18px; fill: #2b4c7e; font-weight: 700; }\n      .place-g { font-size: 18px; fill: #8a6017; font-weight: 700; }\n      .tag { font-size: 13.5px; fill: #6e675c; font-weight: 600; }\n      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }\n      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.42; }\n      .river-accent { fill: none; stroke: #4a6b7c; stroke-width: 2; stroke-dasharray: 7 5; opacity: 0.55; }\n      .past-track { fill: none; stroke: #9e9382; stroke-width: 4.2; stroke-dasharray: 6 5; opacity: 0.56; stroke-linecap: round; }\n    <\/style>\n  <\/defs>\n  <rect width=\"960\" height=\"540\" fill=\"#f6f1e6\"/>\n  <path class=\"contour\" d=\"M-20,96 C180,62 320,140 520,100 C720,60 830,122 980,88\"/>\n  <path class=\"contour\" d=\"M-20,462 C200,425 350,498 570,452 C755,418 865,482 980,446\"/>\n  <!-- River Gorge Below -->\n  <rect x=\"150\" y=\"330\" width=\"660\" height=\"210\" fill=\"rgba(95,127,145,0.28)\"/>\n  <path d=\"M160,395 Q280,368 400,395 T640,395 T800,395\" fill=\"none\" stroke=\"#4a6b7c\" stroke-width=\"3\" opacity=\"0.5\"/>\n  <path d=\"M160,448 Q280,420 400,448 T640,448 T800,448\" fill=\"none\" stroke=\"#4a6b7c\" stroke-width=\"3\" opacity=\"0.45\"/>\n\n  <!-- Stone Bridge Piers -->\n  <rect x=\"0\" y=\"200\" width=\"175\" height=\"340\" fill=\"#d9cfb8\" stroke=\"#6e675c\" stroke-width=\"2\"/>\n  <rect x=\"785\" y=\"200\" width=\"175\" height=\"340\" fill=\"#d9cfb8\" stroke=\"#6e675c\" stroke-width=\"2\"/>\n  <text x=\"86\" y=\"492\" text-anchor=\"middle\" class=\"serif place\">西岸出发<\/text>\n  <text x=\"872\" y=\"492\" text-anchor=\"middle\" class=\"serif place-r\">东岸桥头堡<\/text>\n\n  <!-- 13 Bare Iron Chains Spanning Gorge -->\n  <path d=\"M170,225 Q480,262 790,225\" fill=\"none\" stroke=\"#2c261f\" stroke-width=\"3.2\"/>\n  <path d=\"M170,248 Q480,286 790,248\" fill=\"none\" stroke=\"#2c261f\" stroke-width=\"3.2\"/>\n  <path d=\"M170,272 Q480,310 790,272\" fill=\"none\" stroke=\"#2c261f\" stroke-width=\"4.2\"/>\n  <path d=\"M170,290 Q480,328 790,290\" fill=\"none\" stroke=\"#2c261f\" stroke-width=\"4.2\"/>\n  <path d=\"M170,308 Q480,346 790,308\" fill=\"none\" stroke=\"#2c261f\" stroke-width=\"4.2\"/>\n  <text x=\"480\" y=\"96\" text-anchor=\"middle\" class=\"serif place-r\" font-size=\"28\">十三根光铁索 · 边铺木板边冲锋<\/text>\n  <text x=\"480\" y=\"132\" text-anchor=\"middle\" class=\"sans tag\">廖大珠二十二勇士背大刀冲过烈火桥头堡<\/text>\n\n<\/svg>", "assets/svg/ep05_svg_07_jiajin_snow_route.svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 540\" width=\"960\" height=\"540\" class=\"v8-svg\">\n  <title>共享沙盘④：翻越夹金山奔赴懋功<\/title>\n  <defs>\n    <marker id=\"arr-red\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#c31b1b\"/>\n    <\/marker>\n    <marker id=\"arr-blue\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#2b4c7e\"/>\n    <\/marker>\n    <marker id=\"arr-gold\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#b0893e\"/>\n    <\/marker>\n    <marker id=\"arr-green\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#4b6b4d\"/>\n    <\/marker>\n    <style>\n      .serif { font-family: \"Songti SC\", \"STSong\", \"Noto Serif SC\", serif; }\n      .sans { font-family: \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif; }\n      .place { font-size: 18px; fill: #2c261f; font-weight: 700; }\n      .place-r { font-size: 20px; fill: #c31b1b; font-weight: 700; }\n      .place-b { font-size: 18px; fill: #2b4c7e; font-weight: 700; }\n      .place-g { font-size: 18px; fill: #8a6017; font-weight: 700; }\n      .tag { font-size: 13.5px; fill: #6e675c; font-weight: 600; }\n      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }\n      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.42; }\n      .river-accent { fill: none; stroke: #4a6b7c; stroke-width: 2; stroke-dasharray: 7 5; opacity: 0.55; }\n      .past-track { fill: none; stroke: #9e9382; stroke-width: 4.2; stroke-dasharray: 6 5; opacity: 0.56; stroke-linecap: round; }\n    <\/style>\n  <\/defs>\n  <rect width=\"960\" height=\"540\" fill=\"#f6f1e6\"/>\n  <path class=\"contour\" d=\"M-20,96 C180,62 320,140 520,100 C720,60 830,122 980,88\"/>\n  <path class=\"contour\" d=\"M-20,462 C200,425 350,498 570,452 C755,418 865,482 980,446\"/>\n  <!-- East Forbidden Zone: Rich Sichuan Basin & Chengdu Plain -->\n  <ellipse cx=\"695\" cy=\"292\" rx=\"185\" ry=\"132\" fill=\"rgba(43,76,126,0.09)\" stroke=\"#2b4c7e\" stroke-width=\"2.2\" stroke-dasharray=\"8 6\"/>\n  <text x=\"695\" y=\"282\" text-anchor=\"middle\" class=\"serif place-b\" font-size=\"22\">富饶四川盆地<\/text>\n  <text x=\"695\" y=\"310\" text-anchor=\"middle\" class=\"sans tag\">成都平原 · 川军二十余万重兵<\/text>\n\n  <!-- South Jinsha River -->\n  <path class=\"river\" d=\"M75,478 C175,498 285,492 425,452 C540,420 695,435 905,400\" stroke-width=\"20\"/>\n  <text x=\"112\" y=\"468\" class=\"serif tag\" fill=\"#4a6b7c\">金沙江<\/text>\n\n  <!-- Dadu River cutting West -> Southeast -->\n  <path class=\"river\" d=\"M238,168 C278,225 316,272 292,342 C355,358 432,374 510,398\" stroke-width=\"16\"/>\n  <text x=\"412\" y=\"358\" class=\"serif tag\" fill=\"#4a6b7c\">大渡河<\/text>\n\n  <!-- Highland Western Edge Contour Shade -->\n  <path d=\"M60,40 L450,40 C398,170 368,288 338,440 L60,440 Z\" fill=\"rgba(176,137,62,0.06)\"/>\n  <text x=\"95\" y=\"88\" class=\"serif tag\" fill=\"#8a6017\">川西高原边缘<\/text>\n\n  <!-- Shared Locked Anchor Nodes -->\n  <circle cx=\"245\" cy=\"488\" r=\"5\" fill=\"#6e675c\"/><text x=\"232\" y=\"514\" text-anchor=\"middle\" class=\"sans tag\">金沙江渡口<\/text>\n  <circle cx=\"268\" cy=\"412\" r=\"5\" fill=\"#6e675c\"/><text x=\"252\" y=\"418\" text-anchor=\"end\" class=\"serif place\">大凉山·彝海<\/text>\n  <circle cx=\"292\" cy=\"342\" r=\"5\" fill=\"#6e675c\"/><text x=\"276\" y=\"348\" text-anchor=\"end\" class=\"serif place\">安顺场<\/text>\n  <circle cx=\"316\" cy=\"278\" r=\"5\" fill=\"#6e675c\"/><text x=\"300\" y=\"284\" text-anchor=\"end\" class=\"serif place\">泸定桥<\/text>\n  <circle cx=\"344\" cy=\"224\" r=\"5\" fill=\"#6e675c\"/><text x=\"328\" y=\"230\" text-anchor=\"end\" class=\"serif place\">夹金山<\/text>\n  <circle cx=\"366\" cy=\"186\" r=\"5\" fill=\"#6e675c\"/><text x=\"382\" y=\"192\" class=\"serif place\">懋功<\/text>\n  <circle cx=\"388\" cy=\"118\" r=\"5\" fill=\"#6e675c\"/><text x=\"372\" y=\"124\" text-anchor=\"end\" class=\"serif place\">松潘草地<\/text>\n  <circle cx=\"515\" cy=\"134\" r=\"5\" fill=\"#2b4c7e\"/><text x=\"530\" y=\"140\" class=\"sans place-b\">松潘城<\/text>\n  <circle cx=\"524\" cy=\"42\" r=\"5\" fill=\"#6e675c\"/><text x=\"542\" y=\"48\" class=\"serif place\">哈达铺<\/text>\n\n  <path class=\"past-track\" d=\"M245,488 C252,458 260,434 268,412 C276,386 284,364 292,342\"/>\n  <path class=\"past-track\" d=\"M292,342 C302,318 310,298 316,278\"/>\n  <path data-step=\"1\" data-anim=\"draw\" d=\"M316,278 C326,258 335,240 344,224\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"8\" stroke-linecap=\"round\" pathLength=\"1\" marker-end=\"url(#arr-red)\"/>\n  <!-- Snow Mountain Icon -->\n  <g data-step=\"2\" data-anim=\"fade\" transform=\"translate(344,224)\">\n    <polygon points=\"0,-34 -30,14 30,14\" fill=\"#eef4f7\" stroke=\"#4a6b7c\" stroke-width=\"2.2\"/>\n    <polygon points=\"0,-34 -11,-16 0,-11 11,-16\" fill=\"#ffffff\"/>\n  <\/g>\n  <text x=\"195\" y=\"218\" text-anchor=\"middle\" class=\"serif place-r\" data-step=\"2\" data-anim=\"fade\">海拔 4100m+ 神仙山<\/text>\n  <path data-step=\"3\" data-anim=\"draw\" d=\"M344,224 C352,208 359,196 366,186\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"6.5\" stroke-dasharray=\"8 5\" pathLength=\"1\" marker-end=\"url(#arr-red)\"/>\n  <text x=\"462\" y=\"182\" text-anchor=\"middle\" class=\"serif place-r\" data-step=\"3\" data-anim=\"fade\">直抵懋功会师<\/text>\n\n<\/svg>", "assets/svg/ep05_svg_08_1st_vs_4th_army.svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 540\" width=\"960\" height=\"540\" class=\"v8-svg\">\n  <title>动态对照：两万疲师对八万雄师<\/title>\n  <defs>\n    <marker id=\"arr-red\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#c31b1b\"/>\n    <\/marker>\n    <marker id=\"arr-blue\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#2b4c7e\"/>\n    <\/marker>\n    <marker id=\"arr-gold\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#b0893e\"/>\n    <\/marker>\n    <marker id=\"arr-green\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#4b6b4d\"/>\n    <\/marker>\n    <style>\n      .serif { font-family: \"Songti SC\", \"STSong\", \"Noto Serif SC\", serif; }\n      .sans { font-family: \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif; }\n      .place { font-size: 18px; fill: #2c261f; font-weight: 700; }\n      .place-r { font-size: 20px; fill: #c31b1b; font-weight: 700; }\n      .place-b { font-size: 18px; fill: #2b4c7e; font-weight: 700; }\n      .place-g { font-size: 18px; fill: #8a6017; font-weight: 700; }\n      .tag { font-size: 13.5px; fill: #6e675c; font-weight: 600; }\n      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }\n      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.42; }\n      .river-accent { fill: none; stroke: #4a6b7c; stroke-width: 2; stroke-dasharray: 7 5; opacity: 0.55; }\n      .past-track { fill: none; stroke: #9e9382; stroke-width: 4.2; stroke-dasharray: 6 5; opacity: 0.56; stroke-linecap: round; }\n    <\/style>\n  <\/defs>\n  <rect width=\"960\" height=\"540\" fill=\"#f6f1e6\"/>\n  <path class=\"contour\" d=\"M-20,96 C180,62 320,140 520,100 C720,60 830,122 980,88\"/>\n  <path class=\"contour\" d=\"M-20,462 C200,425 350,498 570,452 C755,418 865,482 980,446\"/>\n  <text x=\"480\" y=\"64\" text-anchor=\"middle\" class=\"serif place\" font-size=\"28\">1935.6 懋功会师 · 实力悬殊与路线分歧<\/text>\n  <!-- Left: Central Red Army (1st Front) -->\n  <g data-step=\"1\" data-anim=\"fade\">\n    <rect x=\"64\" y=\"108\" width=\"380\" height=\"352\" rx=\"12\" fill=\"#f5e2dd\" stroke=\"#c31b1b\" stroke-width=\"2.6\"/>\n    <text x=\"254\" y=\"158\" text-anchor=\"middle\" class=\"serif place-r\" font-size=\"25\">中央红军（一方面军）<\/text>\n    <text x=\"254\" y=\"226\" text-anchor=\"middle\" class=\"serif place-r\" font-size=\"48\">约 2 万余人<\/text>\n    <text x=\"254\" y=\"274\" text-anchor=\"middle\" class=\"sans tag\">历经湘江、赤水、雪山血战疲师<\/text>\n    <line x1=\"108\" y1=\"308\" x2=\"400\" y2=\"308\" stroke=\"#c31b1b\" stroke-width=\"1.5\" opacity=\"0.4\"/>\n    <text x=\"254\" y=\"358\" text-anchor=\"middle\" class=\"serif place-r\" font-size=\"22\">坚持北上川陕甘<\/text>\n    <text x=\"254\" y=\"396\" text-anchor=\"middle\" class=\"sans place\">抢占松潘官道 · 背靠抗日前线<\/text>\n  <\/g>\n  <!-- Right: 4th Front Army -->\n  <g data-step=\"2\" data-anim=\"fade\">\n    <rect x=\"516\" y=\"108\" width=\"380\" height=\"352\" rx=\"12\" fill=\"#e6ecf3\" stroke=\"#2b4c7e\" stroke-width=\"2.6\"/>\n    <text x=\"706\" y=\"158\" text-anchor=\"middle\" class=\"serif place-b\" font-size=\"25\">张国焘部（四方面军）<\/text>\n    <text x=\"706\" y=\"226\" text-anchor=\"middle\" class=\"serif place-b\" font-size=\"48\">约 8 万余人<\/text>\n    <text x=\"706\" y=\"274\" text-anchor=\"middle\" class=\"sans tag\">兵强马壮 · 粮足弹丰 · 装备齐全<\/text>\n    <line x1=\"560\" y1=\"308\" x2=\"852\" y2=\"308\" stroke=\"#2b4c7e\" stroke-width=\"1.5\" opacity=\"0.4\"/>\n    <text x=\"706\" y=\"358\" text-anchor=\"middle\" class=\"serif place-b\" font-size=\"22\">主张南下川康<\/text>\n    <text x=\"706\" y=\"396\" text-anchor=\"middle\" class=\"sans place\">按兵拖延一月 · 错失松潘战机<\/text>\n  <\/g>\n  <text x=\"480\" y=\"294\" text-anchor=\"middle\" class=\"serif place\" font-size=\"30\" data-step=\"2\" data-anim=\"fade\">VS<\/text>\n\n<\/svg>", "assets/svg/ep05_svg_09_songpan_blocked_wargame.svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 540\" width=\"960\" height=\"540\" class=\"v8-svg\">\n  <title>兵棋推演④：张国焘拖延一月导致松潘官道被封、被迫走草地<\/title>\n  <defs>\n    <marker id=\"arr-red\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#c31b1b\"/>\n    <\/marker>\n    <marker id=\"arr-blue\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#2b4c7e\"/>\n    <\/marker>\n    <marker id=\"arr-gold\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#b0893e\"/>\n    <\/marker>\n    <marker id=\"arr-green\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#4b6b4d\"/>\n    <\/marker>\n    <style>\n      .serif { font-family: \"Songti SC\", \"STSong\", \"Noto Serif SC\", serif; }\n      .sans { font-family: \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif; }\n      .place { font-size: 18px; fill: #2c261f; font-weight: 700; }\n      .place-r { font-size: 20px; fill: #c31b1b; font-weight: 700; }\n      .place-b { font-size: 18px; fill: #2b4c7e; font-weight: 700; }\n      .place-g { font-size: 18px; fill: #8a6017; font-weight: 700; }\n      .tag { font-size: 13.5px; fill: #6e675c; font-weight: 600; }\n      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }\n      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.42; }\n      .river-accent { fill: none; stroke: #4a6b7c; stroke-width: 2; stroke-dasharray: 7 5; opacity: 0.55; }\n      .past-track { fill: none; stroke: #9e9382; stroke-width: 4.2; stroke-dasharray: 6 5; opacity: 0.56; stroke-linecap: round; }\n    <\/style>\n  <\/defs>\n  <rect width=\"960\" height=\"540\" fill=\"#f6f1e6\"/>\n  <path class=\"contour\" d=\"M-20,96 C180,62 320,140 520,100 C720,60 830,122 980,88\"/>\n  <path class=\"contour\" d=\"M-20,462 C200,425 350,498 570,452 C755,418 865,482 980,446\"/>\n  <!-- East: Green Official Songpan Road -->\n  <path d=\"M320,468 C450,410 565,335 660,210 C695,162 725,115 748,54\" fill=\"none\" stroke=\"#4b6b4d\" stroke-width=\"12\" opacity=\"0.34\" stroke-linecap=\"round\"/>\n  <path d=\"M320,468 C450,410 565,335 660,210 C695,162 725,115 748,54\" fill=\"none\" stroke=\"#4b6b4d\" stroke-width=\"3\" stroke-dasharray=\"10 7\" marker-end=\"url(#arr-green)\"/>\n  <text x=\"728\" y=\"268\" text-anchor=\"middle\" class=\"serif place\" fill=\"#3a573c\" font-size=\"21\">原计划：松潘大路<\/text>\n  <text x=\"728\" y=\"296\" text-anchor=\"middle\" class=\"sans tag\">有粮 · 有村落 · 易通行<\/text>\n\n  <!-- West: Dark Swamp Grassland Zone -->\n  <ellipse cx=\"268\" cy=\"215\" rx=\"185\" ry=\"138\" fill=\"rgba(96,84,62,0.16)\" stroke=\"#7a6849\" stroke-width=\"2.4\" stroke-dasharray=\"7 5\"/>\n  <text x=\"268\" y=\"114\" text-anchor=\"middle\" class=\"serif place-g\" font-size=\"22\">松潘若尔盖死亡草地<\/text>\n  <text x=\"268\" y=\"142\" text-anchor=\"middle\" class=\"sans tag\">海拔3500m · 七分水三分草 · 无粮无柴<\/text>\n\n  <!-- Red Forced Detour Track into Swamp -->\n  <path id=\"wg-swamp-red\" d=\"M320,468 C295,385 268,315 268,215 C268,145 318,95 420,58\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"6\" stroke-dasharray=\"10 6\" opacity=\"0.72\"/>\n  <circle cx=\"320\" cy=\"468\" r=\"8\" fill=\"#c31b1b\"/><text x=\"342\" y=\"476\" class=\"serif place\">毛儿盖出发<\/text>\n  <circle cx=\"430\" cy=\"54\" r=\"8\" fill=\"#c31b1b\"/><text x=\"452\" y=\"60\" class=\"serif place-r\">包座突围出口<\/text>\n\n<\/svg>", "assets/svg/ep05_svg_10_west_sichuan_grand.svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 540\" width=\"960\" height=\"540\" class=\"v8-svg\">\n  <title>共享沙盘全景：川西百日生死边缘大突围<\/title>\n  <defs>\n    <marker id=\"arr-red\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#c31b1b\"/>\n    <\/marker>\n    <marker id=\"arr-blue\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#2b4c7e\"/>\n    <\/marker>\n    <marker id=\"arr-gold\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#b0893e\"/>\n    <\/marker>\n    <marker id=\"arr-green\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#4b6b4d\"/>\n    <\/marker>\n    <style>\n      .serif { font-family: \"Songti SC\", \"STSong\", \"Noto Serif SC\", serif; }\n      .sans { font-family: \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif; }\n      .place { font-size: 18px; fill: #2c261f; font-weight: 700; }\n      .place-r { font-size: 20px; fill: #c31b1b; font-weight: 700; }\n      .place-b { font-size: 18px; fill: #2b4c7e; font-weight: 700; }\n      .place-g { font-size: 18px; fill: #8a6017; font-weight: 700; }\n      .tag { font-size: 13.5px; fill: #6e675c; font-weight: 600; }\n      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }\n      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.42; }\n      .river-accent { fill: none; stroke: #4a6b7c; stroke-width: 2; stroke-dasharray: 7 5; opacity: 0.55; }\n      .past-track { fill: none; stroke: #9e9382; stroke-width: 4.2; stroke-dasharray: 6 5; opacity: 0.56; stroke-linecap: round; }\n    <\/style>\n  <\/defs>\n  <rect width=\"960\" height=\"540\" fill=\"#f6f1e6\"/>\n  <path class=\"contour\" d=\"M-20,96 C180,62 320,140 520,100 C720,60 830,122 980,88\"/>\n  <path class=\"contour\" d=\"M-20,462 C200,425 350,498 570,452 C755,418 865,482 980,446\"/>\n  <!-- East Forbidden Zone: Rich Sichuan Basin & Chengdu Plain -->\n  <ellipse cx=\"695\" cy=\"292\" rx=\"185\" ry=\"132\" fill=\"rgba(43,76,126,0.09)\" stroke=\"#2b4c7e\" stroke-width=\"2.2\" stroke-dasharray=\"8 6\"/>\n  <text x=\"695\" y=\"282\" text-anchor=\"middle\" class=\"serif place-b\" font-size=\"22\">富饶四川盆地<\/text>\n  <text x=\"695\" y=\"310\" text-anchor=\"middle\" class=\"sans tag\">成都平原 · 川军二十余万重兵<\/text>\n\n  <!-- South Jinsha River -->\n  <path class=\"river\" d=\"M75,478 C175,498 285,492 425,452 C540,420 695,435 905,400\" stroke-width=\"20\"/>\n  <text x=\"112\" y=\"468\" class=\"serif tag\" fill=\"#4a6b7c\">金沙江<\/text>\n\n  <!-- Dadu River cutting West -> Southeast -->\n  <path class=\"river\" d=\"M238,168 C278,225 316,272 292,342 C355,358 432,374 510,398\" stroke-width=\"16\"/>\n  <text x=\"412\" y=\"358\" class=\"serif tag\" fill=\"#4a6b7c\">大渡河<\/text>\n\n  <!-- Highland Western Edge Contour Shade -->\n  <path d=\"M60,40 L450,40 C398,170 368,288 338,440 L60,440 Z\" fill=\"rgba(176,137,62,0.06)\"/>\n  <text x=\"95\" y=\"88\" class=\"serif tag\" fill=\"#8a6017\">川西高原边缘<\/text>\n\n  <!-- Shared Locked Anchor Nodes -->\n  <circle cx=\"245\" cy=\"488\" r=\"5\" fill=\"#6e675c\"/><text x=\"232\" y=\"514\" text-anchor=\"middle\" class=\"sans tag\">金沙江渡口<\/text>\n  <circle cx=\"268\" cy=\"412\" r=\"5\" fill=\"#6e675c\"/><text x=\"252\" y=\"418\" text-anchor=\"end\" class=\"serif place\">大凉山·彝海<\/text>\n  <circle cx=\"292\" cy=\"342\" r=\"5\" fill=\"#6e675c\"/><text x=\"276\" y=\"348\" text-anchor=\"end\" class=\"serif place\">安顺场<\/text>\n  <circle cx=\"316\" cy=\"278\" r=\"5\" fill=\"#6e675c\"/><text x=\"300\" y=\"284\" text-anchor=\"end\" class=\"serif place\">泸定桥<\/text>\n  <circle cx=\"344\" cy=\"224\" r=\"5\" fill=\"#6e675c\"/><text x=\"328\" y=\"230\" text-anchor=\"end\" class=\"serif place\">夹金山<\/text>\n  <circle cx=\"366\" cy=\"186\" r=\"5\" fill=\"#6e675c\"/><text x=\"382\" y=\"192\" class=\"serif place\">懋功<\/text>\n  <circle cx=\"388\" cy=\"118\" r=\"5\" fill=\"#6e675c\"/><text x=\"372\" y=\"124\" text-anchor=\"end\" class=\"serif place\">松潘草地<\/text>\n  <circle cx=\"515\" cy=\"134\" r=\"5\" fill=\"#2b4c7e\"/><text x=\"530\" y=\"140\" class=\"sans place-b\">松潘城<\/text>\n  <circle cx=\"524\" cy=\"42\" r=\"5\" fill=\"#6e675c\"/><text x=\"542\" y=\"48\" class=\"serif place\">哈达铺<\/text>\n\n  <path data-step=\"1\" data-anim=\"draw\" d=\"M245,488 C252,458 260,434 268,412 C276,386 284,364 292,342\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"5.5\" pathLength=\"1\"/>\n  <path data-step=\"1\" data-anim=\"draw\" d=\"M292,342 C302,318 310,298 316,278\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"6\" pathLength=\"1\"/>\n  <path data-step=\"2\" data-anim=\"draw\" d=\"M316,278 C326,258 335,240 344,224 C352,208 359,196 366,186\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"6.5\" pathLength=\"1\"/>\n  <path data-step=\"2\" data-anim=\"draw\" d=\"M366,186 C372,162 378,138 388,118 C402,106 418,98 432,92\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"7\" pathLength=\"1\"/>\n  <path data-step=\"3\" data-anim=\"draw\" d=\"M432,92 C446,80 458,72 468,66 C486,56 506,48 524,42\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"7.5\" pathLength=\"1\" marker-end=\"url(#arr-red)\"/>\n  <g data-step=\"3\" data-anim=\"fade\">\n    <rect x=\"498\" y=\"388\" width=\"388\" height=\"48\" rx=\"24\" fill=\"rgba(195,27,27,0.12)\" stroke=\"#c31b1b\" stroke-width=\"2.2\"/>\n    <text x=\"692\" y=\"419\" text-anchor=\"middle\" class=\"serif place-r\">百日踩着川西绝壁北上 · 彻底跳出包围<\/text>\n  <\/g>\n\n<\/svg>", "assets/svg/ep05_svg_11_lazikou_cliff_wargame.svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 540\" width=\"960\" height=\"540\" class=\"v8-svg\">\n  <title>兵棋推演⑤：腊子口一线天绝壁吊绳奇袭<\/title>\n  <defs>\n    <marker id=\"arr-red\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#c31b1b\"/>\n    <\/marker>\n    <marker id=\"arr-blue\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#2b4c7e\"/>\n    <\/marker>\n    <marker id=\"arr-gold\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#b0893e\"/>\n    <\/marker>\n    <marker id=\"arr-green\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#4b6b4d\"/>\n    <\/marker>\n    <style>\n      .serif { font-family: \"Songti SC\", \"STSong\", \"Noto Serif SC\", serif; }\n      .sans { font-family: \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif; }\n      .place { font-size: 18px; fill: #2c261f; font-weight: 700; }\n      .place-r { font-size: 20px; fill: #c31b1b; font-weight: 700; }\n      .place-b { font-size: 18px; fill: #2b4c7e; font-weight: 700; }\n      .place-g { font-size: 18px; fill: #8a6017; font-weight: 700; }\n      .tag { font-size: 13.5px; fill: #6e675c; font-weight: 600; }\n      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }\n      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.42; }\n      .river-accent { fill: none; stroke: #4a6b7c; stroke-width: 2; stroke-dasharray: 7 5; opacity: 0.55; }\n      .past-track { fill: none; stroke: #9e9382; stroke-width: 4.2; stroke-dasharray: 6 5; opacity: 0.56; stroke-linecap: round; }\n    <\/style>\n  <\/defs>\n  <rect width=\"960\" height=\"540\" fill=\"#f6f1e6\"/>\n  <path class=\"contour\" d=\"M-20,96 C180,62 320,140 520,100 C720,60 830,122 980,88\"/>\n  <path class=\"contour\" d=\"M-20,462 C200,425 350,498 570,452 C755,418 865,482 980,446\"/>\n  <!-- Left & Right 100m Sheer Cliffs (8m Narrow Gorge) -->\n  <polygon points=\"0,40 315,72 355,260 328,540 0,540\" fill=\"#cfc3aa\" stroke=\"#6e675c\" stroke-width=\"2.4\"/>\n  <polygon points=\"960,40 645,72 605,260 632,540 960,540\" fill=\"#cfc3aa\" stroke=\"#6e675c\" stroke-width=\"2.4\"/>\n  <text x=\"155\" y=\"138\" text-anchor=\"middle\" class=\"serif place\">百米绝壁（西崖）<\/text>\n  <text x=\"805\" y=\"138\" text-anchor=\"middle\" class=\"serif place\">百米绝壁（东崖）<\/text>\n\n  <!-- Narrow 8m Gorge + Wooden Bridge -->\n  <rect x=\"335\" y=\"396\" width=\"290\" height=\"24\" rx=\"4\" fill=\"#8f6a43\" stroke=\"#2c261f\" stroke-width=\"2\"/>\n  <text x=\"480\" y=\"458\" text-anchor=\"middle\" class=\"serif place-r\" font-size=\"22\">宽仅 8 米“一线天”木桥<\/text>\n\n  <!-- Cliff Climb Vertical Path on Left Sheer Wall -->\n  <path id=\"wg-cliff-climb\" d=\"M312,475 C322,360 330,245 316,125\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"4.5\" stroke-dasharray=\"7 5\" opacity=\"0.72\"/>\n  <text x=\"148\" y=\"315\" text-anchor=\"middle\" class=\"serif place-r\">苗族战士“云贵川”<\/text>\n  <text x=\"148\" y=\"344\" text-anchor=\"middle\" class=\"sans tag\">徒手攀崖 · 绑腿吊兵居高临下<\/text>\n\n<\/svg>", "assets/svg/ep05_svg_12_hadapu_to_shaanbei.svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 540\" width=\"960\" height=\"540\" class=\"v8-svg\">\n  <title>下集预告：哈达铺定乾坤，直奔陕北吴起镇<\/title>\n  <defs>\n    <marker id=\"arr-red\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#c31b1b\"/>\n    <\/marker>\n    <marker id=\"arr-blue\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#2b4c7e\"/>\n    <\/marker>\n    <marker id=\"arr-gold\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#b0893e\"/>\n    <\/marker>\n    <marker id=\"arr-green\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#4b6b4d\"/>\n    <\/marker>\n    <style>\n      .serif { font-family: \"Songti SC\", \"STSong\", \"Noto Serif SC\", serif; }\n      .sans { font-family: \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif; }\n      .place { font-size: 18px; fill: #2c261f; font-weight: 700; }\n      .place-r { font-size: 20px; fill: #c31b1b; font-weight: 700; }\n      .place-b { font-size: 18px; fill: #2b4c7e; font-weight: 700; }\n      .place-g { font-size: 18px; fill: #8a6017; font-weight: 700; }\n      .tag { font-size: 13.5px; fill: #6e675c; font-weight: 600; }\n      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }\n      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.42; }\n      .river-accent { fill: none; stroke: #4a6b7c; stroke-width: 2; stroke-dasharray: 7 5; opacity: 0.55; }\n      .past-track { fill: none; stroke: #9e9382; stroke-width: 4.2; stroke-dasharray: 6 5; opacity: 0.56; stroke-linecap: round; }\n    <\/style>\n  <\/defs>\n  <rect width=\"960\" height=\"540\" fill=\"#f6f1e6\"/>\n  <path class=\"contour\" d=\"M-20,96 C180,62 320,140 520,100 C720,60 830,122 980,88\"/>\n  <path class=\"contour\" d=\"M-20,462 C200,425 350,498 570,452 C755,418 865,482 980,446\"/>\n  <!-- Southern Gansu Hadapu -> Liupan Mtn -> Shaanbei Wuqi -->\n  <path d=\"M120,428 C255,382 375,326 488,258 C610,185 725,134 842,96\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"8\" stroke-linecap=\"round\" pathLength=\"1\" data-step=\"1\" data-anim=\"draw\" marker-end=\"url(#arr-red)\"/>\n  <g data-step=\"1\" data-anim=\"fade\">\n    <circle cx=\"120\" cy=\"428\" r=\"10\" fill=\"#c31b1b\"/>\n    <text x=\"120\" y=\"468\" text-anchor=\"middle\" class=\"serif place-r\" font-size=\"22\">甘肃哈达铺<\/text>\n    <text x=\"120\" y=\"494\" text-anchor=\"middle\" class=\"sans tag\">旧《大公报》指明落脚点<\/text>\n  <\/g>\n  <g data-step=\"2\" data-anim=\"fade\">\n    <circle cx=\"488\" cy=\"258\" r=\"9\" fill=\"#b0893e\"/>\n    <text x=\"488\" y=\"232\" text-anchor=\"middle\" class=\"serif place\" font-size=\"22\">六盘山<\/text>\n    <text x=\"488\" y=\"294\" text-anchor=\"middle\" class=\"sans tag\">不到长城非好汉<\/text>\n  <\/g>\n  <g data-step=\"3\" data-anim=\"fade\">\n    <circle cx=\"842\" cy=\"96\" r=\"13\" fill=\"#c31b1b\"/>\n    <text x=\"822\" y=\"64\" text-anchor=\"middle\" class=\"serif place-r\" font-size=\"26\">陕北 · 吴起镇<\/text>\n    <text x=\"795\" y=\"142\" text-anchor=\"middle\" class=\"sans place\">刘志丹 · 徐海东红军根据地<\/text>\n  <\/g>\n\n<\/svg>"};
+const SPRITE_BASE = "./assets/sprites/sliced/";
+
+const state = {
+  playing: false,
+  t: 0,
+  totalDur: 600,
+  rate: SCRIPT.timing_config.speech_rate || 4.3,
+  spriteScale: 1.05,
+  alignData: null,
+  audio: null,
+  subOn: true,
+  timeline: [],
+  activePlateIdx: -1,
+  activeSlot: "a",
+  activeEvKey: "",
+  activeEvSlot: "a",
+  lastRaf: 0
+};
+
+const $ = (id) => document.getElementById(id);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const fmt = (sec) => {
+  const s = Math.max(0, Math.floor(sec));
+  return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+};
+
+function normText(s) {
+  return (s || "").replace(/[\s，。？！、：“”‘’；：…—·\-\.,\?\!\(\)（）《》「」]/g, "");
+}
+
+function phraseTime(lineEntry, phrase) {
+  if (!phrase) return lineEntry.start;
+  const full = normText(lineEntry.text);
+  const ph = normText(phrase);
+  const idx = full.indexOf(ph);
+  if (idx <= 0 || !full.length) return lineEntry.start;
+  return lineEntry.start + (lineEntry.end - lineEntry.start) * (idx / full.length);
+}
+
+function rebuildTimeline() {
+  const cfg = SCRIPT.timing_config;
+  let cursor = 0;
+  let prevCh = null;
+  const tl = [];
+  for (let pIdx = 0; pIdx < SCRIPT.plates.length; pIdx++) {
+    const p = SCRIPT.plates[pIdx];
+    if (!state.alignData && prevCh !== null && p.chapter_id !== prevCh) cursor += cfg.chapter_extra_gap_sec;
+    prevCh = p.chapter_id;
+    const lineEntries = [];
+    for (const ln of p.lines) {
+      let s0, s1;
+      if (state.alignData && state.alignData.lines && state.alignData.lines[ln.id]) {
+        s0 = state.alignData.lines[ln.id].start;
+        s1 = state.alignData.lines[ln.id].end;
+      } else {
+        s0 = cursor;
+        s1 = s0 + cfg.line_base_sec + (ln.spoken_chars || normText(ln.text).length) / state.rate;
+        cursor = s1 + cfg.line_gap_sec;
+      }
+      lineEntries.push({ id: ln.id, text: ln.text, start: s0, end: s1 });
+    }
+    const pStart = lineEntries[0].start;
+    const pEnd = lineEntries[lineEntries.length - 1].end + (state.alignData ? 0.15 : cfg.line_gap_sec);
+    const byId = Object.fromEntries(lineEntries.map(l => [l.id, l]));
+    const evStarts = p.evidence.map((ev, i) => {
+      const l = byId[ev.trigger.line_id] || lineEntries[0];
+      return { ev, idx: i, t: phraseTime(l, ev.trigger.phrase) };
+    }).sort((a, b) => a.t - b.t);
+    if (evStarts.length) evStarts[0].t = Math.min(evStarts[0].t, pStart);
+    const svgStarts = (p.svg_triggers || []).map(tr => {
+      const l = byId[tr.line_id] || lineEntries[0];
+      return { step: tr.step, t: phraseTime(l, tr.phrase) };
+    });
+    const jStarts = p.journal.lines.map(jl => {
+      const l = byId[jl.line_id] || lineEntries[0];
+      return { ...jl, t: l.start, markT: phraseTime(l, jl.mark), endT: l.end };
+    });
+    tl.push({ pIdx, plate: p, start: pStart, end: pEnd, lines: lineEntries, evStarts, svgStarts, jStarts });
+  }
+  state.timeline = tl;
+  state.totalDur = state.alignData && state.alignData.duration ? state.alignData.duration : (tl[tl.length - 1].end + cfg.outro_hold_sec);
+  $("clock-pill").textContent = state.alignData
+    ? `v8.1 Q版兵棋 · 口播对齐 (${fmt(state.totalDur)})`
+    : `v8.1 Q版兵棋 · 估速 ${state.rate.toFixed(1)}字/s (${fmt(state.totalDur)})`;
+}
+
+// Build static UI bars
+function initBars() {
+  const cb = $("crossing-bar");
+  cb.innerHTML = SCRIPT.meta.crossing_steps.map((s, i) => `<div class="c-pill" data-step="${i}">${s}</div>`).join("");
+  const sel = $("ch-select");
+  sel.innerHTML = SCRIPT.chapters.map((c, i) => `<option value="${c.id}">CH${i+1} · ${c.name}</option>`).join("");
+  sel.onchange = () => {
+    const item = state.timeline.find(x => x.plate.chapter_id === sel.value);
+    if (item) seekTo(item.start + 0.02, true);
+  };
+}
+
+function renderChapterStrip(chId, activePlateId) {
+  const ch = SCRIPT.chapters.find(c => c.id === chId);
+  if (!ch) return;
+  const strip = $("strip");
+  if (strip.dataset.ch === chId) {
+    strip.querySelectorAll(".thumb").forEach(el => el.classList.toggle("held", el.dataset.pid === activePlateId));
+    return;
+  }
+  strip.dataset.ch = chId;
+  strip.innerHTML = ch.plate_ids.map(pid => {
+    const p = SCRIPT.plates.find(x => x.id === pid);
+    const held = pid === activePlateId ? "held" : "";
+    let body = "";
+    if (p.visual.type === "art_local") {
+      body = `<img src="./${p.visual.asset}" onerror="this.onerror=null;this.src='./${p.visual.fallback_asset}';"/>`;
+    } else {
+      const icon = p.visual.type === "svg_wargame" ? "⚔️ Q版兵棋推演" : "🗺️ 动态共享沙盘";
+      body = `<div class="svg-mini">${icon}<br/>${p.thumb_label}</div>`;
+    }
+    return `<figure class="thumb ${held}" data-pid="${pid}">${body}<figcaption>${pid} · ${p.thumb_label}</figcaption></figure>`;
+  }).join("");
+  strip.querySelectorAll(".thumb").forEach(el => {
+    el.onclick = () => {
+      const item = state.timeline.find(x => x.plate.id === el.dataset.pid);
+      if (item) seekTo(item.start + 0.02, true);
+    };
+  });
+}
+
+function updateCrossingBar(stepIdx) {
+  $("crossing-bar").querySelectorAll(".c-pill").forEach((el, i) => {
+    el.classList.toggle("done", i < stepIdx);
+    el.classList.toggle("active", i === stepIdx);
+  });
+}
+
+// Helper for SVG sprite nodes inside wargame layer
+function svgEl(tag, attrs = {}) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+function addSprite(layer, id, file, w, h) {
+  const g = svgEl("g", { id });
+  const sh = svgEl("ellipse", { cx: 0, cy: h * 0.42, rx: w * 0.34, ry: h * 0.1, fill: "rgba(44,38,31,0.22)" });
+  const img = svgEl("image", {
+    href: SPRITE_BASE + file,
+    x: -w / 2, y: -h / 2, width: w, height: h,
+    preserveAspectRatio: "xMidYMid meet"
+  });
+  g.appendChild(sh);
+  g.appendChild(img);
+  layer.appendChild(g);
+  return { g, img, sh };
+}
+
+function setSpriteImg(obj, file) {
+  const url = SPRITE_BASE + file;
+  if (obj.img.getAttribute("href") !== url) obj.img.setAttribute("href", url);
+}
+
+function placeSprite(obj, x, y, scaleX = 1, rotDeg = 0, extraScale = 1) {
+  const s = state.spriteScale * extraScale;
+  obj.g.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${(scaleX*s).toFixed(3)},${s.toFixed(3)}) rotate(${rotDeg.toFixed(1)})`);
+}
+
+function addLabel(layer, text, x, y, color = "#c31b1b") {
+  const t = svgEl("text", {
+    x, y, "text-anchor": "middle",
+    fill: color, "font-size": "14", "font-weight": "700",
+    "font-family": "PingFang SC, Noto Sans SC, sans-serif"
+  });
+  t.textContent = text;
+  layer.appendChild(t);
+  return t;
+}
+
+// Mount wargame dynamic SVG layer for the 5 tactical scenes
+function mountWargameLayer(svgRoot, wgId) {
+  const layer = svgEl("g", { id: "wg-dynamic-layer" });
+  svgRoot.appendChild(layer);
+  const refs = { wgId, layer, nodes: {} };
+
+  if (wgId === "wg_anshunchang_boats") {
+    for (let i = 0; i < 3; i++) refs.nodes[`boat_${i}`] = addSprite(layer, `boat_${i}`, "boat_row_1.png", 92, 92);
+    for (let i = 0; i < 5; i++) refs.nodes[`wait_${i}`] = addSprite(layer, `wait_${i}`, "red_rifle_1.png", 64, 64);
+    for (let i = 0; i < 2; i++) refs.nodes[`chase_${i}`] = addSprite(layer, `chase_${i}`, "enemy_torch_1.png", 72, 72);
+    refs.nodes.counter = addLabel(layer, "按此进度渡完需 30 天", 480, 326, "#c31b1b");
+  } else if (wgId === "wg_torch_race") {
+    refs.nodes.rain = svgEl("g", { opacity: "0.45" });
+    for (let i = 0; i < 28; i++) {
+      refs.nodes.rain.appendChild(svgEl("line", { x1: 0, y1: 0, x2: -10, y2: 26, stroke: "#5f7f91", "stroke-width": "1.6", "data-i": i }));
+    }
+    layer.appendChild(refs.nodes.rain);
+    refs.nodes.bridgehouse = addSprite(layer, "bh", "prop_bridgehouse.png", 96, 96);
+    placeSprite(refs.nodes.bridgehouse, 455, 118, 1, 0, 0.9);
+    refs.nodes.pack = addSprite(layer, "pack", "prop_pack.png", 56, 56);
+    refs.nodes.red1 = addSprite(layer, "red1", "red_torch_1.png", 92, 92);
+    refs.nodes.red2 = addSprite(layer, "red2", "red_torch_2.png", 86, 86);
+    refs.nodes.enemy = addSprite(layer, "enemy", "enemy_torch_1.png", 90, 90);
+    refs.nodes.zzz = addLabel(layer, "川军宿营 Zzz", 652, 200, "#2b4c7e");
+    refs.nodes.miles = addLabel(layer, "红四团里程：0 / 240 里", 190, 68, "#c31b1b");
+  } else if (wgId === "wg_luding_chains") {
+    refs.nodes.bh = addSprite(layer, "ld_bh", "prop_bridgehouse.png", 128, 128);
+    refs.nodes.flame1 = addSprite(layer, "ld_f1", "fx_flame.png", 84, 84);
+    refs.nodes.flame2 = addSprite(layer, "ld_f2", "fx_flame.png", 72, 72);
+    refs.nodes.planks = [];
+    for (let i = 0; i < 9; i++) {
+      const pk = addSprite(layer, `pk_${i}`, "prop_plank.png", 66, 44);
+      pk.sh.setAttribute("opacity", "0");
+      refs.nodes.planks.push(pk);
+    }
+    refs.nodes.climber1 = addSprite(layer, "cl1", "red_chain_1.png", 98, 98);
+    refs.nodes.climber2 = addSprite(layer, "cl2", "red_chain_2.png", 94, 94);
+    refs.nodes.carrier = addSprite(layer, "car", "red_plank_1.png", 92, 92);
+  } else if (wgId === "wg_songpan_blocked") {
+    refs.nodes.bunkers = [];
+    const bPos = [[495,365],[580,295],[652,216],[714,132]];
+    bPos.forEach((pt, i) => {
+      const b = addSprite(layer, `bk_${i}`, "prop_bunker.png", 86, 86);
+      refs.nodes.bunkers.push({ obj: b, x: pt[0], y: pt[1] });
+    });
+    const swPos = [[210,195],[315,240],[248,278]];
+    swPos.forEach((pt, i) => {
+      const sw = addSprite(layer, `sw_${i}`, "prop_swamp.png", 96, 68);
+      sw.sh.setAttribute("opacity", "0");
+      placeSprite(sw, pt[0], pt[1], 1, 0, 1);
+    });
+    refs.nodes.red1 = addSprite(layer, "sp_r1", "red_rifle_1.png", 86, 86);
+    refs.nodes.red2 = addSprite(layer, "sp_r2", "stretcher_1.png", 96, 96);
+    refs.nodes.status = addLabel(layer, "第 1 周：松潘大路畅通", 720, 468, "#2b4c7e");
+  } else if (wgId === "wg_lazikou_cliff") {
+    refs.nodes.bunker = addSprite(layer, "lz_bk", "prop_bunker.png", 112, 112);
+    placeSprite(refs.nodes.bunker, 480, 368, 1, 0, 1);
+    refs.nodes.front1 = addSprite(layer, "lz_f1", "red_rifle_1.png", 84, 84);
+    refs.nodes.climber = addSprite(layer, "lz_cl", "cliff_climb_1.png", 92, 92);
+    refs.nodes.thrower = addSprite(layer, "lz_th", "red_grenade.png", 92, 92);
+    refs.nodes.boom = addSprite(layer, "lz_bm", "fx_explosion.png", 136, 136);
+    refs.nodes.boom.sh.setAttribute("opacity", "0");
+    refs.nodes.arc = svgEl("path", { d: "M342,135 Q425,160 478,345", fill: "none", stroke: "#c31b1b", "stroke-width": "3", "stroke-dasharray": "6 5", opacity: "0" });
+    layer.appendChild(refs.nodes.arc);
+  }
+  return refs;
+}
+
+// 100% deterministic frame renderer driven purely by (p, t)
+function updateWargame(refs, svgRoot, p, t) {
+  if (!refs) return;
+  const f6 = Math.floor(t * 6) % 2;
+  const f5 = Math.floor(t * 5) % 2;
+  const bob = Math.abs(Math.sin(t * 12)) * 5;
+  const tilt = Math.sin(t * 12) * 3;
+  const n = refs.nodes;
+
+  if (refs.wgId === "wg_anshunchang_boats") {
+    for (let i = 0; i < 3; i++) {
+      const cycle = (t * 0.24 + i * 0.33) % 1;
+      const goingNorth = cycle < 0.5;
+      const u = goingNorth ? cycle * 2 : (1 - cycle) * 2;
+      const x = 220 + i * 250 + Math.sin(t * 3 + i) * 14;
+      const y = 318 - u * 125;
+      setSpriteImg(n[`boat_${i}`], f5 ? "boat_row_2.png" : "boat_row_1.png");
+      placeSprite(n[`boat_${i}`], x, y, goingNorth ? 1 : -1, Math.sin(t * 4 + i) * 3, 1);
+    }
+    for (let i = 0; i < 5; i++) {
+      placeSprite(n[`wait_${i}`], 140 + i * 74, 422 - (i % 2) * 4, 1, 0, 0.92);
+    }
+    for (let i = 0; i < 2; i++) {
+      const cx = 860 - p * 230 + i * 64;
+      setSpriteImg(n[`chase_${i}`], f6 ? "enemy_torch_2.png" : "enemy_torch_1.png");
+      placeSprite(n[`chase_${i}`], cx, 442 - bob * 0.7, -1, tilt, 0.95);
+    }
+    const day = Math.min(30, Math.max(1, Math.round(p * 30)));
+    n.counter.textContent = `三条小船按此速率已排至第 ${day} 天 · 追兵逼近！`;
+  }
+  else if (refs.wgId === "wg_torch_race") {
+    // Rain lines
+    const lines = n.rain.querySelectorAll("line");
+    lines.forEach((ln, i) => {
+      const rx = ((i * 73 + t * 140) % 980);
+      const ry = ((i * 97 + t * 420) % 560) - 20;
+      ln.setAttribute("transform", `translate(${rx.toFixed(1)},${ry.toFixed(1)})`);
+    });
+    const trRed = svgRoot.querySelector("#wg-race-red");
+    const trBlue = svgRoot.querySelector("#wg-race-blue");
+    if (trRed && trBlue) {
+      const rLen = trRed.getTotalLength();
+      const bLen = trBlue.getTotalLength();
+      const rp = clamp(p * 1.04, 0, 1);
+      const ptR = trRed.getPointAtLength(rp * rLen);
+      const ptR2 = trRed.getPointAtLength(clamp(rp - 0.08, 0, 1) * rLen);
+      setSpriteImg(n.red1, f6 ? "red_torch_2.png" : "red_torch_1.png");
+      setSpriteImg(n.red2, f6 ? "red_torch_1.png" : "red_torch_2.png");
+      placeSprite(n.red1, ptR.x, ptR.y - bob, 1, tilt, 1);
+      placeSprite(n.red2, ptR2.x - 16, ptR2.y + 12 - bob * 0.8, 1, -tilt, 0.9);
+      // Dropped backpack appears after halfway
+      const packPt = trRed.getPointAtLength(0.55 * rLen);
+      n.pack.g.setAttribute("opacity", p > 0.55 ? "1" : "0");
+      placeSprite(n.pack, packPt.x - 30, packPt.y + 18, 1, -12, 0.9);
+
+      // Enemy stops halfway and turns into tent!
+      const bp = clamp(p / 0.58, 0, 1);
+      const ptB = trBlue.getPointAtLength(bp * bLen);
+      if (p < 0.62) {
+        setSpriteImg(n.enemy, f6 ? "enemy_torch_2.png" : "enemy_torch_1.png");
+        placeSprite(n.enemy, ptB.x, ptB.y - bob * 0.7, -1, tilt, 1);
+        n.zzz.setAttribute("opacity", "0");
+      } else {
+        setSpriteImg(n.enemy, "prop_tent.png");
+        placeSprite(n.enemy, ptB.x, ptB.y, 1, 0, 1.08);
+        n.zzz.setAttribute("opacity", "1");
+        n.zzz.setAttribute("x", ptB.x);
+        n.zzz.setAttribute("y", ptB.y - 52 - Math.sin(t * 4) * 5);
+      }
+      n.miles.textContent = `红四团强行军：${Math.round(rp * 240)} / 240 里`;
+    }
+  }
+  else if (refs.wgId === "wg_luding_chains") {
+    placeSprite(n.bh, 845, 222, 1, 0, 1.05);
+    const flScale = 0.92 + Math.sin(t * 14) * 0.1;
+    placeSprite(n.flame1, 795, 250, 1, Math.sin(t * 10) * 5, flScale);
+    placeSprite(n.flame2, 835, 266, -1, -Math.sin(t * 11) * 5, flScale * 0.88);
+
+    const prog = clamp(p * 1.05, 0, 1);
+    const x1 = 210 + prog * 545;
+    const y1 = 278 + Math.sin(prog * Math.PI) * 36;
+    const x2 = 155 + prog * 520;
+    const y2 = 286 + Math.sin(clamp(prog - 0.08, 0, 1) * Math.PI) * 34;
+    const xc = 115 + prog * 475;
+    const yc = 278 + Math.sin(clamp(prog - 0.16, 0, 1) * Math.PI) * 30;
+
+    setSpriteImg(n.climber1, f6 ? "red_chain_2.png" : "red_chain_1.png");
+    setSpriteImg(n.climber2, f6 ? "red_chain_1.png" : "red_chain_2.png");
+    setSpriteImg(n.carrier, f6 ? "red_plank_2.png" : "red_plank_1.png");
+    placeSprite(n.climber1, x1, y1 - Math.abs(Math.sin(t * 9)) * 4, 1, 4, 1);
+    placeSprite(n.climber2, x2, y2 - Math.abs(Math.cos(t * 9)) * 4, 1, 3, 0.94);
+    placeSprite(n.carrier, xc, yc - bob * 0.7, 1, tilt * 0.6, 0.94);
+
+    n.planks.forEach((pk, i) => {
+      const px = 195 + i * 62;
+      const shown = xc > px - 12;
+      pk.g.setAttribute("opacity", shown ? "1" : "0");
+      const py = 304 + Math.sin(((px - 170) / 620) * Math.PI) * 32;
+      placeSprite(pk, px, py, 1, 0, 0.95);
+    });
+  }
+  else if (refs.wgId === "wg_songpan_blocked") {
+    // 4 Bunkers slam onto green official road in first 45% of plate
+    n.bunkers.forEach((bk, i) => {
+      const startP = 0.08 + i * 0.1;
+      const localP = clamp((p - startP) / 0.12, 0, 1);
+      bk.obj.g.setAttribute("opacity", localP > 0 ? "1" : "0");
+      const dropY = bk.y - (1 - localP) * 52;
+      placeSprite(bk.obj, bk.x, dropY, 1, 0, 0.92);
+    });
+    const tr = svgRoot.querySelector("#wg-swamp-red");
+    if (tr) {
+      const len = tr.getTotalLength();
+      const rp = clamp((p - 0.35) / 0.65, 0, 1);
+      const pt1 = tr.getPointAtLength(rp * len);
+      const pt2 = tr.getPointAtLength(clamp(rp - 0.12, 0, 1) * len);
+      setSpriteImg(n.red1, f5 ? "red_rifle_2.png" : "red_rifle_1.png");
+      setSpriteImg(n.red2, f5 ? "stretcher_2.png" : "stretcher_1.png");
+      placeSprite(n.red1, pt1.x, pt1.y - bob * 0.5, 1, tilt * 0.5, 0.95);
+      placeSprite(n.red2, pt2.x - 16, pt2.y + 18 - bob * 0.4, 1, 0, 0.92);
+    }
+    n.status.textContent = p < 0.45 ? "张国焘拖延一月 · 胡宗南碉堡封死松潘大路！" : "大路被封 · 被迫左拐踏入死亡草地！";
+    n.status.setAttribute("fill", p < 0.45 ? "#2b4c7e" : "#c31b1b");
+  }
+  else if (refs.wgId === "wg_lazikou_cliff") {
+    setSpriteImg(n.front1, f6 ? "red_rifle_2.png" : "red_rifle_1.png");
+    placeSprite(n.front1, 378, 424 - bob * 0.4, 1, 0, 0.92);
+
+    const climbP = clamp(p / 0.58, 0, 1);
+    const tr = svgRoot.querySelector("#wg-cliff-climb");
+    if (tr) {
+      const pt = tr.getPointAtLength(climbP * tr.getTotalLength());
+      setSpriteImg(n.climber, f5 ? "cliff_climb_2.png" : "cliff_climb_1.png");
+      n.climber.g.setAttribute("opacity", p < 0.62 ? "1" : "0");
+      placeSprite(n.climber, pt.x, pt.y, 1, 0, 0.96);
+    }
+    const throwShow = p >= 0.58;
+    n.thrower.g.setAttribute("opacity", throwShow ? "1" : "0");
+    placeSprite(n.thrower, 316, 128, 1, throwShow ? Math.sin(t * 10) * 6 : 0, 0.96);
+    n.arc.setAttribute("opacity", p >= 0.64 && p < 0.85 ? "0.9" : "0");
+
+    const boomP = clamp((p - 0.72) / 0.25, 0, 1);
+    n.boom.g.setAttribute("opacity", boomP > 0 ? String(Math.sin(boomP * Math.PI)) : "0");
+    placeSprite(n.boom, 480, 344, 1, boomP * 12, 0.6 + boomP * 0.8);
+    n.bunker.g.setAttribute("opacity", p > 0.84 ? "0.35" : "1");
+  }
+}
+
+let activeWgRefs = null;
+let activeSvgRoot = null;
+
+function mountPlate(item, instant) {
+  const p = item.plate;
+  const nextKey = state.activeSlot === "a" ? "b" : "a";
+  const curSlot = $("lt-slot-" + state.activeSlot);
+  const nxtSlot = $("lt-slot-" + nextKey);
+  state.activeSlot = nextKey;
+
+  nxtSlot.classList.toggle("instant", !!instant);
+  curSlot.classList.toggle("instant", !!instant);
+
+  activeWgRefs = null;
+  activeSvgRoot = null;
+  $("wg-hud").style.display = p.visual.type === "svg_wargame" ? "block" : "none";
+
+  if (p.visual.type === "art_local") {
+    nxtSlot.innerHTML = `<div class="lt-media">
+      <img class="lt-img" id="active-art-img" src="./${p.visual.asset}" onerror="this.onerror=null;this.src='./${p.visual.fallback_asset}';"/>
+      <div class="lt-badge">${p.visual.badge}</div>
+    </div>`;
+  } else {
+    const svgMarkup = INLINE_SVGS[p.visual.asset] || "";
+    nxtSlot.innerHTML = `<div class="lt-media">
+      <div class="svg-host">${svgMarkup}</div>
+      <div class="lt-badge">${p.visual.badge}</div>
+    </div>`;
+    activeSvgRoot = nxtSlot.querySelector("svg");
+    if (activeSvgRoot && p.visual.type === "svg_wargame" && p.visual.wargame_id) {
+      activeWgRefs = mountWargameLayer(activeSvgRoot, p.visual.wargame_id);
+    }
+  }
+
+  curSlot.classList.remove("on");
+  curSlot.classList.add("leaving");
+  nxtSlot.classList.remove("leaving");
+  void nxtSlot.offsetWidth;
+  nxtSlot.classList.add("on");
+
+  // Render Journal Notes
+  $("j-kicker").textContent = p.journal.kicker;
+  $("j-title-txt").textContent = p.journal.title;
+  $("j-body").innerHTML = item.jStarts.map(jl => {
+    let deco = "";
+    if (jl.mark_type === "hl") deco = `<span class="hl-bar"></span>`;
+    else if (jl.mark_type === "circle") deco = `<svg class="circle-svg" viewBox="0 0 120 44" preserveAspectRatio="none"><ellipse cx="60" cy="22" rx="56" ry="18" pathLength="1"/></svg>`;
+    else if (jl.mark_type === "wave") deco = `<svg class="wave-svg" viewBox="0 0 120 12" preserveAspectRatio="none"><path d="M2,7 Q14,1 26,7 T50,7 T74,7 T98,7 T118,7" pathLength="1"/></svg>`;
+    else if (jl.mark_type === "dunder") deco = `<svg class="dunder-svg" viewBox="0 0 120 12" preserveAspectRatio="none"><path d="M2,4 L118,4 M4,9 L116,9" pathLength="1"/></svg>`;
+    return `<div class="j-line" data-jid="${jl.id}">${jl.before}<span class="mark is-${jl.mark_type}">${deco}<span class="mark-txt">${jl.mark}</span></span>${jl.after}</div>`;
+  }).join("");
+
+  // Evidence Dots
+  const dots = $("ev-dots");
+  dots.innerHTML = item.evStarts.map((e, i) => `<i class="ev-dot" data-ei="${i}"></i>`).join("");
+  dots.querySelectorAll(".ev-dot").forEach(d => {
+    d.onclick = () => {
+      const target = item.evStarts[Number(d.dataset.ei)];
+      if (target) seekTo(target.t + 0.02, true);
+    };
+  });
+
+  renderChapterStrip(p.chapter_id, p.id);
+  updateCrossingBar(p.crossing_step);
+  $("ch-select").value = p.chapter_id;
+  state.activeEvKey = "";
+}
+
+function buildEvHtml(ev) {
+  if (ev.card_type === "portrait") {
+    return `<div class="ev-portrait">
+      <div class="ev-photo-frame"><img src="./${ev.asset}" onerror="this.onerror=null;this.src='./${ev.fallback_asset}';"/></div>
+      <div class="ev-bio"><h3>${ev.title}</h3><div class="ev-sub">${ev.subtitle}</div><div class="ev-note">${ev.note}</div><div class="ev-credit">${ev.credit}</div></div>
+    </div>`;
+  }
+  if (ev.card_type === "photo") {
+    return `<div class="ev-landscape">
+      <div class="ev-photo-frame"><img src="./${ev.asset}" onerror="this.onerror=null;this.src='./${ev.fallback_asset}';"/></div>
+      <div class="ev-cap-bar"><h3>${ev.title}</h3><p>${ev.subtitle} — ${ev.note}</p></div>
+    </div>`;
+  }
+  if (ev.card_type === "doc_quote") {
+    const q = ev.highlight ? ev.quote.replace(ev.highlight, `<span class="doc-hl">${ev.highlight}</span>`) : ev.quote;
+    return `<div class="ev-doc"><div class="ev-stamp">${ev.stamp}</div><h3>${ev.title}</h3><blockquote>${q}</blockquote><div class="ev-credit">${ev.credit}</div></div>`;
+  }
+  if (ev.card_type === "cipher_compare") {
+    return `<div class="ev-cipher"><h3>${ev.title}</h3><div class="cipher-cols">
+      <div class="c-box blue"><div class="c-lbl">${ev.left_tag}</div><p>${ev.left_text}</p></div>
+      <div class="c-box red"><div class="c-lbl">${ev.right_tag}</div><p>${ev.right_text}</p></div>
+    </div><div class="ev-credit">${ev.credit}</div></div>`;
+  }
+  if (ev.card_type === "video_clip") {
+    return `<div class="ev-video">
+      <div class="ev-vid-frame">
+        <video src="./${ev.asset}" muted loop playsinline autoplay onerror="this.style.display='none';this.nextElementSibling.style.display='block';"></video>
+        <img src="./${ev.fallback_asset}" style="display:none;"/>
+        <div class="ev-vid-pill">资料短片 ${ev.trim_end}s</div>
+      </div>
+      <div class="ev-cap-bar"><h3>${ev.title}</h3><p>${ev.subtitle}</p></div>
+    </div>`;
+  }
+  return "";
+}
+
+function mountEvidence(evEntry, totalEv, instant) {
+  const ev = evEntry.ev;
+  const tagMap = {
+    portrait: ["历史人物", ""],
+    photo: ["实景旧址", "t-photo"],
+    doc_quote: ["文献电报", "t-doc"],
+    cipher_compare: ["双栏对照", "t-cipher"],
+    video_clip: ["纪录片切片", "t-video"]
+  };
+  const [label, cls] = tagMap[ev.card_type] || ["史料", ""];
+  $("ev-tag").textContent = label;
+  $("ev-tag").className = "ev-tag " + cls;
+  $("ev-counter").textContent = `史料 ${evEntry.idx + 1} / ${totalEv}`;
+  $("ev-dots").querySelectorAll(".ev-dot").forEach((d, i) => d.classList.toggle("on", i === evEntry.idx));
+
+  const nextKey = state.activeEvSlot === "a" ? "b" : "a";
+  const cur = $("ev-slot-" + state.activeEvSlot);
+  const nxt = $("ev-slot-" + nextKey);
+  state.activeEvSlot = nextKey;
+
+  cur.classList.toggle("instant", !!instant);
+  nxt.classList.toggle("instant", !!instant);
+  nxt.innerHTML = buildEvHtml(ev);
+  cur.classList.remove("on");
+  cur.classList.add("leaving");
+  nxt.classList.remove("leaving");
+  void nxt.offsetWidth;
+  nxt.classList.add("on");
+}
+
+function renderAt(t, instant = false) {
+  state.t = clamp(t, 0, state.totalDur);
+  let item = state.timeline[state.timeline.length - 1];
+  for (let i = 0; i < state.timeline.length; i++) {
+    if (state.t < state.timeline[i].end || i === state.timeline.length - 1) {
+      item = state.timeline[i];
+      break;
+    }
+  }
+  if (state.activePlateIdx !== item.pIdx) {
+    state.activePlateIdx = item.pIdx;
+    mountPlate(item, instant);
+  }
+
+  const plateDur = Math.max(0.5, item.end - item.start);
+  const p = clamp((state.t - item.start) / plateDur, 0, 1);
+
+  // Ken Burns on art_local
+  if (item.plate.visual.type === "art_local") {
+    const img = $("active-art-img");
+    if (img) {
+      const m = item.plate.visual.motion;
+      const sc = m.from_scale + (m.to_scale - m.from_scale) * p;
+      const tx = (m.from_x + (m.to_x - m.from_x) * p) * 100;
+      img.style.transform = `scale(${sc.toFixed(4)}) translate3d(${tx.toFixed(2)}%,0,0)`;
+    }
+  }
+
+  // Dynamic SVG trigger steps
+  if (activeSvgRoot) {
+    let unlocked = 0;
+    for (const tr of item.svgStarts) {
+      if (state.t >= tr.t) unlocked = Math.max(unlocked, tr.step);
+    }
+    if (!item.svgStarts.length) unlocked = 99;
+    activeSvgRoot.querySelectorAll("[data-step]").forEach(el => {
+      const st = Number(el.getAttribute("data-step"));
+      const anim = el.getAttribute("data-anim") || "fade";
+      const on = st <= unlocked;
+      if (anim === "draw") {
+        el.style.strokeDasharray = "1";
+        el.style.strokeDashoffset = on ? "0" : "1";
+        el.style.transition = instant ? "none" : "stroke-dashoffset .85s ease";
+      } else {
+        el.style.opacity = on ? "1" : "0";
+        el.style.transition = instant ? "none" : "opacity .45s ease";
+      }
+    });
+    if (activeWgRefs) updateWargame(activeWgRefs, activeSvgRoot, p, state.t);
+  }
+
+  // Title underline & journal lines
+  const ule = $("j-title-ule");
+  if (ule) {
+    const up = clamp(p / 0.14, 0, 1);
+    ule.style.strokeDasharray = "1";
+    ule.style.strokeDashoffset = String(1 - up);
+  }
+  item.jStarts.forEach(jl => {
+    const el = document.querySelector(`.j-line[data-jid="${jl.id}"]`);
+    if (!el) return;
+    const lp = clamp((state.t - jl.t) / 0.45, 0, 1);
+    el.style.opacity = String(lp);
+    el.style.transform = `translateY(${((1 - lp) * 8).toFixed(1)}px)`;
+    const mp = clamp((state.t - jl.markT) / 0.5, 0, 1);
+    const hl = el.querySelector(".hl-bar");
+    if (hl) hl.style.transform = `scaleX(${mp.toFixed(3)})`;
+    const sp = el.querySelector("ellipse, path");
+    if (sp) {
+      sp.style.strokeDasharray = "1";
+      sp.style.strokeDashoffset = String(1 - mp);
+    }
+  });
+
+  // Evidence Deck selection
+  if (item.evStarts.length) {
+    let curEv = item.evStarts[0];
+    let nextEvT = item.end;
+    for (let i = 0; i < item.evStarts.length; i++) {
+      if (state.t >= item.evStarts[i].t) {
+        curEv = item.evStarts[i];
+        nextEvT = i + 1 < item.evStarts.length ? item.evStarts[i + 1].t : item.end;
+      }
+    }
+    const key = `${item.plate.id}_${curEv.idx}`;
+    if (state.activeEvKey !== key) {
+      state.activeEvKey = key;
+      mountEvidence(curEv, item.evStarts.length, instant);
+    }
+    const ep = clamp((state.t - curEv.t) / Math.max(0.5, nextEvT - curEv.t), 0, 1);
+    $("ev-prog-fill").style.width = `${(ep * 100).toFixed(1)}%`;
+  }
+
+  // Subtitle
+  const sub = $("subtitles");
+  const curLn = item.lines.find(l => state.t >= l.start && state.t <= l.end + 0.25);
+  sub.innerHTML = curLn && state.subOn ? `<span>${curLn.text}</span>` : "";
+
+  // Controls
+  $("seek").value = String(Math.round((state.t / state.totalDur) * 1000));
+  $("time-lab").textContent = `${fmt(state.t)} / ${fmt(state.totalDur)}`;
+}
+
+function seekTo(sec, instant = true) {
+  if (state.audio) state.audio.currentTime = clamp(sec, 0, state.audio.duration || sec);
+  renderAt(sec, instant);
+}
+
+// Headless deterministic export hooks
+window.seek = async (sec) => {
+  state.playing = false;
+  renderAt(sec, true);
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+};
+window.getTotalDuration = () => state.totalDur;
+window.loadAlignData = (json) => {
+  state.alignData = json;
+  rebuildTimeline();
+  renderAt(state.t, true);
+};
+
+function tick(now) {
+  if (!state.playing) return;
+  if (state.audio) {
+    renderAt(state.audio.currentTime, false);
+    if (state.audio.ended) { state.playing = false; $("btn-play").textContent = "播放"; return; }
+  } else {
+    const dt = state.lastRaf ? Math.min(0.1, (now - state.lastRaf) / 1000) : 0;
+    state.lastRaf = now;
+    renderAt(state.t + dt, false);
+    if (state.t >= state.totalDur) { state.playing = false; $("btn-play").textContent = "播放"; return; }
+  }
+  requestAnimationFrame(tick);
+}
+
+function togglePlay(forcePlay = null) {
+  state.playing = forcePlay !== null ? forcePlay : !state.playing;
+  $("btn-play").textContent = state.playing ? "暂停" : "播放";
+  if (state.audio) {
+    if (state.playing) state.audio.play(); else state.audio.pause();
+  }
+  if (state.playing) {
+    state.lastRaf = performance.now();
+    requestAnimationFrame(tick);
+  }
+}
+
+// Wire controls
+$("start-gate").onclick = () => { $("start-gate").style.display = "none"; togglePlay(true); };
+$("btn-play").onclick = () => togglePlay();
+$("btn-replay").onclick = () => { seekTo(0, true); togglePlay(true); };
+$("seek").oninput = (e) => seekTo((Number(e.target.value) / 1000) * state.totalDur, true);
+$("rate-slider").oninput = (e) => {
+  if (state.alignData) return;
+  state.rate = Number(e.target.value);
+  $("rate-val").textContent = `${state.rate.toFixed(1)}字/s`;
+  const ratio = state.t / state.totalDur;
+  rebuildTimeline();
+  renderAt(ratio * state.totalDur, true);
+};
+$("sprite-scale").oninput = (e) => {
+  state.spriteScale = Number(e.target.value);
+  $("sprite-scale-val").textContent = `${state.spriteScale.toFixed(2)}×`;
+  renderAt(state.t, true);
+};
+$("btn-sub").onclick = () => {
+  state.subOn = !state.subOn;
+  $("btn-sub").textContent = state.subOn ? "字幕开" : "字幕关";
+  $("subtitles").classList.toggle("off", !state.subOn);
+  renderAt(state.t, true);
+};
+$("inp-align").onchange = (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => { window.loadAlignData(JSON.parse(rd.result)); };
+  rd.readAsText(f);
+};
+$("inp-audio").onchange = (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  if (state.audio) state.audio.pause();
+  state.audio = new Audio(URL.createObjectURL(f));
+  state.audio.currentTime = state.t;
+  if (state.playing) state.audio.play();
+};
+
+// Init
+state.audio = new Audio('voice-ep05.mp3');
+window.loadAlignData({
+  "source": "voice-ep05.mp3 clip boundaries (G11, IndexTTS local, trimmed)",
+  "lines": {
+    "L01": {
+      "start": 0.0,
+      "end": 13.216
+    },
+    "L02": {
+      "start": 13.516,
+      "end": 29.43
+    },
+    "L03": {
+      "start": 29.73,
+      "end": 46.608
+    },
+    "L04": {
+      "start": 46.908,
+      "end": 63.832
+    },
+    "L05": {
+      "start": 64.132,
+      "end": 73.161
+    },
+    "L06": {
+      "start": 73.461,
+      "end": 85.325
+    },
+    "L07": {
+      "start": 85.625,
+      "end": 101.718
+    },
+    "L08": {
+      "start": 102.018,
+      "end": 113.882
+    },
+    "L09": {
+      "start": 114.182,
+      "end": 130.944
+    },
+    "L10": {
+      "start": 131.244,
+      "end": 136.738
+    },
+    "L11": {
+      "start": 137.038,
+      "end": 156.477
+    },
+    "L12": {
+      "start": 156.777,
+      "end": 173.869
+    },
+    "L13": {
+      "start": 174.169,
+      "end": 191.486
+    },
+    "L14": {
+      "start": 191.786,
+      "end": 207.25
+    },
+    "L15": {
+      "start": 207.55,
+      "end": 218.874
+    },
+    "L16": {
+      "start": 219.174,
+      "end": 231.011
+    },
+    "L17": {
+      "start": 231.311,
+      "end": 241.789
+    },
+    "L18": {
+      "start": 242.089,
+      "end": 254.108
+    },
+    "L19": {
+      "start": 254.408,
+      "end": 270.265
+    },
+    "L20": {
+      "start": 270.565,
+      "end": 282.931
+    },
+    "L21": {
+      "start": 283.231,
+      "end": 300.869
+    },
+    "L22": {
+      "start": 301.169,
+      "end": 319.374
+    },
+    "L23": {
+      "start": 319.674,
+      "end": 328.661
+    },
+    "L24": {
+      "start": 328.961,
+      "end": 343.879
+    },
+    "L25": {
+      "start": 344.179,
+      "end": 357.741
+    },
+    "L26": {
+      "start": 358.041,
+      "end": 371.819
+    },
+    "L27": {
+      "start": 372.119,
+      "end": 386.336
+    },
+    "L28": {
+      "start": 386.636,
+      "end": 402.592
+    },
+    "L29": {
+      "start": 402.892,
+      "end": 417.812
+    },
+    "L30": {
+      "start": 418.112,
+      "end": 429.217
+    },
+    "L31": {
+      "start": 429.517,
+      "end": 443.523
+    },
+    "L32": {
+      "start": 443.823,
+      "end": 465.447
+    },
+    "L33": {
+      "start": 465.747,
+      "end": 482.092
+    },
+    "L34": {
+      "start": 482.392,
+      "end": 497.349
+    },
+    "L35": {
+      "start": 497.649,
+      "end": 511.256
+    },
+    "L36": {
+      "start": 511.556,
+      "end": 521.362
+    },
+    "L37": {
+      "start": 521.662,
+      "end": 534.154
+    },
+    "L38": {
+      "start": 534.454,
+      "end": 554.577
+    },
+    "L39": {
+      "start": 554.877,
+      "end": 572.136
+    },
+    "L40": {
+      "start": 572.436,
+      "end": 578.061
+    },
+    "L41": {
+      "start": 578.361,
+      "end": 594.44
+    },
+    "L42": {
+      "start": 594.74,
+      "end": 605.837
+    },
+    "L43": {
+      "start": 606.137,
+      "end": 620.287
+    },
+    "L44": {
+      "start": 620.587,
+      "end": 640.226
+    },
+    "L45": {
+      "start": 640.526,
+      "end": 653.81
+    },
+    "L46": {
+      "start": 654.11,
+      "end": 672.7
+    },
+    "L47": {
+      "start": 673.0,
+      "end": 685.992
+    },
+    "L48": {
+      "start": 686.292,
+      "end": 697.947
+    }
+  },
+  "duration": 699.947
+});
+initBars();
+renderAt(0, true);
+</script>
+</body>
+</html>

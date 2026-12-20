@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" class="v7-svg">
+  <title>强渡乌江江界河剖面示意图</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .place { font-size: 20px; fill: #2c261f; font-weight: 700; }
+      .place-r { font-size: 22px; fill: #c31b1b; font-weight: 700; }
+      .place-b { font-size: 19px; fill: #2b4c7e; font-weight: 700; }
+      .place-g { font-size: 19px; fill: #8a6017; font-weight: 700; }
+      .tag { font-size: 15px; fill: #6e675c; font-weight: 600; }
+      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }
+      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.42; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f6f1e6"/>
+  <path class="contour" d="M-20,88 C170,56 300,136 490,96 C695,56 820,118 980,84"/>
+  <path class="contour" d="M-20,456 C190,418 340,492 560,446 C745,412 855,478 980,442"/>
+  <path class="contour" d="M130,-10 C160,150 96,340 165,550" opacity="0.45"/>
+  <path class="contour" d="M800,-10 C768,160 842,360 775,550" opacity="0.45"/>
+
+  <!-- Sheer cliffs on both banks + turbulent river in center -->
+  <path d="M0,180 L195,195 L268,420 L0,420 Z" fill="#dcd2bf" stroke="#6e675c" stroke-width="2"/>
+  <path d="M960,115 L735,130 L675,420 L960,420 Z" fill="#d4c8b2" stroke="#6e675c" stroke-width="2"/>
+  <!-- River cross-section -->
+  <path d="M250,362 Q370,342 475,365 T690,358 L675,470 L268,470 Z" fill="#4a6b7c" opacity="0.34"/>
+  <path d="M250,362 Q370,342 475,365 T690,358" fill="none" stroke="#4a6b7c" stroke-width="3"/>
+
+  <!-- Width ruler -->
+  <line x1="262" y1="422" x2="678" y2="422" stroke="#2b4c7e" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <text x="470" y="458" text-anchor="middle" class="serif place-b" font-size="22">乌江江界河 · 宽 250 米</text>
+
+  <!-- Warlord pillbox on north cliff -->
+  <rect x="752" y="96" width="52" height="34" fill="#8a6017" stroke="#2c261f" stroke-width="2"/>
+  <text x="804" y="82" text-anchor="middle" class="sans place-g">侯之担防线</text>
+
+  <!-- Step 1: Night scouts swimming & hiding under cliff -->
+  <path data-step="1" data-anim="draw" d="M242,350 C375,388 525,388 668,342" fill="none" stroke="#2c261f" stroke-width="3.5" stroke-dasharray="6 5" pathLength="1" marker-end="url(#arr-red)"/>
+  <text x="470" y="398" text-anchor="middle" class="sans tag" data-step="1" data-anim="fade">1.1 深夜泅渡潜伏崖下</text>
+
+  <!-- Step 2: Daytime bamboo rafts storming across -->
+  <path data-step="2" data-anim="draw" d="M235,326 L658,312" fill="none" stroke="#c31b1b" stroke-width="7" stroke-linecap="round" pathLength="1" marker-end="url(#arr-red)"/>
+  <text x="455" y="294" text-anchor="middle" class="serif place-r" data-step="2" data-anim="fade">1.2 白天竹筏强渡</text>
+
+  <!-- Step 3: Pincer climb up cliff to take pillbox -->
+  <path data-step="3" data-anim="draw" d="M680,318 L758,142" fill="none" stroke="#c31b1b" stroke-width="6.5" stroke-linecap="round" pathLength="1" marker-end="url(#arr-red)"/>
+  <text x="720" y="232" text-anchor="end" class="serif place-r" data-step="3" data-anim="fade">里应外合端碉堡</text>
+
+</svg>

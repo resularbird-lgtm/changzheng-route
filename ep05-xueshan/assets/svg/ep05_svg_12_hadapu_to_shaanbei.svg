@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" class="v8-svg">
+  <title>下集预告：哈达铺定乾坤，直奔陕北吴起镇</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <marker id="arr-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#4b6b4d"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .place { font-size: 18px; fill: #2c261f; font-weight: 700; }
+      .place-r { font-size: 20px; fill: #c31b1b; font-weight: 700; }
+      .place-b { font-size: 18px; fill: #2b4c7e; font-weight: 700; }
+      .place-g { font-size: 18px; fill: #8a6017; font-weight: 700; }
+      .tag { font-size: 13.5px; fill: #6e675c; font-weight: 600; }
+      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }
+      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.42; }
+      .river-accent { fill: none; stroke: #4a6b7c; stroke-width: 2; stroke-dasharray: 7 5; opacity: 0.55; }
+      .past-track { fill: none; stroke: #9e9382; stroke-width: 4.2; stroke-dasharray: 6 5; opacity: 0.56; stroke-linecap: round; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f6f1e6"/>
+  <path class="contour" d="M-20,96 C180,62 320,140 520,100 C720,60 830,122 980,88"/>
+  <path class="contour" d="M-20,462 C200,425 350,498 570,452 C755,418 865,482 980,446"/>
+  <!-- Southern Gansu Hadapu -> Liupan Mtn -> Shaanbei Wuqi -->
+  <path d="M120,428 C255,382 375,326 488,258 C610,185 725,134 842,96" fill="none" stroke="#c31b1b" stroke-width="8" stroke-linecap="round" pathLength="1" data-step="1" data-anim="draw" marker-end="url(#arr-red)"/>
+  <g data-step="1" data-anim="fade">
+    <circle cx="120" cy="428" r="10" fill="#c31b1b"/>
+    <text x="120" y="468" text-anchor="middle" class="serif place-r" font-size="22">甘肃哈达铺</text>
+    <text x="120" y="494" text-anchor="middle" class="sans tag">旧《大公报》指明落脚点</text>
+  </g>
+  <g data-step="2" data-anim="fade">
+    <circle cx="488" cy="258" r="9" fill="#b0893e"/>
+    <text x="488" y="232" text-anchor="middle" class="serif place" font-size="22">六盘山</text>
+    <text x="488" y="294" text-anchor="middle" class="sans tag">不到长城非好汉</text>
+  </g>
+  <g data-step="3" data-anim="fade">
+    <circle cx="842" cy="96" r="13" fill="#c31b1b"/>
+    <text x="822" y="64" text-anchor="middle" class="serif place-r" font-size="26">陕北 · 吴起镇</text>
+    <text x="795" y="142" text-anchor="middle" class="sans place">刘志丹 · 徐海东红军根据地</text>
+  </g>
+
+</svg>

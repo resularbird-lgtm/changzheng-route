@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" class="v7-svg">
+  <title>北渡长江遇阻土城与四渡赤水预告</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .place { font-size: 20px; fill: #2c261f; font-weight: 700; }
+      .place-r { font-size: 22px; fill: #c31b1b; font-weight: 700; }
+      .place-b { font-size: 19px; fill: #2b4c7e; font-weight: 700; }
+      .place-g { font-size: 19px; fill: #8a6017; font-weight: 700; }
+      .tag { font-size: 15px; fill: #6e675c; font-weight: 600; }
+      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }
+      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.42; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f6f1e6"/>
+  <path class="contour" d="M-20,88 C170,56 300,136 490,96 C695,56 820,118 980,84"/>
+  <path class="contour" d="M-20,456 C190,418 340,492 560,446 C745,412 855,478 980,442"/>
+  <path class="contour" d="M130,-10 C160,150 96,340 165,550" opacity="0.45"/>
+  <path class="contour" d="M800,-10 C768,160 842,360 775,550" opacity="0.45"/>
+
+  <!-- Yangtze River across north -->
+  <path class="river" d="M60,126 C290,96 610,148 900,104" stroke-width="36"/>
+  <text x="848" y="88" text-anchor="end" class="serif place-b">长江防线（川军刘湘铁桶）</text>
+  <text x="260" y="64" text-anchor="middle" class="serif place-r" data-step="1" data-anim="fade">四川 · 张国焘红四方面军</text>
+
+  <!-- Zunyi starting point -->
+  <circle cx="515" cy="442" r="10" fill="#c31b1b" stroke="#fbf7ef" stroke-width="2.5"/>
+  <text x="515" y="482" text-anchor="middle" class="serif place">1.19 撤离遵义</text>
+
+  <!-- Northward push toward Tucheng & Yangtze -->
+  <path data-step="1" data-anim="draw" d="M512,430 C495,355 462,285 435,222" fill="none" stroke="#c31b1b" stroke-width="7" stroke-linecap="round" pathLength="1" marker-end="url(#arr-red)"/>
+  <circle cx="430" cy="212" r="9" fill="#2b4c7e" data-step="2" data-anim="fade"/>
+  <text x="398" y="218" text-anchor="end" class="serif place-b" data-step="2" data-anim="fade">川黔边界 · 土城</text>
+
+  <!-- Tucheng blocked Red X -->
+  <g data-step="2" data-anim="fade" transform="translate(430,212)">
+    <path d="M-24,-24 L24,24 M24,-24 L-24,24" stroke="#c31b1b" stroke-width="7.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Teaser looping wool thread of Chishui -->
+  <path data-step="3" data-anim="draw" d="M412,216 C310,235 280,315 365,332 C430,344 390,260 275,274 C195,284 185,365 255,392" fill="none" stroke="#c31b1b" stroke-width="5.5" stroke-dasharray="9 5" pathLength="1" marker-end="url(#arr-red)"/>
+  <text x="215" y="432" text-anchor="middle" class="serif place-r" font-size="24" data-step="3" data-anim="fade">下集：四渡赤水</text>
+
+</svg>

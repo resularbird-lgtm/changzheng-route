@@ -1,0 +1,4089 @@
+{
+  "meta": {
+    "project": "地图里的长征",
+    "episode": "EP01_瑞金篇_45页水墨升级版",
+    "target_template": "demo-v5-米白灯台试版.html",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "audio_file": "assets/voice-ep01-G11.mp3",
+    "total_duration_sec": 598.48,
+    "hookmap_range": [
+      0.0,
+      29.79
+    ],
+    "lighttable_range": [
+      30.07,
+      598.48
+    ],
+    "plate_count": 45,
+    "chapter_count": 10,
+    "avg_plate_duration_sec": 12.63,
+    "style_tokens": {
+      "paper": "#f6f1e6",
+      "cream": "#fbf7ef",
+      "ink": "#2c261f",
+      "red": "#c31b1b",
+      "gold": "#b0893e",
+      "kmt_blue": "#2b4c7e",
+      "photo_grade_css": "saturate(0.78) sepia(0.14) contrast(0.96)"
+    }
+  },
+  "chapters": [
+    {
+      "id": "ch01",
+      "name": "秋夜渡口",
+      "short_label": "秋夜渡口",
+      "start": 30.07,
+      "end": 85.11,
+      "plate_count": 5,
+      "plate_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ]
+    },
+    {
+      "id": "ch02",
+      "name": "三个问号",
+      "short_label": "三个问号",
+      "start": 85.39,
+      "end": 116.57,
+      "plate_count": 3,
+      "plate_ids": [
+        "P06",
+        "P07",
+        "P08"
+      ]
+    },
+    {
+      "id": "ch03",
+      "name": "堡垒困局",
+      "short_label": "堡垒困局",
+      "start": 116.85,
+      "end": 165.53,
+      "plate_count": 4,
+      "plate_ids": [
+        "P09",
+        "P10",
+        "P11",
+        "P12"
+      ]
+    },
+    {
+      "id": "ch04",
+      "name": "换帅失守",
+      "short_label": "换帅失守",
+      "start": 165.81,
+      "end": 233.48,
+      "plate_count": 5,
+      "plate_ids": [
+        "P13",
+        "P14",
+        "P15",
+        "P16",
+        "P17"
+      ]
+    },
+    {
+      "id": "ch05",
+      "name": "走与留",
+      "short_label": "走与留",
+      "start": 233.76,
+      "end": 285.88,
+      "plate_count": 4,
+      "plate_ids": [
+        "P18",
+        "P19",
+        "P20",
+        "P21"
+      ]
+    },
+    {
+      "id": "ch06",
+      "name": "大搬家",
+      "short_label": "大搬家",
+      "start": 286.16,
+      "end": 355.58,
+      "plate_count": 5,
+      "plate_ids": [
+        "P22",
+        "P23",
+        "P24",
+        "P25",
+        "P26"
+      ]
+    },
+    {
+      "id": "ch07",
+      "name": "西南算盘",
+      "short_label": "西南算盘",
+      "start": 355.86,
+      "end": 391.37,
+      "plate_count": 3,
+      "plate_ids": [
+        "P27",
+        "P28",
+        "P29"
+      ]
+    },
+    {
+      "id": "ch08",
+      "name": "罗塘密约",
+      "short_label": "罗塘密约",
+      "start": 391.65,
+      "end": 450.38,
+      "plate_count": 5,
+      "plate_ids": [
+        "P30",
+        "P31",
+        "P32",
+        "P33",
+        "P34"
+      ]
+    },
+    {
+      "id": "ch09",
+      "name": "于都第一渡",
+      "short_label": "于都第一渡",
+      "start": 450.66,
+      "end": 515.07,
+      "plate_count": 5,
+      "plate_ids": [
+        "P35",
+        "P36",
+        "P37",
+        "P38",
+        "P39"
+      ]
+    },
+    {
+      "id": "ch10",
+      "name": "送别交棒",
+      "short_label": "送别交棒",
+      "start": 515.35,
+      "end": 598.48,
+      "plate_count": 6,
+      "plate_ids": [
+        "P40",
+        "P41",
+        "P42",
+        "P43",
+        "P44",
+        "P45"
+      ]
+    }
+  ],
+  "plates": [
+    {
+      "id": "P01",
+      "chapter_id": "ch01",
+      "chapter_name": "秋夜渡口",
+      "index_in_chapter": 0,
+      "start": 30.07,
+      "end": 42.5,
+      "duration": 12.43,
+      "line_range": [
+        7,
+        9
+      ],
+      "lines_text": [
+        "不信的话，你把时钟拨回1934年10月18日的傍晚，",
+        "站到江西赣南一座名叫于都的小县城东门渡口。",
+        "你会看到一幅极度反常的画面。"
+      ],
+      "type": "art",
+      "asset": "assets/art/art_01_yudu_dusk.jpg",
+      "thumb_label": "东门傍晚",
+      "plate_copy": {
+        "kicker": "秋夜渡口 · 1934.10.18",
+        "strong": "于都东门渡口",
+        "body": "1934年10月18日傍晚，把时钟拨回江西赣南于都小城的东门渡口，眼前是一幅极度反常的画面。",
+        "src": "宣纸水墨讲解画 · 场景复原",
+        "fig_badge": "水墨复原 · 东门渡口"
+      },
+      "motion": {
+        "from_scale": 1.0,
+        "to_scale": 1.06,
+        "from_x": -0.015,
+        "to_x": 0.015
+      },
+      "journal": {
+        "kicker": "秋夜渡口 · P01",
+        "title": "1934年10月18日",
+        "lines": [
+          {
+            "id": "p01_j1",
+            "at_sec": 30.07,
+            "mark_at_sec": 30.67,
+            "line_index": 7,
+            "before": "时钟拨回 ",
+            "mark": "1934年10月18日",
+            "after": " 傍晚，",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p01_j2",
+            "at_sec": 35.41,
+            "mark_at_sec": 36.01,
+            "line_index": 8,
+            "before": "江西赣南小城：",
+            "mark": "于都东门渡口",
+            "after": "。",
+            "mark_type": "circle"
+          },
+          {
+            "id": "p01_j3",
+            "at_sec": 39.78,
+            "mark_at_sec": 40.38,
+            "line_index": 9,
+            "before": "眼前是一幅",
+            "mark": "极度反常的画面",
+            "after": "。",
+            "mark_type": "wave"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P02",
+      "chapter_id": "ch01",
+      "chapter_name": "秋夜渡口",
+      "index_in_chapter": 1,
+      "start": 42.78,
+      "end": 54.73,
+      "duration": 11.95,
+      "line_range": [
+        10,
+        11
+      ],
+      "lines_text": [
+        "天色刚一擦黑，原本寂静的乡间小路突然活了过来。",
+        "没有军号，没有口号，甚至听不见高声说话，只有无数双草鞋踩在泥土上的沙沙声。"
+      ],
+      "type": "art",
+      "asset": "assets/art/art_02_straw_sandals_night.jpg",
+      "thumb_label": "草鞋无声",
+      "plate_copy": {
+        "kicker": "秋夜渡口 · 静默行军",
+        "strong": "草鞋沙沙声",
+        "body": "天色刚一擦黑，原本寂静的乡间小路突然活了过来。没有军号，没有口号，只有无数双草鞋踩在泥土上的沙沙声。",
+        "src": "宣纸水墨讲解画 · 静默出征",
+        "fig_badge": "水墨复原 · 无声急行"
+      },
+      "motion": {
+        "from_scale": 1.06,
+        "to_scale": 1.0,
+        "from_x": 0.015,
+        "to_x": -0.012
+      },
+      "journal": {
+        "kicker": "秋夜渡口 · P02",
+        "title": "夜色里的静默",
+        "lines": [
+          {
+            "id": "p02_j1",
+            "at_sec": 42.78,
+            "mark_at_sec": 43.38,
+            "line_index": 10,
+            "before": "天色擦黑，寂静小路",
+            "mark": "突然活了过来",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p02_j2",
+            "at_sec": 47.53,
+            "mark_at_sec": 48.13,
+            "line_index": 11,
+            "before": "没有军号口号，只有",
+            "mark": "草鞋踩泥的沙沙声",
+            "after": "。",
+            "mark_type": "circle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P03",
+      "chapter_id": "ch01",
+      "chapter_name": "秋夜渡口",
+      "index_in_chapter": 2,
+      "start": 55.01,
+      "end": 63.66,
+      "duration": 8.65,
+      "line_range": [
+        12,
+        13
+      ],
+      "lines_text": [
+        "八万六千多人的庞大队伍，正在夜色的掩护下，",
+        "像潮水一样涌向眼前这条宽达四五百米的于都河。"
+      ],
+      "type": "art",
+      "asset": "assets/art/art_03_army_tide_river.jpg",
+      "thumb_label": "潮涌于都",
+      "plate_copy": {
+        "kicker": "秋夜渡口 · 集结兵力",
+        "strong": "86,859人涌向大河",
+        "body": "八万六千多人的庞大队伍，借着夜色掩护，像潮水一样涌向宽达四五百米的于都河。",
+        "src": "精确出发兵力 86,859 见《野战军人员武器弹药供给统计表》。",
+        "fig_badge": "水墨复原 · 千军汇流"
+      },
+      "motion": {
+        "from_scale": 1.01,
+        "to_scale": 1.07,
+        "from_x": 0.0,
+        "to_x": -0.018
+      },
+      "journal": {
+        "kicker": "秋夜渡口 · P03",
+        "title": "八万六千人过河",
+        "lines": [
+          {
+            "id": "p03_j1",
+            "at_sec": 55.01,
+            "mark_at_sec": 55.61,
+            "line_index": 12,
+            "before": "夜色掩护下，",
+            "mark": "八万六千多人",
+            "after": "悄然集结，",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p03_j2",
+            "at_sec": 59.38,
+            "mark_at_sec": 59.98,
+            "line_index": 13,
+            "before": "如潮水涌向宽达四五百米的",
+            "mark": "于都河",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P04",
+      "chapter_id": "ch01",
+      "chapter_name": "秋夜渡口",
+      "index_in_chapter": 3,
+      "start": 63.94,
+      "end": 74.83,
+      "duration": 10.89,
+      "line_range": [
+        14,
+        16
+      ],
+      "lines_text": [
+        "河岸边站满了送行的老乡。",
+        "有人往战士怀里塞刚煮熟的鸡蛋。",
+        "有人拉着红军的手问：同志，你们这次出去打多久才回来？"
+      ],
+      "type": "art",
+      "asset": "assets/art/art_04_eggs_farewell.jpg",
+      "thumb_label": "老乡塞蛋",
+      "plate_copy": {
+        "kicker": "秋夜渡口 · 岸边送行",
+        "strong": "打多久才回来？",
+        "body": "河岸边站满了送行的老乡。有人往战士怀里塞刚煮熟的鸡蛋，有人拉着手问：同志，你们这次出去打多久才回来？",
+        "src": "宣纸水墨讲解画 · 岸边送别",
+        "fig_badge": "水墨复原 · 煮熟鸡蛋"
+      },
+      "motion": {
+        "from_scale": 1.05,
+        "to_scale": 1.0,
+        "from_x": -0.012,
+        "to_x": 0.012
+      },
+      "journal": {
+        "kicker": "秋夜渡口 · P04",
+        "title": "岸边的追问",
+        "lines": [
+          {
+            "id": "p04_j1",
+            "at_sec": 63.94,
+            "mark_at_sec": 64.53,
+            "line_index": 14,
+            "before": "漆黑河岸边，站满",
+            "mark": "送行的老乡",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p04_j2",
+            "at_sec": 66.57,
+            "mark_at_sec": 67.17,
+            "line_index": 15,
+            "before": "往战士怀里塞进",
+            "mark": "刚煮熟的鸡蛋",
+            "after": "。",
+            "mark_type": "circle"
+          },
+          {
+            "id": "p04_j3",
+            "at_sec": 69.77,
+            "mark_at_sec": 70.37,
+            "line_index": 16,
+            "before": "拉着手问：",
+            "mark": "这次出去打多久才回来？",
+            "after": "",
+            "mark_type": "wave"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P05",
+      "chapter_id": "ch01",
+      "chapter_name": "秋夜渡口",
+      "index_in_chapter": 4,
+      "start": 75.11,
+      "end": 85.11,
+      "duration": 10.0,
+      "line_range": [
+        17,
+        18
+      ],
+      "lines_text": [
+        "战士们自己也不知道怎么回答。",
+        "因为就在出发的这一刻，除了最顶层的寥寥几个人，几乎没人知道他们要去哪儿。"
+      ],
+      "type": "svg",
+      "asset": "assets/svg/svg_01_unknown_dest.svg",
+      "thumb_label": "未知终点",
+      "plate_copy": {
+        "kicker": "秋夜渡口 · 最高绝密",
+        "strong": "没人知道去哪儿",
+        "body": "战士们自己也不知道怎么回答。就在出发这一刻，除了最顶层的寥寥几人，几乎没人知道终点在哪里。",
+        "src": "矢量信息图 · 知情层级拆解",
+        "fig_badge": "矢量档案 · 未知终点"
+      },
+      "motion": {
+        "from_scale": 1.0,
+        "to_scale": 1.0,
+        "from_x": 0.0,
+        "to_x": 0.0
+      },
+      "journal": {
+        "kicker": "秋夜渡口 · P05",
+        "title": "无人知晓的远征",
+        "lines": [
+          {
+            "id": "p05_j1",
+            "at_sec": 75.11,
+            "mark_at_sec": 75.71,
+            "line_index": 17,
+            "before": "战士们自己也",
+            "mark": "不知道怎么回答",
+            "after": "。",
+            "mark_type": "wave"
+          },
+          {
+            "id": "p05_j2",
+            "at_sec": 78.11,
+            "mark_at_sec": 78.71,
+            "line_index": 18,
+            "before": "除最顶层寥寥几人，",
+            "mark": "几乎没人知道要去哪儿",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P06",
+      "chapter_id": "ch02",
+      "chapter_name": "三个问号",
+      "index_in_chapter": 0,
+      "start": 85.39,
+      "end": 92.2,
+      "duration": 6.81,
+      "line_range": [
+        19,
+        19
+      ],
+      "lines_text": [
+        "不是说中央红军从瑞金出发吗，怎么真正的长征第一渡却在几十公里外的于都？"
+      ],
+      "type": "svg",
+      "asset": "assets/svg/svg_02_q1_ruijin_yudu.svg",
+      "thumb_label": "问号一",
+      "plate_copy": {
+        "kicker": "三个问号 · 01/03",
+        "strong": "为什么第一渡在于都？",
+        "body": "课本说中央红军从瑞金出发，可真正的长征第一渡，却在几十公里以西的于都河。",
+        "src": "矢量示意 · 瑞金—于都位置关系",
+        "fig_badge": "矢量图解 · 问号一"
+      },
+      "motion": {
+        "from_scale": 1.0,
+        "to_scale": 1.0,
+        "from_x": 0.0,
+        "to_x": 0.0
+      },
+      "journal": {
+        "kicker": "三个问号 · P06",
+        "title": "第一个反常",
+        "lines": [
+          {
+            "id": "p06_j1",
+            "at_sec": 85.39,
+            "mark_at_sec": 85.99,
+            "line_index": 19,
+            "before": "瑞金出发，第一渡却在西边",
+            "mark": "几十公里外的于都",
+            "after": "？",
+            "mark_type": "circle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P07",
+      "chapter_id": "ch02",
+      "chapter_name": "三个问号",
+      "index_in_chapter": 1,
+      "start": 92.48,
+      "end": 101.52,
+      "duration": 9.04,
+      "line_range": [
+        20,
+        21
+      ],
+      "lines_text": [
+        "既然是被敌军逼到绝境的生死突围，为什么红军要背着X光机、印钞机，",
+        "甚至几百斤重的石印机上路？"
+      ],
+      "type": "svg",
+      "asset": "assets/svg/svg_03_q2_heavy_gear.svg",
+      "thumb_label": "问号二",
+      "plate_copy": {
+        "kicker": "三个问号 · 02/03",
+        "strong": "为何扛着机器突围？",
+        "body": "明明是被逼到绝境的生死突围，红军偏偏背上了X光机、印钞机，甚至几百斤重的石印机。",
+        "src": "矢量清单 · 重型设备负重",
+        "fig_badge": "矢量图解 · 问号二"
+      },
+      "motion": {
+        "from_scale": 1.0,
+        "to_scale": 1.0,
+        "from_x": 0.0,
+        "to_x": 0.0
+      },
+      "journal": {
+        "kicker": "三个问号 · P07",
+        "title": "第二个反常",
+        "lines": [
+          {
+            "id": "p07_j1",
+            "at_sec": 92.48,
+            "mark_at_sec": 93.08,
+            "line_index": 20,
+            "before": "生死突围，偏偏背着",
+            "mark": "X光机、印钞机",
+            "after": "，",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p07_j2",
+            "at_sec": 98.99,
+            "mark_at_sec": 99.59,
+            "line_index": 21,
+            "before": "甚至扛着几百斤重的",
+            "mark": "石印机",
+            "after": "上路？",
+            "mark_type": "wave"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P08",
+      "chapter_id": "ch02",
+      "chapter_name": "三个问号",
+      "index_in_chapter": 2,
+      "start": 101.8,
+      "end": 116.57,
+      "duration": 14.77,
+      "line_range": [
+        22,
+        24
+      ],
+      "lines_text": [
+        "蒋介石号称调集了五十万大军把苏区围成铁桶，红军迈出第一步时，",
+        "敌人南面的防线怎么突然开了个口子？",
+        "把地图拉近，咱们一层一层剥开长征第一站背后那些细节。"
+      ],
+      "type": "svg",
+      "asset": "assets/svg/svg_04_q3_iron_barrel.svg",
+      "thumb_label": "问号三",
+      "plate_copy": {
+        "kicker": "三个问号 · 03/03",
+        "strong": "南面为何开了口子？",
+        "body": "蒋介石调集五十万大军把苏区围成铁桶，红军迈出第一步时，南面防线竟悄悄裂开一道缝。",
+        "src": "矢量示意 · 铁桶包围圈西南缺口",
+        "fig_badge": "矢量图解 · 问号三"
+      },
+      "motion": {
+        "from_scale": 1.0,
+        "to_scale": 1.0,
+        "from_x": 0.0,
+        "to_x": 0.0
+      },
+      "journal": {
+        "kicker": "三个问号 · P08",
+        "title": "第三个反常",
+        "lines": [
+          {
+            "id": "p08_j1",
+            "at_sec": 101.8,
+            "mark_at_sec": 102.4,
+            "line_index": 22,
+            "before": "五十万大军把苏区",
+            "mark": "围成铁桶",
+            "after": "，",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p08_j2",
+            "at_sec": 107.92,
+            "mark_at_sec": 108.52,
+            "line_index": 23,
+            "before": "敌人南面防线怎么",
+            "mark": "突然开了个口子",
+            "after": "？",
+            "mark_type": "circle"
+          },
+          {
+            "id": "p08_j3",
+            "at_sec": 111.51,
+            "mark_at_sec": 112.11,
+            "line_index": 24,
+            "before": "把地图拉近，",
+            "mark": "一层一层剥开细节",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P09",
+      "chapter_id": "ch03",
+      "chapter_name": "堡垒困局",
+      "index_in_chapter": 0,
+      "start": 116.85,
+      "end": 129.39,
+      "duration": 12.54,
+      "line_range": [
+        25,
+        26
+      ],
+      "lines_text": [
+        "要讲清楚为什么从于都走，得先看看当时的瑞金已经绝望到了什么程度。",
+        "1933年秋天，蒋介石发动了第五次围剿，直接投入了五十万兵力。"
+      ],
+      "type": "photo",
+      "asset": "assets/existing/photo-ruijin-hall.jpg",
+      "thumb_label": "叶坪旧址",
+      "plate_copy": {
+        "kicker": "堡垒困局 · 1933年秋",
+        "strong": "第五次“围剿”",
+        "body": "要懂为何从于都走，得先看瑞金的绝境。1933年秋，蒋介石发动第五次围剿，直接投入五十万兵力。",
+        "src": "实拍：瑞金叶坪中华苏维埃临时中央政府大礼堂。郭敏摄，CC BY 2.0，Wikimedia Commons。",
+        "fig_badge": "实拍 · 维基共享资源"
+      },
+      "motion": {
+        "from_scale": 1.0,
+        "to_scale": 1.06,
+        "from_x": -0.015,
+        "to_x": 0.015
+      },
+      "journal": {
+        "kicker": "堡垒困局 · P09",
+        "title": "瑞金的绝境",
+        "lines": [
+          {
+            "id": "p09_j1",
+            "at_sec": 116.85,
+            "mark_at_sec": 117.45,
+            "line_index": 25,
+            "before": "先看当时的瑞金，已经",
+            "mark": "绝望到什么程度",
+            "after": "。",
+            "mark_type": "wave"
+          },
+          {
+            "id": "p09_j2",
+            "at_sec": 123.36,
+            "mark_at_sec": 123.96,
+            "line_index": 26,
+            "before": "1933年秋第五次围剿，直接投入",
+            "mark": "五十万兵力",
+            "after": "。",
+            "mark_type": "hl"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P10",
+      "chapter_id": "ch03",
+      "chapter_name": "堡垒困局",
+      "index_in_chapter": 1,
+      "start": 129.67,
+      "end": 141.23,
+      "duration": 11.56,
+      "line_range": [
+        27,
+        28
+      ],
+      "lines_text": [
+        "和前四次不一样，这一次他放弃了长驱直入、分进合击。",
+        "以前那样打，部队孤军深入，正好中了毛泽东诱敌深入、各个击破的圈套。"
+      ],
+      "type": "svg",
+      "asset": "assets/svg/svg_05_tactics_compare.svg",
+      "thumb_label": "战法剧变",
+      "plate_copy": {
+        "kicker": "堡垒困局 · 战术转向",
+        "strong": "放弃长驱直入",
+        "body": "前四次敌军分进合击、孤军深入，正好中了毛泽东“诱敌深入、各个击破”的圈套；这一次蒋介石学精了。",
+        "src": "矢量图解 · 前四次与第五次战法对比",
+        "fig_badge": "矢量图解 · 战法对比"
+      },
+      "motion": {
+        "from_scale": 1.0,
+        "to_scale": 1.0,
+        "from_x": 0.0,
+        "to_x": 0.0
+      },
+      "journal": {
+        "kicker": "堡垒困局 · P10",
+        "title": "对手学精了",
+        "lines": [
+          {
+            "id": "p10_j1",
+            "at_sec": 129.67,
+            "mark_at_sec": 130.27,
+            "line_index": 27,
+            "before": "这一次放弃了",
+            "mark": "长驱直入、分进合击",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p10_j2",
+            "at_sec": 134.81,
+            "mark_at_sec": 135.41,
+            "line_index": 28,
+            "before": "不再往毛泽东",
+            "mark": "诱敌深入、各个击破",
+            "after": "的圈套里钻。",
+            "mark_type": "circle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P11",
+      "chapter_id": "ch03",
+      "chapter_name": "堡垒困局",
+      "index_in_chapter": 2,
+      "start": 141.51,
+      "end": 156.59,
+      "duration": 15.08,
+      "line_range": [
+        29,
+        32
+      ],
+      "lines_text": [
+        "这一次，蒋介石改成了冷酷而机械的堡垒主义。",
+        "什么叫堡垒主义？",
+        "不跟你野战。",
+        "部队往前推五里，就修一排碉堡、通一条公路、拉一道铁丝网。"
+      ],
+      "type": "art",
+      "asset": "assets/art/art_05_blockhouse_line.jpg",
+      "thumb_label": "堡垒主义",
+      "plate_copy": {
+        "kicker": "堡垒困局 · 步步为营",
+        "strong": "冷酷的堡垒主义",
+        "body": "不跟你野战。部队往前推五里，就修一排碉堡、通一条公路、拉一道铁丝网，像绞索一样缓慢收紧。",
+        "src": "宣纸水墨讲解画 · 碉堡群公路网",
+        "fig_badge": "水墨复原 · 堡垒群"
+      },
+      "motion": {
+        "from_scale": 1.01,
+        "to_scale": 1.07,
+        "from_x": 0.0,
+        "to_x": -0.018
+      },
+      "journal": {
+        "kicker": "堡垒困局 · P11",
+        "title": "什么叫堡垒主义",
+        "lines": [
+          {
+            "id": "p11_j1",
+            "at_sec": 141.51,
+            "mark_at_sec": 142.11,
+            "line_index": 29,
+            "before": "改成冷酷而机械的",
+            "mark": "堡垒主义",
+            "after": "。",
+            "mark_type": "circle"
+          },
+          {
+            "id": "p11_j2",
+            "at_sec": 148.51,
+            "mark_at_sec": 149.1,
+            "line_index": 31,
+            "before": "核心逻辑四个字：",
+            "mark": "不跟你野战",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p11_j3",
+            "at_sec": 151.14,
+            "mark_at_sec": 151.74,
+            "line_index": 32,
+            "before": "往前推五里，修",
+            "mark": "碉堡、公路、铁丝网",
+            "after": "。",
+            "mark_type": "wave"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P12",
+      "chapter_id": "ch03",
+      "chapter_name": "堡垒困局",
+      "index_in_chapter": 3,
+      "start": 156.87,
+      "end": 165.53,
+      "duration": 8.66,
+      "line_range": [
+        33,
+        34
+      ],
+      "lines_text": [
+        "修稳了，再往前推五里。",
+        "哪怕红军再能打，面对密密麻麻的钢筋水泥和优势炮火，也无从下口。"
+      ],
+      "type": "art",
+      "asset": "assets/art/art_06_artillery_smoke.jpg",
+      "thumb_label": "炮火压制",
+      "plate_copy": {
+        "kicker": "堡垒困局 · 火力失衡",
+        "strong": "无从下口",
+        "body": "修稳了再往前推五里。哪怕红军再能打，面对密密麻麻的钢筋水泥和优势炮火，也根本无从下口。",
+        "src": "宣纸水墨讲解画 · 碉堡重炮压制",
+        "fig_badge": "水墨复原 · 优势炮火"
+      },
+      "motion": {
+        "from_scale": 1.05,
+        "to_scale": 1.0,
+        "from_x": -0.012,
+        "to_x": 0.012
+      },
+      "journal": {
+        "kicker": "堡垒困局 · P12",
+        "title": "绞索步步收紧",
+        "lines": [
+          {
+            "id": "p12_j1",
+            "at_sec": 156.87,
+            "mark_at_sec": 157.46,
+            "line_index": 33,
+            "before": "修稳了，再往前",
+            "mark": "推五里",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p12_j2",
+            "at_sec": 159.5,
+            "mark_at_sec": 160.1,
+            "line_index": 34,
+            "before": "面对钢筋水泥和优势炮火，",
+            "mark": "无从下口",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P13",
+      "chapter_id": "ch04",
+      "chapter_name": "换帅失守",
+      "index_in_chapter": 0,
+      "start": 165.81,
+      "end": 183.1,
+      "duration": 17.29,
+      "line_range": [
+        35,
+        37
+      ],
+      "lines_text": [
+        "偏偏在这个节骨眼上，红军内部的指挥权换人了。",
+        "真正拍板的是三人团：博古总负责，共产国际顾问李德拍板军事，周恩来负责执行。",
+        "打赢过前三次反围剿的毛泽东，已经被排挤出军事指挥核心。"
+      ],
+      "type": "svg",
+      "asset": "assets/svg/svg_06_troika.svg",
+      "thumb_label": "三人团",
+      "plate_copy": {
+        "kicker": "换帅失守 · 指挥更替",
+        "strong": "核心三人团",
+        "body": "偏在最危险的节骨眼上指挥权换人了：博古总负责、李德拍板军事、周恩来执行，毛泽东已被排挤出核心。",
+        "src": "矢量架构 · 1934年中央苏区军事决策层",
+        "fig_badge": "矢量图解 · 指挥架构"
+      },
+      "motion": {
+        "from_scale": 1.0,
+        "to_scale": 1.0,
+        "from_x": 0.0,
+        "to_x": 0.0
+      },
+      "journal": {
+        "kicker": "换帅失守 · P13",
+        "title": "指挥权换人",
+        "lines": [
+          {
+            "id": "p13_j1",
+            "at_sec": 165.81,
+            "mark_at_sec": 166.41,
+            "line_index": 35,
+            "before": "最危险的节骨眼，",
+            "mark": "指挥权换人了",
+            "after": "。",
+            "mark_type": "wave"
+          },
+          {
+            "id": "p13_j2",
+            "at_sec": 170.37,
+            "mark_at_sec": 170.97,
+            "line_index": 36,
+            "before": "拍板的是",
+            "mark": "三人团：博古、李德、周恩来",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p13_j3",
+            "at_sec": 177.85,
+            "mark_at_sec": 178.45,
+            "line_index": 37,
+            "before": "打赢前三次的毛泽东，被",
+            "mark": "排挤出核心",
+            "after": "。",
+            "mark_type": "circle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P14",
+      "chapter_id": "ch04",
+      "chapter_name": "换帅失守",
+      "index_in_chapter": 1,
+      "start": 183.38,
+      "end": 195.62,
+      "duration": 12.24,
+      "line_range": [
+        38,
+        40
+      ],
+      "lines_text": [
+        "李德把欧洲平原上的阵地战，搬到了江西的丘陵里。",
+        "御敌于国门之外，不打烂坛坛罐罐，跟国民党军硬碰硬。",
+        "结果是一场灾难。"
+      ],
+      "type": "art",
+      "asset": "assets/art/art_07_trench_disaster.jpg",
+      "thumb_label": "硬碰硬",
+      "plate_copy": {
+        "kicker": "换帅失守 · 阵地死守",
+        "strong": "欧洲战法搬进丘陵",
+        "body": "李德把欧洲平原阵地战硬搬进江西丘陵，喊出“御敌于国门之外、不打烂坛坛罐罐”，结果酿成灾难。",
+        "src": "宣纸水墨讲解画 · 泥泞丘陵战壕",
+        "fig_badge": "水墨复原 · 阵地硬拼"
+      },
+      "motion": {
+        "from_scale": 1.06,
+        "to_scale": 1.0,
+        "from_x": 0.015,
+        "to_x": -0.012
+      },
+      "journal": {
+        "kicker": "换帅失守 · P14",
+        "title": "照搬阵地战",
+        "lines": [
+          {
+            "id": "p14_j1",
+            "at_sec": 183.38,
+            "mark_at_sec": 183.98,
+            "line_index": 38,
+            "before": "李德把欧洲阵地战搬进",
+            "mark": "江西丘陵",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p14_j2",
+            "at_sec": 188.13,
+            "mark_at_sec": 188.73,
+            "line_index": 39,
+            "before": "口号：",
+            "mark": "御敌于国门之外，硬碰硬",
+            "after": "。",
+            "mark_type": "wave"
+          },
+          {
+            "id": "p14_j3",
+            "at_sec": 193.27,
+            "mark_at_sec": 193.86,
+            "line_index": 40,
+            "before": "结果只有四个字：",
+            "mark": "一场灾难",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P15",
+      "chapter_id": "ch04",
+      "chapter_name": "换帅失守",
+      "index_in_chapter": 2,
+      "start": 195.9,
+      "end": 206.88,
+      "duration": 10.98,
+      "line_range": [
+        41,
+        42
+      ],
+      "lines_text": [
+        "1934年4月的广昌保卫战，红军在敌机和重炮下死守，北大门洞开。",
+        "9月的松毛岭血战，福建方向的东大门也守不住了。"
+      ],
+      "type": "art",
+      "asset": "assets/art/art_08_guangchang_songmaoling.jpg",
+      "thumb_label": "北东失守",
+      "plate_copy": {
+        "kicker": "换帅失守 · 1934.04 & 09",
+        "strong": "广昌与松毛岭",
+        "body": "1934年4月广昌保卫战在敌机重炮下死守，北大门洞开；9月松毛岭血战，福建方向东大门也守不住了。",
+        "src": "史实核验：1934年4月广昌失守、9月松毛岭血战。",
+        "fig_badge": "水墨复原 · 两大门户失守"
+      },
+      "motion": {
+        "from_scale": 1.01,
+        "to_scale": 1.07,
+        "from_x": 0.0,
+        "to_x": -0.018
+      },
+      "journal": {
+        "kicker": "换帅失守 · P15",
+        "title": "门户接连洞开",
+        "lines": [
+          {
+            "id": "p15_j1",
+            "at_sec": 195.9,
+            "mark_at_sec": 196.5,
+            "line_index": 41,
+            "before": "1934年4月广昌保卫战，",
+            "mark": "北大门洞开",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p15_j2",
+            "at_sec": 202.41,
+            "mark_at_sec": 203.01,
+            "line_index": 42,
+            "before": "9月松毛岭血战，",
+            "mark": "东大门也守不住了",
+            "after": "。",
+            "mark_type": "wave"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P16",
+      "chapter_id": "ch04",
+      "chapter_name": "换帅失守",
+      "index_in_chapter": 3,
+      "start": 207.16,
+      "end": 216.0,
+      "duration": 8.84,
+      "line_range": [
+        43,
+        44
+      ],
+      "lines_text": [
+        "到了1934年秋天，曾经横跨赣南、闽西的中央苏区，",
+        "被挤得只剩下瑞金、于都、兴国几座县城。"
+      ],
+      "type": "svg",
+      "asset": "assets/svg/svg_07_soviet_shrink.svg",
+      "thumb_label": "苏区缩水",
+      "plate_copy": {
+        "kicker": "换帅失守 · 1934年秋",
+        "strong": "仅剩数座县城",
+        "body": "到了1934年秋天，曾经横跨赣南、闽西的中央苏区，被挤压得只剩下瑞金、于都、兴国寥寥几座县城。",
+        "src": "矢量示意 · 1933秋至1934秋苏区版图收缩",
+        "fig_badge": "矢量图解 · 版图坍缩"
+      },
+      "motion": {
+        "from_scale": 1.0,
+        "to_scale": 1.0,
+        "from_x": 0.0,
+        "to_x": 0.0
+      },
+      "journal": {
+        "kicker": "换帅失守 · P16",
+        "title": "最后几座县城",
+        "lines": [
+          {
+            "id": "p16_j1",
+            "at_sec": 207.16,
+            "mark_at_sec": 207.76,
+            "line_index": 43,
+            "before": "曾经横跨赣南闽西的",
+            "mark": "中央苏区",
+            "after": "，",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p16_j2",
+            "at_sec": 212.3,
+            "mark_at_sec": 212.9,
+            "line_index": 44,
+            "before": "被挤得只剩",
+            "mark": "瑞金、于都、兴国",
+            "after": "几座县城。",
+            "mark_type": "circle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P17",
+      "chapter_id": "ch04",
+      "chapter_name": "换帅失守",
+      "index_in_chapter": 4,
+      "start": 216.28,
+      "end": 233.48,
+      "duration": 17.2,
+      "line_range": [
+        45,
+        48
+      ],
+      "lines_text": [
+        "苏区里没有了盐，伤口消毒的盐水都凑不齐。",
+        "粮食见了底，十六七岁的半大孩子已经上了战场。",
+        "留下来，只有死路一条。",
+        "1934年10月初，三人团终于决定：放弃中央苏区，主力突围。"
+      ],
+      "type": "art",
+      "asset": "assets/art/art_09_no_salt_youth.jpg",
+      "thumb_label": "缺盐缺粮",
+      "plate_copy": {
+        "kicker": "换帅失守 · 1934年10月初",
+        "strong": "放弃苏区，主力突围",
+        "body": "苏区断盐缺粮，伤口消毒盐水都凑不齐，十六七岁孩子已上战场。10月初三人团终于决定放弃苏区突围。",
+        "src": "宣纸水墨讲解画 · 缺盐断粮与少年红军",
+        "fig_badge": "水墨复原 · 断盐少年兵"
+      },
+      "motion": {
+        "from_scale": 1.0,
+        "to_scale": 1.06,
+        "from_x": -0.015,
+        "to_x": 0.015
+      },
+      "journal": {
+        "kicker": "换帅失守 · P17",
+        "title": "最后的决断",
+        "lines": [
+          {
+            "id": "p17_j1",
+            "at_sec": 216.28,
+            "mark_at_sec": 216.88,
+            "line_index": 45,
+            "before": "苏区断盐，连",
+            "mark": "伤口消毒盐水",
+            "after": "都凑不齐。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p17_j2",
+            "at_sec": 220.45,
+            "mark_at_sec": 221.05,
+            "line_index": 46,
+            "before": "粮食见底，",
+            "mark": "十六七岁孩子",
+            "after": "已上战场。",
+            "mark_type": "wave"
+          },
+          {
+            "id": "p17_j3",
+            "at_sec": 227.64,
+            "mark_at_sec": 228.24,
+            "line_index": 48,
+            "before": "10月初决断：",
+            "mark": "放弃中央苏区，主力突围",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P18",
+      "chapter_id": "ch05",
+      "chapter_name": "走与留",
+      "index_in_chapter": 0,
+      "start": 233.76,
+      "end": 248.34,
+      "duration": 14.58,
+      "line_range": [
+        49,
+        51
+      ],
+      "lines_text": [
+        "决定突围之后，先是一份走与留的生死名单。",
+        "突围计划是绝密。",
+        "连林彪、彭德怀，最初也只接到准备长途行军、打大仗的命令，不知道是要彻底告别苏区。"
+      ],
+      "type": "svg",
+      "asset": "assets/svg/svg_08_secret_order.svg",
+      "thumb_label": "绝密名单",
+      "plate_copy": {
+        "kicker": "走与留 · 最高机密",
+        "strong": "生死名单",
+        "body": "突围计划是最高绝密。连林彪、彭德怀起初也只接到长途行军、打大仗的命令，不知要彻底告别苏区。",
+        "src": "矢量档案 · 突围绝密与走留编成",
+        "fig_badge": "矢量档案 · 极密命令"
+      },
+      "motion": {
+        "from_scale": 1.0,
+        "to_scale": 1.0,
+        "from_x": 0.0,
+        "to_x": 0.0
+      },
+      "journal": {
+        "kicker": "走与留 · P18",
+        "title": "绝密突围",
+        "lines": [
+          {
+            "id": "p18_j1",
+            "at_sec": 233.76,
+            "mark_at_sec": 234.36,
+            "line_index": 49,
+            "before": "突围之前，先是一份",
+            "mark": "走与留的生死名单",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p18_j2",
+            "at_sec": 240.56,
+            "mark_at_sec": 241.16,
+            "line_index": 51,
+            "before": "连林彪、彭德怀起初都",
+            "mark": "不知要告别苏区",
+            "after": "。",
+            "mark_type": "circle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P19",
+      "chapter_id": "ch05",
+      "chapter_name": "走与留",
+      "index_in_chapter": 1,
+      "start": 248.62,
+      "end": 260.28,
+      "duration": 11.66,
+      "line_range": [
+        52,
+        54
+      ],
+      "lines_text": [
+        "总得有人留下来拖住敌人。",
+        "项英、陈毅率领一万六千多名伤病员和地方部队留下打游击。",
+        "留下来面对几十万敌军，几乎十死无生。"
+      ],
+      "type": "art",
+      "asset": "assets/art/art_10_rear_guard_stay.jpg",
+      "thumb_label": "万人留守",
+      "plate_copy": {
+        "kicker": "走与留 · 游击殿后",
+        "strong": "一万六千人留下",
+        "body": "总得有人留下拖住敌人。项英、陈毅率一万六千余名伤病员和地方部队留守打游击，面对几十万敌军几乎十死无生。",
+        "src": "宣纸水墨讲解画 · 留守伤病员目送主力",
+        "fig_badge": "水墨复原 · 留守苏区"
+      },
+      "motion": {
+        "from_scale": 1.01,
+        "to_scale": 1.07,
+        "from_x": 0.0,
+        "to_x": -0.018
+      },
+      "journal": {
+        "kicker": "走与留 · P19",
+        "title": "十死无生的留守",
+        "lines": [
+          {
+            "id": "p19_j1",
+            "at_sec": 251.25,
+            "mark_at_sec": 251.85,
+            "line_index": 53,
+            "before": "项英、陈毅率",
+            "mark": "一万六千余人",
+            "after": "留下打游击。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p19_j2",
+            "at_sec": 256.78,
+            "mark_at_sec": 257.38,
+            "line_index": 54,
+            "before": "面对几十万敌军，几乎",
+            "mark": "十死无生",
+            "after": "。",
+            "mark_type": "wave"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P20",
+      "chapter_id": "ch05",
+      "chapter_name": "走与留",
+      "index_in_chapter": 2,
+      "start": 260.56,
+      "end": 273.37,
+      "duration": 12.81,
+      "line_range": [
+        55,
+        57
+      ],
+      "lines_text": [
+        "毛泽东当时住在于都以西的何屋养病，刚得过一场恶性疟疾。",
+        "出发前甚至有人提议把他留在苏区。",
+        "直到临行前，才接到随中央纵队出发的通知。"
+      ],
+      "type": "photo",
+      "asset": "assets/existing/photo-yudu-hewu.jpg",
+      "thumb_label": "于都何屋",
+      "plate_copy": {
+        "kicker": "走与留 · 毛泽东旧居",
+        "strong": "于都何屋养病",
+        "body": "毛泽东当时住在于都何屋养病，刚经历凶险恶性疟疾。出发前甚至有人提议把他留下，临行前才接到随队通知。",
+        "src": "实拍：于都何屋（赣南省苏维埃政府旧址）。张柱刚摄，CC BY-SA 3.0，Wikimedia Commons。",
+        "fig_badge": "实拍 · 维基共享资源"
+      },
+      "motion": {
+        "from_scale": 1.05,
+        "to_scale": 1.0,
+        "from_x": -0.012,
+        "to_x": 0.012
+      },
+      "journal": {
+        "kicker": "走与留 · P20",
+        "title": "于都何屋",
+        "lines": [
+          {
+            "id": "p20_j1",
+            "at_sec": 260.56,
+            "mark_at_sec": 261.16,
+            "line_index": 55,
+            "before": "毛泽东在于都",
+            "mark": "何屋养病",
+            "after": "，刚得恶性疟疾。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p20_j2",
+            "at_sec": 266.09,
+            "mark_at_sec": 266.69,
+            "line_index": 56,
+            "before": "出发前甚至有人提议",
+            "mark": "把他留在苏区",
+            "after": "。",
+            "mark_type": "wave"
+          },
+          {
+            "id": "p20_j3",
+            "at_sec": 269.48,
+            "mark_at_sec": 270.08,
+            "line_index": 57,
+            "before": "直到临行前，才接到",
+            "mark": "随中央纵队出发",
+            "after": "通知。",
+            "mark_type": "dunder"
+          }
+        ]
+      },
+      "fallback_asset": "assets/existing/photo-yudu-hewu-fallback.svg"
+    },
+    {
+      "id": "P21",
+      "chapter_id": "ch05",
+      "chapter_name": "走与留",
+      "index_in_chapter": 3,
+      "start": 273.65,
+      "end": 285.88,
+      "duration": 12.23,
+      "line_range": [
+        58,
+        60
+      ],
+      "lines_text": [
+        "许多干部把襁褓里的孩子托给老乡。",
+        "毛泽东和贺子珍两岁的小儿子毛岸红，交给了弟弟毛泽覃。",
+        "后来毛泽覃牺牲，小毛毛从此下落不明。"
+      ],
+      "type": "art",
+      "asset": "assets/art/art_11_entrust_child.jpg",
+      "thumb_label": "秋夜托孤",
+      "plate_copy": {
+        "kicker": "走与留 · 生离死别",
+        "strong": "小毛毛下落不明",
+        "body": "许多干部不得不把襁褓里的孩子托给老乡。毛泽东与贺子珍两岁幼子毛岸红交给弟弟毛泽覃，后来毛泽覃牺牲，孩子下落不明。",
+        "src": "宣纸水墨讲解画 · 苏区秋夜托孤",
+        "fig_badge": "水墨复原 · 秋夜托孤"
+      },
+      "motion": {
+        "from_scale": 1.0,
+        "to_scale": 1.06,
+        "from_x": -0.015,
+        "to_x": 0.015
+      },
+      "journal": {
+        "kicker": "走与留 · P21",
+        "title": "一生的隐痛",
+        "lines": [
+          {
+            "id": "p21_j1",
+            "at_sec": 273.65,
+            "mark_at_sec": 274.25,
+            "line_index": 58,
+            "before": "许多干部把襁褓孩子",
+            "mark": "托付给老乡",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p21_j2",
+            "at_sec": 277.04,
+            "mark_at_sec": 277.64,
+            "line_index": 59,
+            "before": "两岁小儿子",
+            "mark": "毛岸红",
+            "after": "交给弟弟毛泽覃，",
+            "mark_type": "circle"
+          },
+          {
+            "id": "p21_j3",
+            "at_sec": 282.38,
+            "mark_at_sec": 282.98,
+            "line_index": 60,
+            "before": "毛泽覃牺牲，小毛毛从此",
+            "mark": "下落不明",
+            "after": "。",
+            "mark_type": "wave"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P22",
+      "chapter_id": "ch06",
+      "chapter_name": "大搬家",
+      "index_in_chapter": 0,
+      "start": 286.16,
+      "end": 305.39,
+      "duration": 19.23,
+      "line_range": [
+        61,
+        63
+      ],
+      "lines_text": [
+        "说完残酷，再说那件魔幻的事：史无前例的大搬家。",
+        "八万六千人里，五个主力军团夹着两个极其臃肿的军委纵队，后来被戏称抬轿子的队伍。",
+        "博古和李德没把这次行动当成轻装突围，而是把整个苏维埃政府搬到湘西去。"
+      ],
+      "type": "svg",
+      "asset": "assets/svg/svg_09_sedan_formation.svg",
+      "thumb_label": "抬轿子",
+      "plate_copy": {
+        "kicker": "大搬家 · 甬道式阵型",
+        "strong": "搬走整个苏维埃",
+        "body": "全军五个主力军团夹着两个极臃肿的军委纵队，被戏称“抬轿子”。博古与李德想把整个苏维埃政府整体搬到湘西。",
+        "src": "矢量阵型 · 5主力军团护卫军委一、二纵队",
+        "fig_badge": "矢量图解 · 抬轿阵型"
+      },
+      "motion": {
+        "from_scale": 1.0,
+        "to_scale": 1.0,
+        "from_x": 0.0,
+        "to_x": 0.0
+      },
+      "journal": {
+        "kicker": "大搬家 · P22",
+        "title": "魔幻的“大搬家”",
+        "lines": [
+          {
+            "id": "p22_j1",
+            "at_sec": 290.91,
+            "mark_at_sec": 291.51,
+            "line_index": 62,
+            "before": "五个主力军团护着两个纵队，戏称",
+            "mark": "抬轿子的队伍",
+            "after": "。",
+            "mark_type": "circle"
+          },
+          {
+            "id": "p22_j2",
+            "at_sec": 298.78,
+            "mark_at_sec": 299.38,
+            "line_index": 63,
+            "before": "不是轻装突围，而是",
+            "mark": "把整个政府搬去湘西",
+            "after": "。",
+            "mark_type": "hl"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P23",
+      "chapter_id": "ch06",
+      "chapter_name": "大搬家",
+      "index_in_chapter": 1,
+      "start": 305.67,
+      "end": 321.21,
+      "duration": 15.54,
+      "line_range": [
+        64,
+        66
+      ],
+      "lines_text": [
+        "他们带上了国家银行的印钞机、造币机，一箱一箱的银元和铜板。",
+        "报社的石印机、铅字架，动辄几百上千斤。",
+        "后方医院的X光机、手术台，兵工厂的机床，还有档案箱和桌椅。"
+      ],
+      "type": "art",
+      "asset": "assets/art/art_12_heavy_machines.jpg",
+      "thumb_label": "坛坛罐罐",
+      "plate_copy": {
+        "kicker": "大搬家 · 器物清单",
+        "strong": "印钞机与石印机",
+        "body": "银行的印钞机、造币机和成箱银元，报社数百斤石印机、铅字架，医院X光机、手术台，兵工厂机床与桌椅全打包带走。",
+        "src": "宣纸水墨讲解画 · 捆绑待运重型设备",
+        "fig_badge": "水墨博物 · 重械清单"
+      },
+      "motion": {
+        "from_scale": 1.01,
+        "to_scale": 1.07,
+        "from_x": 0.0,
+        "to_x": -0.018
+      },
+      "journal": {
+        "kicker": "大搬家 · P23",
+        "title": "连桌椅都打包",
+        "lines": [
+          {
+            "id": "p23_j1",
+            "at_sec": 305.67,
+            "mark_at_sec": 306.27,
+            "line_index": 64,
+            "before": "国家银行的",
+            "mark": "印钞机、造币机与银元箱",
+            "after": "，",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p23_j2",
+            "at_sec": 311.59,
+            "mark_at_sec": 312.19,
+            "line_index": 65,
+            "before": "报社动辄几百上千斤的",
+            "mark": "石印机、铅字架",
+            "after": "，",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p23_j3",
+            "at_sec": 315.57,
+            "mark_at_sec": 316.17,
+            "line_index": 66,
+            "before": "还有",
+            "mark": "X光机、手术台、机床与桌椅",
+            "after": "。",
+            "mark_type": "circle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P24",
+      "chapter_id": "ch06",
+      "chapter_name": "大搬家",
+      "index_in_chapter": 2,
+      "start": 321.49,
+      "end": 334.5,
+      "duration": 13.01,
+      "line_range": [
+        67,
+        69
+      ],
+      "lines_text": [
+        "一台机器要十几个壮汉轮流抬。",
+        "山路一堵，后面几万人全得干等。",
+        "出发第一天，这支部队就被拖成一条几十公里、每天只能挪一二十公里的长蛇。"
+      ],
+      "type": "art",
+      "asset": "assets/art/art_13_long_snake_trail.jpg",
+      "thumb_label": "山路长蛇",
+      "plate_copy": {
+        "kicker": "大搬家 · 行军蜗速",
+        "strong": "日行仅一二十公里",
+        "body": "一台机器要十几个壮汉轮流抬，山路一堵几万人原地干等。出发第一天，部队就被拖成几十公里长的缓慢长蛇。",
+        "src": "宣纸水墨讲解画 · 狭路抬机堵成长蛇",
+        "fig_badge": "水墨复原 · 蜗速长蛇"
+      },
+      "motion": {
+        "from_scale": 1.05,
+        "to_scale": 1.0,
+        "from_x": -0.012,
+        "to_x": 0.012
+      },
+      "journal": {
+        "kicker": "大搬家 · P24",
+        "title": "几十公里长蛇",
+        "lines": [
+          {
+            "id": "p24_j1",
+            "at_sec": 321.49,
+            "mark_at_sec": 322.09,
+            "line_index": 67,
+            "before": "一台机器要",
+            "mark": "十几个壮汉轮流抬",
+            "after": "，",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p24_j2",
+            "at_sec": 324.49,
+            "mark_at_sec": 325.09,
+            "line_index": 68,
+            "before": "山路一堵，后面几万人",
+            "mark": "全得干等",
+            "after": "。",
+            "mark_type": "wave"
+          },
+          {
+            "id": "p24_j3",
+            "at_sec": 327.69,
+            "mark_at_sec": 328.29,
+            "line_index": 69,
+            "before": "每天只能挪",
+            "mark": "一二十公里",
+            "after": "。",
+            "mark_type": "circle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P25",
+      "chapter_id": "ch06",
+      "chapter_name": "大搬家",
+      "index_in_chapter": 3,
+      "start": 334.78,
+      "end": 342.08,
+      "duration": 7.3,
+      "line_range": [
+        70,
+        71
+      ],
+      "lines_text": [
+        "这个错误当时还没显出来。",
+        "一个月后，它会在湘江边上，让红军付出几万条人命。"
+      ],
+      "type": "art",
+      "asset": "assets/existing/scene1-xiangjiang.png",
+      "thumb_label": "湘江伏笔",
+      "plate_copy": {
+        "kicker": "大搬家 · 血色伏笔",
+        "strong": "一个月后的湘江账",
+        "body": "这个致命错误在出发时还没显出威力；仅仅一个月后，它就会在湘江边上，让红军付出几万条人命的血腥代价。",
+        "src": "复用宣纸水墨图 · 湘江血战伏笔闪回",
+        "fig_badge": "水墨闪回 · 湘江伏笔"
+      },
+      "motion": {
+        "from_scale": 1.0,
+        "to_scale": 1.06,
+        "from_x": -0.015,
+        "to_x": 0.015
+      },
+      "journal": {
+        "kicker": "大搬家 · P25",
+        "title": "埋下的死穴",
+        "lines": [
+          {
+            "id": "p25_j1",
+            "at_sec": 334.78,
+            "mark_at_sec": 335.37,
+            "line_index": 70,
+            "before": "这个错误在出发时",
+            "mark": "还没显出来",
+            "after": "，",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p25_j2",
+            "at_sec": 337.41,
+            "mark_at_sec": 338.01,
+            "line_index": 71,
+            "before": "一个月后在湘江边，付出",
+            "mark": "几万条人命",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P26",
+      "chapter_id": "ch06",
+      "chapter_name": "大搬家",
+      "index_in_chapter": 4,
+      "start": 342.36,
+      "end": 355.58,
+      "duration": 13.22,
+      "line_range": [
+        72,
+        74
+      ],
+      "lines_text": [
+        "出发前，陈毅大腿负重伤。",
+        "已经装箱的X光机被重新拆开，帮他取出弹片，保住了右腿。",
+        "这台机器一直抬到1935年2月扎西会议，才彻底舍弃。"
+      ],
+      "type": "art",
+      "asset": "assets/art/art_14_xray_chenyi.jpg",
+      "thumb_label": "X光救腿",
+      "plate_copy": {
+        "kicker": "大搬家 · 细节档案",
+        "strong": "救下陈毅的X光机",
+        "body": "出发前陈毅大腿负重伤，已装箱的X光机被临时拆开组装，帮他定位取弹片保住右腿；此后一路抬到1935年2月扎西会议才舍弃。",
+        "src": "宣纸水墨讲解画 · 拆箱X光机战地手术",
+        "fig_badge": "水墨复原 · 照病机档案"
+      },
+      "motion": {
+        "from_scale": 1.06,
+        "to_scale": 1.0,
+        "from_x": 0.015,
+        "to_x": -0.012
+      },
+      "journal": {
+        "kicker": "大搬家 · P26",
+        "title": "那台著名的X光机",
+        "lines": [
+          {
+            "id": "p26_j1",
+            "at_sec": 342.36,
+            "mark_at_sec": 342.95,
+            "line_index": 72,
+            "before": "出发前，留守的",
+            "mark": "陈毅大腿负重伤",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p26_j2",
+            "at_sec": 344.99,
+            "mark_at_sec": 345.59,
+            "line_index": 73,
+            "before": "临时拆箱X光机，取弹片",
+            "mark": "保住了右腿",
+            "after": "。",
+            "mark_type": "circle"
+          },
+          {
+            "id": "p26_j3",
+            "at_sec": 350.52,
+            "mark_at_sec": 351.12,
+            "line_index": 74,
+            "before": "一直抬到1935年2月",
+            "mark": "扎西会议",
+            "after": "才彻底舍弃。",
+            "mark_type": "dunder"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P27",
+      "chapter_id": "ch07",
+      "chapter_name": "西南算盘",
+      "index_in_chapter": 0,
+      "start": 355.86,
+      "end": 369.64,
+      "duration": 13.78,
+      "line_range": [
+        75,
+        77
+      ],
+      "lines_text": [
+        "既然队伍这么慢，蒋介石又布下天罗地网，为什么要在于都集结，",
+        "往西南的赣南、粤北撕开口子？",
+        "北面和东面，是蒋介石的嫡系中央军，装备好，听招呼。"
+      ],
+      "type": "art_overlay",
+      "asset": "assets/art/art_15_southwest_chess_map.jpg",
+      "thumb_label": "敌情分布",
+      "plate_copy": {
+        "kicker": "西南算盘 · 敌我态势",
+        "strong": "北东是嫡系中央军",
+        "body": "既然部队慢、敌军围成天罗地网，为何选在于都集结向西南撕开口子？因为北面和东面全是装备好、听招呼的蒋介石嫡系。",
+        "src": "水墨山川底图 + 矢量战术叠加层（overlay_southwest_tactics.svg）",
+        "fig_badge": "水墨态势 · 敌情分布"
+      },
+      "motion": {
+        "from_scale": 1.01,
+        "to_scale": 1.07,
+        "from_x": 0.0,
+        "to_x": -0.018
+      },
+      "journal": {
+        "kicker": "西南算盘 · P27",
+        "title": "为什么往西南走？",
+        "lines": [
+          {
+            "id": "p27_j1",
+            "at_sec": 355.86,
+            "mark_at_sec": 356.46,
+            "line_index": 75,
+            "before": "队伍这么慢，为何偏在",
+            "mark": "于都集结",
+            "after": "往西南撕口子？",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p27_j2",
+            "at_sec": 364.78,
+            "mark_at_sec": 365.38,
+            "line_index": 77,
+            "before": "北面和东面，全是蒋介石",
+            "mark": "嫡系中央军",
+            "after": "。",
+            "mark_type": "wave"
+          }
+        ]
+      },
+      "overlay_svg": "assets/svg/overlay_southwest_tactics.svg"
+    },
+    {
+      "id": "P28",
+      "chapter_id": "ch07",
+      "chapter_name": "西南算盘",
+      "index_in_chapter": 1,
+      "start": 369.92,
+      "end": 381.67,
+      "duration": 11.75,
+      "line_range": [
+        78,
+        79
+      ],
+      "lines_text": [
+        "西南紧挨广东的，是绰号南天王的粤军，陈济棠的部队。",
+        "陈济棠心里清楚：红军如果被彻底消灭，中央军接着进广东，下一个就是他。"
+      ],
+      "type": "photo",
+      "asset": "assets/existing/photo-chenjitang.jpg",
+      "thumb_label": "南天王",
+      "plate_copy": {
+        "kicker": "西南算盘 · 粤系军阀",
+        "strong": "“南天王”陈济棠",
+        "body": "西南紧挨广东的是粤军陈济棠。他心里门儿清：红军若被彻底消灭，中央军借道入粤，下一个被收拾的就是他。",
+        "src": "历史档案照：陈济棠（公有领域，Wikimedia Commons File:Chen Jitang.jpg）。",
+        "fig_badge": "史料肖像 · 陈济棠"
+      },
+      "motion": {
+        "from_scale": 1.05,
+        "to_scale": 1.0,
+        "from_x": -0.012,
+        "to_x": 0.012
+      },
+      "journal": {
+        "kicker": "西南算盘 · P28",
+        "title": "陈济棠的心病",
+        "lines": [
+          {
+            "id": "p28_j1",
+            "at_sec": 369.92,
+            "mark_at_sec": 370.52,
+            "line_index": 78,
+            "before": "西南紧挨广东的是",
+            "mark": "南天王陈济棠",
+            "after": "。",
+            "mark_type": "circle"
+          },
+          {
+            "id": "p28_j2",
+            "at_sec": 375.06,
+            "mark_at_sec": 375.66,
+            "line_index": 79,
+            "before": "红军若被消灭，中央军进广东，",
+            "mark": "下一个就是他",
+            "after": "。",
+            "mark_type": "hl"
+          }
+        ]
+      },
+      "fallback_asset": "assets/existing/photo-chenjitang-fallback.svg"
+    },
+    {
+      "id": "P29",
+      "chapter_id": "ch07",
+      "chapter_name": "西南算盘",
+      "index_in_chapter": 2,
+      "start": 381.95,
+      "end": 391.37,
+      "duration": 9.42,
+      "line_range": [
+        80,
+        81
+      ],
+      "lines_text": [
+        "所以他对剿共嘴上喊得凶，脚下慢慢挪。",
+        "只要红军不打广东老巢，他巴不得红军过境，把中央军一起引走。"
+      ],
+      "type": "svg",
+      "asset": "assets/svg/svg_10_chen_dilemma.svg",
+      "thumb_label": "三角算盘",
+      "plate_copy": {
+        "kicker": "西南算盘 · 借力打力",
+        "strong": "嘴上喊凶脚下慢挪",
+        "body": "陈济棠对剿共嘴上喊得凶、脚下慢慢挪。只要红军不打广东老巢，他巴不得红军赶紧过境，把中央军一起引走。",
+        "src": "矢量博弈图 · 蒋介石/陈济棠/红军三角算盘",
+        "fig_badge": "矢量图解 · 三角博弈"
+      },
+      "motion": {
+        "from_scale": 1.0,
+        "to_scale": 1.0,
+        "from_x": 0.0,
+        "to_x": 0.0
+      },
+      "journal": {
+        "kicker": "西南算盘 · P29",
+        "title": "礼送出境",
+        "lines": [
+          {
+            "id": "p29_j1",
+            "at_sec": 381.95,
+            "mark_at_sec": 382.55,
+            "line_index": 80,
+            "before": "他对剿共：",
+            "mark": "嘴上喊得凶，脚下慢慢挪",
+            "after": "。",
+            "mark_type": "wave"
+          },
+          {
+            "id": "p29_j2",
+            "at_sec": 385.73,
+            "mark_at_sec": 386.33,
+            "line_index": 81,
+            "before": "巴不得红军过境，把",
+            "mark": "中央军一起引走",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P30",
+      "chapter_id": "ch08",
+      "chapter_name": "罗塘密约",
+      "index_in_chapter": 0,
+      "start": 391.65,
+      "end": 407.97,
+      "duration": 16.32,
+      "line_range": [
+        82,
+        84
+      ],
+      "lines_text": [
+        "更巧的是，陈济棠居然先派人秘密送信到苏区，试探停战。",
+        "周恩来立刻派何长工和潘汉年去谈。",
+        "1934年10月6日到9日，长征出发前一周，谈判在寻乌、会昌交界的罗塘村展开。"
+      ],
+      "type": "art",
+      "asset": "assets/art/art_16_secret_letter_luotang.jpg",
+      "thumb_label": "密信赴约",
+      "plate_copy": {
+        "kicker": "罗塘密约 · 1934.10.6–9",
+        "strong": "何长工与潘汉年",
+        "body": "更巧的是陈济棠先派人秘密送信试探停战。周恩来立刻派何长工、潘汉年赴寻乌、会昌交界的罗塘村秘密谈判。",
+        "src": "史实核验：1934年10月6–9日寻乌县罗塘村（寻乌与会昌筠门岭交界）。",
+        "fig_badge": "水墨复原 · 密信启程"
+      },
+      "motion": {
+        "from_scale": 1.06,
+        "to_scale": 1.0,
+        "from_x": 0.015,
+        "to_x": -0.012
+      },
+      "journal": {
+        "kicker": "罗塘密约 · P30",
+        "title": "天赐统战良机",
+        "lines": [
+          {
+            "id": "p30_j1",
+            "at_sec": 391.65,
+            "mark_at_sec": 392.25,
+            "line_index": 82,
+            "before": "陈济棠居然先派人",
+            "mark": "秘密送信试探停战",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p30_j2",
+            "at_sec": 396.99,
+            "mark_at_sec": 397.59,
+            "line_index": 83,
+            "before": "周恩来立刻派",
+            "mark": "何长工、潘汉年",
+            "after": "全权赴谈。",
+            "mark_type": "circle"
+          },
+          {
+            "id": "p30_j3",
+            "at_sec": 400.38,
+            "mark_at_sec": 400.98,
+            "line_index": 84,
+            "before": "出发前一周（10.6–9），在",
+            "mark": "罗塘村",
+            "after": "展开。",
+            "mark_type": "dunder"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P31",
+      "chapter_id": "ch08",
+      "chapter_name": "罗塘密约",
+      "index_in_chapter": 1,
+      "start": 408.25,
+      "end": 418.06,
+      "duration": 9.81,
+      "line_range": [
+        85,
+        86
+      ],
+      "lines_text": [
+        "两人换了便装，坐着对方派来的花轿，进了一栋两层小楼。",
+        "楼上是红军代表，楼下是粤军将领，谈了三天三夜。"
+      ],
+      "type": "art",
+      "asset": "assets/art/art_17_sedan_house_talk.jpg",
+      "thumb_label": "小楼密谈",
+      "plate_copy": {
+        "kicker": "罗塘密约 · 谍战三天",
+        "strong": "便装花轿进二层楼",
+        "body": "两人脱掉军装换便装，坐着粤军派来的花轿进了一栋两层小楼。楼上是红军代表，楼下是粤军将领，关门谈了三天三夜。",
+        "src": "宣纸水墨讲解画 · 罗塘二层木楼煤油灯密谈",
+        "fig_badge": "水墨复原 · 三天三夜"
+      },
+      "motion": {
+        "from_scale": 1.01,
+        "to_scale": 1.07,
+        "from_x": 0.0,
+        "to_x": -0.018
+      },
+      "journal": {
+        "kicker": "罗塘密约 · P31",
+        "title": "楼上楼下密谈",
+        "lines": [
+          {
+            "id": "p31_j1",
+            "at_sec": 408.25,
+            "mark_at_sec": 408.85,
+            "line_index": 85,
+            "before": "换便装坐对方花轿，进了一栋",
+            "mark": "两层小楼",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p31_j2",
+            "at_sec": 413.59,
+            "mark_at_sec": 414.19,
+            "line_index": 86,
+            "before": "楼上红军、楼下粤军，关门谈了",
+            "mark": "三天三夜",
+            "after": "。",
+            "mark_type": "circle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P32",
+      "chapter_id": "ch08",
+      "chapter_name": "罗塘密约",
+      "index_in_chapter": 2,
+      "start": 418.34,
+      "end": 430.3,
+      "duration": 11.96,
+      "line_range": [
+        87,
+        90
+      ],
+      "lines_text": [
+        "最后达成罗塘五项协议：就地停战。",
+        "互通情报。",
+        "解除封锁，互相通商。",
+        "必要时红军可在粤军防区设后方医院。"
+      ],
+      "type": "svg",
+      "asset": "assets/svg/svg_11_luotang_five.svg",
+      "thumb_label": "五项协议",
+      "plate_copy": {
+        "kicker": "罗塘密约 · 协议内容",
+        "strong": "罗塘五项协议",
+        "body": "双方达成罗塘五项协议：就地停战、有线电互通情报、解除封锁互相通商、必要时红军可在粤军防区设后方医院。",
+        "src": "矢量公文 · 罗塘五项协议核验条文",
+        "fig_badge": "矢量档案 · 五项协议"
+      },
+      "motion": {
+        "from_scale": 1.0,
+        "to_scale": 1.0,
+        "from_x": 0.0,
+        "to_x": 0.0
+      },
+      "journal": {
+        "kicker": "罗塘密约 · P32",
+        "title": "谈妥的五大条件",
+        "lines": [
+          {
+            "id": "p32_j1",
+            "at_sec": 418.34,
+            "mark_at_sec": 418.94,
+            "line_index": 87,
+            "before": "① ",
+            "mark": "就地停战",
+            "after": "，取消敌对局面；",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p32_j2",
+            "at_sec": 421.73,
+            "mark_at_sec": 422.32,
+            "line_index": 88,
+            "before": "② 有线电",
+            "mark": "互通情报",
+            "after": "；",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p32_j3",
+            "at_sec": 424.36,
+            "mark_at_sec": 424.95,
+            "line_index": 89,
+            "before": "③ ",
+            "mark": "解除封锁，互相通商",
+            "after": "；",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p32_j4",
+            "at_sec": 426.99,
+            "mark_at_sec": 427.59,
+            "line_index": 90,
+            "before": "④ 必要时可在粤区设",
+            "mark": "后方医院",
+            "after": "。",
+            "mark_type": "circle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P33",
+      "chapter_id": "ch08",
+      "chapter_name": "罗塘密约",
+      "index_in_chapter": 3,
+      "start": 430.58,
+      "end": 436.42,
+      "duration": 5.84,
+      "line_range": [
+        91,
+        91
+      ],
+      "lines_text": [
+        "最核心的一条：红军过境前先打招呼，粤军主动后撤四十华里让路。"
+      ],
+      "type": "svg",
+      "asset": "assets/svg/svg_12_forty_li.svg",
+      "thumb_label": "四十华里",
+      "plate_copy": {
+        "kicker": "罗塘密约 · 核心条款",
+        "strong": "后撤四十华里让路",
+        "body": "五项协议里最硬的一条：红军过境前先打招呼，粤军主动后撤四十华里让出通道。",
+        "src": "矢量标尺 · 第五条核心借道协议",
+        "fig_badge": "矢量图解 · 四十华里"
+      },
+      "motion": {
+        "from_scale": 1.0,
+        "to_scale": 1.0,
+        "from_x": 0.0,
+        "to_x": 0.0
+      },
+      "journal": {
+        "kicker": "罗塘密约 · P33",
+        "title": "最核心的一条",
+        "lines": [
+          {
+            "id": "p33_j1",
+            "at_sec": 430.58,
+            "mark_at_sec": 431.18,
+            "line_index": 91,
+            "before": "红军过境前打招呼，粤军主动后撤",
+            "mark": "四十华里让路",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P34",
+      "chapter_id": "ch08",
+      "chapter_name": "罗塘密约",
+      "index_in_chapter": 4,
+      "start": 436.7,
+      "end": 450.38,
+      "duration": 13.68,
+      "line_range": [
+        92,
+        95
+      ],
+      "lines_text": [
+        "为什么偏偏在于都集结，往西南走？",
+        "于都在瑞金西边，正对着这个出口。",
+        "跨过于都河，迎面就是陈济棠的防区。",
+        "枪还没响，西南角已经拧开一道门缝。"
+      ],
+      "type": "art_overlay",
+      "asset": "assets/art/art_15_southwest_chess_map.jpg",
+      "thumb_label": "拧开门缝",
+      "plate_copy": {
+        "kicker": "罗塘密约 · 答案揭晓",
+        "strong": "西南角拧开门缝",
+        "body": "现在彻底懂了：于都在瑞金西边正对西南出口，跨过于都河迎面就是陈济棠防区。枪还没响，西南角已经拧开一道门缝。",
+        "src": "水墨山川底图 + 矢量突围路线叠层",
+        "fig_badge": "水墨态势 · 拧开门缝"
+      },
+      "motion": {
+        "from_scale": 1.06,
+        "to_scale": 1.0,
+        "from_x": 0.015,
+        "to_x": -0.012
+      },
+      "journal": {
+        "kicker": "罗塘密约 · P34",
+        "title": "第一个谜底揭晓",
+        "lines": [
+          {
+            "id": "p34_j1",
+            "at_sec": 440.09,
+            "mark_at_sec": 440.69,
+            "line_index": 93,
+            "before": "于都在瑞金西边，",
+            "mark": "正对着西南出口",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p34_j2",
+            "at_sec": 443.48,
+            "mark_at_sec": 444.08,
+            "line_index": 94,
+            "before": "跨过于都河，迎面就是",
+            "mark": "陈济棠防区",
+            "after": "。",
+            "mark_type": "circle"
+          },
+          {
+            "id": "p34_j3",
+            "at_sec": 447.07,
+            "mark_at_sec": 447.67,
+            "line_index": 95,
+            "before": "枪还没响，西南角已",
+            "mark": "拧开一道门缝",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ]
+      },
+      "overlay_svg": "assets/svg/overlay_southwest_tactics.svg"
+    },
+    {
+      "id": "P35",
+      "chapter_id": "ch09",
+      "chapter_name": "于都第一渡",
+      "index_in_chapter": 0,
+      "start": 450.66,
+      "end": 469.02,
+      "duration": 18.36,
+      "line_range": [
+        96,
+        99
+      ],
+      "lines_text": [
+        "方向定了，密约签了，第一道天堑是于都河。",
+        "当时连一座桥都没有。",
+        "秋季枯水，河面仍宽四百到六百米，最深处约二十米。",
+        "八万六千人，加上骡马和那堆机器，怎么在几天里过河，还不被侦察机发现？"
+      ],
+      "type": "photo",
+      "asset": "assets/existing/photo-yudu-ferry.jpg",
+      "thumb_label": "天堑大河",
+      "plate_copy": {
+        "kicker": "于都第一渡 · 物理天堑",
+        "strong": "宽六百米，无桥",
+        "body": "方向和密约都定了，第一道天堑就是于都河。当时连一座桥都没有，枯水期仍宽四百到六百米、最深约二十米，头顶还有侦察机。",
+        "src": "实拍：于都东门长征第一渡口（2014）。张柱刚摄，CC BY-SA 3.0，Wikimedia Commons。",
+        "fig_badge": "实拍 · 维基共享资源"
+      },
+      "motion": {
+        "from_scale": 1.01,
+        "to_scale": 1.07,
+        "from_x": 0.0,
+        "to_x": -0.018
+      },
+      "journal": {
+        "kicker": "于都第一渡 · P35",
+        "title": "无桥天堑于都河",
+        "lines": [
+          {
+            "id": "p35_j1",
+            "at_sec": 454.83,
+            "mark_at_sec": 455.42,
+            "line_index": 97,
+            "before": "横亘眼前的于都河，当时",
+            "mark": "连一座桥都没有",
+            "after": "。",
+            "mark_type": "wave"
+          },
+          {
+            "id": "p35_j2",
+            "at_sec": 457.46,
+            "mark_at_sec": 458.06,
+            "line_index": 98,
+            "before": "河面宽",
+            "mark": "400–600米",
+            "after": "，最深约20米。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p35_j3",
+            "at_sec": 462.41,
+            "mark_at_sec": 463.01,
+            "line_index": 99,
+            "before": "八万六千人加机器怎么过河，还",
+            "mark": "不被侦察机发现",
+            "after": "？",
+            "mark_type": "circle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P36",
+      "chapter_id": "ch09",
+      "chapter_name": "于都第一渡",
+      "index_in_chapter": 1,
+      "start": 469.3,
+      "end": 489.91,
+      "duration": 20.61,
+      "line_range": [
+        100,
+        104
+      ],
+      "lines_text": [
+        "答案是人民。",
+        "于都全县三十万老百姓，十几天里没有走漏风声。",
+        "从10月17日开始，东门、潭头圩、孟口等渡口计划架五座浮桥。",
+        "全县凑出八百多条船。",
+        "木板不够，老乡拆了门板、床板，连寿材也抬了出来。"
+      ],
+      "type": "art",
+      "asset": "assets/art/art_18_door_planks_bridge.jpg",
+      "thumb_label": "门板架桥",
+      "plate_copy": {
+        "kicker": "于都第一渡 · 人民托举",
+        "strong": "三十万人 · 八百船",
+        "body": "答案是人民。于都三十万百姓十几天滴水不漏；凑出八百多条船，拆下门板、床板甚至老人备好的寿材，在东门等渡口架起五座浮桥。",
+        "src": "宣纸水墨讲解画 · 百姓扛门板与工兵涉水搭桥",
+        "fig_badge": "水墨复原 · 门板浮桥"
+      },
+      "motion": {
+        "from_scale": 1.05,
+        "to_scale": 1.0,
+        "from_x": -0.012,
+        "to_x": 0.012
+      },
+      "journal": {
+        "kicker": "于都第一渡 · P36",
+        "title": "答案是人民",
+        "lines": [
+          {
+            "id": "p36_j1",
+            "at_sec": 471.93,
+            "mark_at_sec": 472.53,
+            "line_index": 101,
+            "before": "于都全县",
+            "mark": "三十万老百姓",
+            "after": "十几天没走漏风声。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p36_j2",
+            "at_sec": 482.61,
+            "mark_at_sec": 483.2,
+            "line_index": 103,
+            "before": "全县凑出",
+            "mark": "八百多条船",
+            "after": "，架五座浮桥。",
+            "mark_type": "circle"
+          },
+          {
+            "id": "p36_j3",
+            "at_sec": 485.24,
+            "mark_at_sec": 485.84,
+            "line_index": 104,
+            "before": "拆了门板、床板，连",
+            "mark": "寿材",
+            "after": "也抬了出来。",
+            "mark_type": "dunder"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P37",
+      "chapter_id": "ch09",
+      "chapter_name": "于都第一渡",
+      "index_in_chapter": 2,
+      "start": 490.19,
+      "end": 499.54,
+      "duration": 9.35,
+      "line_range": [
+        105,
+        107
+      ],
+      "lines_text": [
+        "更绝的是昼拆夜搭。",
+        "敌机返航后才下河搭桥。",
+        "夜幕里，船头一盏盏马灯，江面亮起一条火龙。"
+      ],
+      "type": "art",
+      "asset": "assets/art/art_19_lantern_dragon.jpg",
+      "thumb_label": "马灯火龙",
+      "plate_copy": {
+        "kicker": "于都第一渡 · 夜间抢渡",
+        "strong": "江面亮起一条火龙",
+        "body": "更绝的是昼拆夜搭。敌机返航后工兵渔民才下河搭桥；夜幕里船头一盏盏防风马灯亮起，江面蜿蜒成一条金色火龙。",
+        "src": "宣纸水墨讲解画 · 1934年10月夜渡于都河火龙",
+        "fig_badge": "水墨复原 · 马灯火龙"
+      },
+      "motion": {
+        "from_scale": 1.0,
+        "to_scale": 1.06,
+        "from_x": -0.015,
+        "to_x": 0.015
+      },
+      "journal": {
+        "kicker": "于都第一渡 · P37",
+        "title": "昼拆夜搭（夜）",
+        "lines": [
+          {
+            "id": "p37_j1",
+            "at_sec": 490.19,
+            "mark_at_sec": 490.78,
+            "line_index": 105,
+            "before": "更绝的战术：",
+            "mark": "昼拆夜搭",
+            "after": "。",
+            "mark_type": "circle"
+          },
+          {
+            "id": "p37_j2",
+            "at_sec": 492.82,
+            "mark_at_sec": 493.41,
+            "line_index": 106,
+            "before": "傍晚",
+            "mark": "敌机返航后",
+            "after": "才下河搭桥。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p37_j3",
+            "at_sec": 495.45,
+            "mark_at_sec": 496.05,
+            "line_index": 107,
+            "before": "船头一盏盏马灯，江面亮起",
+            "mark": "一条火龙",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P38",
+      "chapter_id": "ch09",
+      "chapter_name": "于都第一渡",
+      "index_in_chapter": 3,
+      "start": 499.82,
+      "end": 508.56,
+      "duration": 8.74,
+      "line_range": [
+        108,
+        110
+      ],
+      "lines_text": [
+        "天快亮就停。",
+        "浮桥拆掉，船和木板藏进芦苇。",
+        "白天飞过的飞机，只看见一条空河。"
+      ],
+      "type": "art",
+      "asset": "assets/art/art_20_empty_river_plane.jpg",
+      "thumb_label": "空河瞒天",
+      "plate_copy": {
+        "kicker": "于都第一渡 · 黎明隐蔽",
+        "strong": "敌机只看见一条空河",
+        "body": "天快亮立刻停渡。人们把浮桥拆解，将船和木板藏进岸边芦苇柳荫；白天飞过的敌侦察机，只看见一条风平浪静的空河。",
+        "src": "宣纸水墨讲解画 · 藏船入芦苇与高空侦察机",
+        "fig_badge": "水墨复原 · 藏船空河"
+      },
+      "motion": {
+        "from_scale": 1.06,
+        "to_scale": 1.0,
+        "from_x": 0.015,
+        "to_x": -0.012
+      },
+      "journal": {
+        "kicker": "于都第一渡 · P38",
+        "title": "昼拆夜搭（昼）",
+        "lines": [
+          {
+            "id": "p38_j1",
+            "at_sec": 499.82,
+            "mark_at_sec": 500.41,
+            "line_index": 108,
+            "before": "天快亮就停，",
+            "mark": "浮桥全部拆掉",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p38_j2",
+            "at_sec": 502.45,
+            "mark_at_sec": 503.05,
+            "line_index": 109,
+            "before": "船和木板藏进",
+            "mark": "岸边芦苇",
+            "after": "。",
+            "mark_type": "circle"
+          },
+          {
+            "id": "p38_j3",
+            "at_sec": 505.45,
+            "mark_at_sec": 506.05,
+            "line_index": 110,
+            "before": "白天飞过的侦察机，只看见",
+            "mark": "一条空河",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P39",
+      "chapter_id": "ch09",
+      "chapter_name": "于都第一渡",
+      "index_in_chapter": 4,
+      "start": 508.84,
+      "end": 515.07,
+      "duration": 6.23,
+      "line_range": [
+        111,
+        111
+      ],
+      "lines_text": [
+        "10月17日到20日，四个昼夜，五座浮桥反复架设、拆除了十五次。"
+      ],
+      "type": "svg",
+      "asset": "assets/svg/svg_13_day_night_cycle.svg",
+      "thumb_label": "十五次",
+      "plate_copy": {
+        "kicker": "于都第一渡 · 10.17–20",
+        "strong": "四昼夜 · 十五次",
+        "body": "从10月17日到20日，整整四个昼夜，五座浮桥就这样在冰凉秋水中反复架设、拆除了十五次。",
+        "src": "矢量图解 · 昼拆夜搭24小时循环与核心数据",
+        "fig_badge": "矢量图解 · 十五次奇迹"
+      },
+      "motion": {
+        "from_scale": 1.0,
+        "to_scale": 1.0,
+        "from_x": 0.0,
+        "to_x": 0.0
+      },
+      "journal": {
+        "kicker": "于都第一渡 · P39",
+        "title": "四个昼夜的奇迹",
+        "lines": [
+          {
+            "id": "p39_j1",
+            "at_sec": 508.84,
+            "mark_at_sec": 509.44,
+            "line_index": 111,
+            "before": "10月17–20日四昼夜，五座浮桥反复拆搭",
+            "mark": "十五次",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P40",
+      "chapter_id": "ch10",
+      "chapter_name": "送别交棒",
+      "index_in_chapter": 0,
+      "start": 515.35,
+      "end": 531.67,
+      "duration": 16.32,
+      "line_range": [
+        112,
+        114
+      ],
+      "lines_text": [
+        "1934年10月18日傍晚，残阳如血。",
+        "大病初愈的毛泽东走出何家老屋，走向东门渡口，看战士们排着队走上浮桥。",
+        "周恩来等人踏上浮桥前，转过身，向岸边的百姓深深鞠了一躬。"
+      ],
+      "type": "art",
+      "asset": "assets/art/art_21_sunset_bow.jpg",
+      "thumb_label": "残阳鞠躬",
+      "plate_copy": {
+        "kicker": "送别交棒 · 1934.10.18",
+        "strong": "残阳如血，深深一躬",
+        "body": "10月18日傍晚残阳如血。大病初愈的毛泽东走出何屋来到东门渡口；周恩来等中央领导踏上浮桥前，转身向岸边百姓深深鞠了一躬。",
+        "src": "宣纸水墨讲解画 · 残阳浮桥口深深鞠躬",
+        "fig_badge": "水墨复原 · 深深一躬"
+      },
+      "motion": {
+        "from_scale": 1.05,
+        "to_scale": 1.0,
+        "from_x": -0.012,
+        "to_x": 0.012
+      },
+      "journal": {
+        "kicker": "送别交棒 · P40",
+        "title": "残阳如血的告别",
+        "lines": [
+          {
+            "id": "p40_j1",
+            "at_sec": 515.35,
+            "mark_at_sec": 515.95,
+            "line_index": 112,
+            "before": "1934年10月18日傍晚，",
+            "mark": "残阳如血",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p40_j2",
+            "at_sec": 519.33,
+            "mark_at_sec": 519.93,
+            "line_index": 113,
+            "before": "毛泽东走出何屋，看战士们",
+            "mark": "排着队走上浮桥",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p40_j3",
+            "at_sec": 526.22,
+            "mark_at_sec": 526.82,
+            "line_index": 114,
+            "before": "周恩来转身，向岸边百姓",
+            "mark": "深深鞠了一躬",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P41",
+      "chapter_id": "ch10",
+      "chapter_name": "送别交棒",
+      "index_in_chapter": 1,
+      "start": 531.95,
+      "end": 548.46,
+      "duration": 16.51,
+      "line_range": [
+        115,
+        117
+      ],
+      "lines_text": [
+        "岸上很多亲人以为这只是又一次出征，喊着打了胜仗早点回来。",
+        "他们不会想到，送行的人里有无数父母再也等不回儿子。",
+        "浮桥上八万六千名年轻人，最后活着走到陕北的，不到十分之一。"
+      ],
+      "type": "art",
+      "asset": "assets/art/art_22_mothers_waiting.jpg",
+      "thumb_label": "不到十分之一",
+      "plate_copy": {
+        "kicker": "送别交棒 · 无尽守望",
+        "strong": "活着走到陕北不到十分之一",
+        "body": "岸上亲人以为只是寻常出征，喊着打了胜仗早点回来。他们不会想到，无数父母再也等不回儿子；八万六千人里，活着走到陕北的不到十分之一。",
+        "src": "1953年烈士普查，无数于都家庭烈士证上只刻五个字：“北上无音讯”。",
+        "fig_badge": "水墨复原 · 父母遥望"
+      },
+      "motion": {
+        "from_scale": 1.0,
+        "to_scale": 1.06,
+        "from_x": -0.015,
+        "to_x": 0.015
+      },
+      "journal": {
+        "kicker": "送别交棒 · P41",
+        "title": "最沉重的数字",
+        "lines": [
+          {
+            "id": "p41_j1",
+            "at_sec": 531.95,
+            "mark_at_sec": 532.55,
+            "line_index": 115,
+            "before": "亲人喊着：",
+            "mark": "打了胜仗早点回来",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p41_j2",
+            "at_sec": 537.68,
+            "mark_at_sec": 538.28,
+            "line_index": 116,
+            "before": "无数父母从此",
+            "mark": "再也等不回儿子",
+            "after": "。",
+            "mark_type": "wave"
+          },
+          {
+            "id": "p41_j3",
+            "at_sec": 542.82,
+            "mark_at_sec": 543.42,
+            "line_index": 117,
+            "before": "八万六千人里，活着走到陕北",
+            "mark": "不到十分之一",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P42",
+      "chapter_id": "ch10",
+      "chapter_name": "送别交棒",
+      "index_in_chapter": 2,
+      "start": 548.74,
+      "end": 558.17,
+      "duration": 9.43,
+      "line_range": [
+        118,
+        119
+      ],
+      "lines_text": [
+        "1934年10月21日拂晓前，最后一批殿后部队踏上南岸。",
+        "主力全部渡过于都河，消失在赣南群山里。"
+      ],
+      "type": "art",
+      "asset": "assets/art/art_23_dawn_mountains.jpg",
+      "thumb_label": "拂晓入山",
+      "plate_copy": {
+        "kicker": "送别交棒 · 1934.10.21",
+        "strong": "消失在赣南群山",
+        "body": "1934年10月21日拂晓前，最后一批殿后部队踏上南岸，中央红军主力全部渡过于都河，消失在赣南茫茫群山里。",
+        "src": "宣纸水墨讲解画 · 拂晓翻越赣南山脊",
+        "fig_badge": "水墨复原 · 拂晓入群山"
+      },
+      "motion": {
+        "from_scale": 1.06,
+        "to_scale": 1.0,
+        "from_x": 0.015,
+        "to_x": -0.012
+      },
+      "journal": {
+        "kicker": "送别交棒 · P42",
+        "title": "踏入未知暗夜",
+        "lines": [
+          {
+            "id": "p42_j1",
+            "at_sec": 548.74,
+            "mark_at_sec": 549.34,
+            "line_index": 118,
+            "before": "1934年10月21日拂晓前，",
+            "mark": "最后一批殿后部队",
+            "after": "踏上南岸。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p42_j2",
+            "at_sec": 554.47,
+            "mark_at_sec": 555.07,
+            "line_index": 119,
+            "before": "主力全部过河，消失在",
+            "mark": "赣南群山里",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P43",
+      "chapter_id": "ch10",
+      "chapter_name": "送别交棒",
+      "index_in_chapter": 3,
+      "start": 558.45,
+      "end": 571.48,
+      "duration": 13.03,
+      "line_range": [
+        120,
+        122
+      ],
+      "lines_text": [
+        "这一站没有豪言壮语。",
+        "一边是大搬家埋下的隐患，一边是罗塘谈判打开的那道缝。",
+        "一边是生离死别，一边是三十万百姓用门板托起的第一渡。"
+      ],
+      "type": "svg",
+      "asset": "assets/svg/svg_14_four_contrasts.svg",
+      "thumb_label": "复杂底色",
+      "plate_copy": {
+        "kicker": "送别交棒 · 第一站回望",
+        "strong": "四组真实底色",
+        "body": "这一站没有豪言壮语：一边是大搬家隐患与罗塘门缝，一边是生离死别与三十万百姓用门板托起的第一渡。",
+        "src": "矢量总结 · 长征第一站四组历史对照",
+        "fig_badge": "矢量总结 · 真实底色"
+      },
+      "motion": {
+        "from_scale": 1.0,
+        "to_scale": 1.0,
+        "from_x": 0.0,
+        "to_x": 0.0
+      },
+      "journal": {
+        "kicker": "送别交棒 · P43",
+        "title": "没有豪言壮语",
+        "lines": [
+          {
+            "id": "p43_j1",
+            "at_sec": 561.08,
+            "mark_at_sec": 561.68,
+            "line_index": 121,
+            "before": "一边是",
+            "mark": "大搬家埋下的隐患",
+            "after": " vs 罗塘打开的门缝。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p43_j2",
+            "at_sec": 566.42,
+            "mark_at_sec": 567.02,
+            "line_index": 122,
+            "before": "一边是生离死别 vs ",
+            "mark": "三十万百姓用门板托起的第一渡",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P44",
+      "chapter_id": "ch10",
+      "chapter_name": "送别交棒",
+      "index_in_chapter": 4,
+      "start": 571.76,
+      "end": 578.96,
+      "duration": 7.2,
+      "line_range": [
+        123,
+        123
+      ],
+      "lines_text": [
+        "如今当年架桥的河段上，有了五座桥：红军桥、集结桥、渡江桥、长征桥、胜利桥。"
+      ],
+      "type": "photo",
+      "asset": "assets/existing/photo-yudu-monument.jpg",
+      "thumb_label": "现代五桥",
+      "plate_copy": {
+        "kicker": "送别交棒 · 今昔对照",
+        "strong": "五座跨江大桥",
+        "body": "如今当年架设浮桥的于都河段，已建起五座现代化大桥：红军桥、集结桥、渡江桥、长征桥、胜利桥。",
+        "src": "实拍：于都中央红军长征出发地纪念园。张柱刚摄，CC BY-SA 3.0，Wikimedia Commons。",
+        "fig_badge": "实拍 · 于都纪念园"
+      },
+      "motion": {
+        "from_scale": 1.05,
+        "to_scale": 1.0,
+        "from_x": -0.012,
+        "to_x": 0.012
+      },
+      "journal": {
+        "kicker": "送别交棒 · P44",
+        "title": "一段连起来的历史",
+        "lines": [
+          {
+            "id": "p44_j1",
+            "at_sec": 571.76,
+            "mark_at_sec": 572.36,
+            "line_index": 123,
+            "before": "红军桥、集结桥、渡江桥、",
+            "mark": "长征桥、胜利桥",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P45",
+      "chapter_id": "ch10",
+      "chapter_name": "送别交棒",
+      "index_in_chapter": 5,
+      "start": 579.24,
+      "end": 598.48,
+      "duration": 19.24,
+      "line_range": [
+        124,
+        128
+      ],
+      "lines_text": [
+        "红军迈出了第一步。",
+        "陈济棠真的说话算话了吗？",
+        "蒋介石又是怎么突然醒过来，调动大军追上来的？",
+        "下一站，顺着地图向西，穿过赣南粤北，",
+        "直奔几乎让红军全军覆没的鬼门关：突破四道封锁线，血战湘江。"
+      ],
+      "type": "art",
+      "asset": "assets/existing/scene1-xiangjiang.png",
+      "thumb_label": "下集湘江",
+      "plate_copy": {
+        "kicker": "送别交棒 · 下集预告",
+        "strong": "下一站：血战湘江",
+        "body": "红军迈出了第一步。陈济棠真的说话算话吗？蒋介石怎么醒过来疯狂追杀？下一站直奔鬼门关：突破四道封锁线，血战湘江。",
+        "src": "复用宣纸水墨图 · 交棒第二站血战湘江",
+        "fig_badge": "下集预告 · 血战湘江"
+      },
+      "motion": {
+        "from_scale": 1.0,
+        "to_scale": 1.06,
+        "from_x": -0.015,
+        "to_x": 0.015
+      },
+      "journal": {
+        "kicker": "送别交棒 · P45",
+        "title": "生死鬼门关",
+        "lines": [
+          {
+            "id": "p45_j1",
+            "at_sec": 581.87,
+            "mark_at_sec": 582.46,
+            "line_index": 125,
+            "before": "悬念一：",
+            "mark": "陈济棠真的说话算话了吗？",
+            "after": "",
+            "mark_type": "circle"
+          },
+          {
+            "id": "p45_j2",
+            "at_sec": 584.5,
+            "mark_at_sec": 585.1,
+            "line_index": 126,
+            "before": "悬念二：蒋介石怎么",
+            "mark": "突然醒过来大军追杀",
+            "after": "？",
+            "mark_type": "wave"
+          },
+          {
+            "id": "p45_j3",
+            "at_sec": 592.84,
+            "mark_at_sec": 593.44,
+            "line_index": 128,
+            "before": "下一站：",
+            "mark": "突破四道封锁线，血战湘江",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ]
+      }
+    }
+  ],
+  "rj_lines": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 2.72,
+      "text": "你有没有盯过长征路线图发呆？",
+      "chapter_id": "ch00_hookmap",
+      "plate_id": "HOOKMAP"
+    },
+    {
+      "index": 2,
+      "start": 3.0,
+      "end": 7.28,
+      "text": "从江西瑞金到陕北延安，直线距离不到两千公里。",
+      "chapter_id": "ch00_hookmap",
+      "plate_id": "HOOKMAP"
+    },
+    {
+      "index": 3,
+      "start": 7.56,
+      "end": 12.03,
+      "text": "如果是一次正常的战略转移，一路向北不就行了吗？",
+      "chapter_id": "ch00_hookmap",
+      "plate_id": "HOOKMAP"
+    },
+    {
+      "index": 4,
+      "start": 12.31,
+      "end": 19.31,
+      "text": "可红军偏偏往西南绕了一个几乎横跨半个中国的大问号，硬生生走了两万五千里。",
+      "chapter_id": "ch00_hookmap",
+      "plate_id": "HOOKMAP"
+    },
+    {
+      "index": 5,
+      "start": 19.59,
+      "end": 24.26,
+      "text": "今天咱们把地图摊开，聊点课本里没细讲的幕后真相。",
+      "chapter_id": "ch00_hookmap",
+      "plate_id": "HOOKMAP"
+    },
+    {
+      "index": 6,
+      "start": 24.54,
+      "end": 29.79,
+      "text": "其实在1934年出发的那一天，根本没人知道终点是陕北。",
+      "chapter_id": "ch00_hookmap",
+      "plate_id": "HOOKMAP"
+    },
+    {
+      "index": 7,
+      "start": 30.07,
+      "end": 35.13,
+      "text": "不信的话，你把时钟拨回1934年10月18日的傍晚，",
+      "chapter_id": "ch01",
+      "plate_id": "P01"
+    },
+    {
+      "index": 8,
+      "start": 35.41,
+      "end": 39.5,
+      "text": "站到江西赣南一座名叫于都的小县城东门渡口。",
+      "chapter_id": "ch01",
+      "plate_id": "P01"
+    },
+    {
+      "index": 9,
+      "start": 39.78,
+      "end": 42.5,
+      "text": "你会看到一幅极度反常的画面。",
+      "chapter_id": "ch01",
+      "plate_id": "P01"
+    },
+    {
+      "index": 10,
+      "start": 42.78,
+      "end": 47.25,
+      "text": "天色刚一擦黑，原本寂静的乡间小路突然活了过来。",
+      "chapter_id": "ch01",
+      "plate_id": "P02"
+    },
+    {
+      "index": 11,
+      "start": 47.53,
+      "end": 54.73,
+      "text": "没有军号，没有口号，甚至听不见高声说话，只有无数双草鞋踩在泥土上的沙沙声。",
+      "chapter_id": "ch01",
+      "plate_id": "P02"
+    },
+    {
+      "index": 12,
+      "start": 55.01,
+      "end": 59.1,
+      "text": "八万六千多人的庞大队伍，正在夜色的掩护下，",
+      "chapter_id": "ch01",
+      "plate_id": "P03"
+    },
+    {
+      "index": 13,
+      "start": 59.38,
+      "end": 63.66,
+      "text": "像潮水一样涌向眼前这条宽达四五百米的于都河。",
+      "chapter_id": "ch01",
+      "plate_id": "P03"
+    },
+    {
+      "index": 14,
+      "start": 63.94,
+      "end": 66.29,
+      "text": "河岸边站满了送行的老乡。",
+      "chapter_id": "ch01",
+      "plate_id": "P04"
+    },
+    {
+      "index": 15,
+      "start": 66.57,
+      "end": 69.49,
+      "text": "有人往战士怀里塞刚煮熟的鸡蛋。",
+      "chapter_id": "ch01",
+      "plate_id": "P04"
+    },
+    {
+      "index": 16,
+      "start": 69.77,
+      "end": 74.83,
+      "text": "有人拉着红军的手问：同志，你们这次出去打多久才回来？",
+      "chapter_id": "ch01",
+      "plate_id": "P04"
+    },
+    {
+      "index": 17,
+      "start": 75.11,
+      "end": 77.83,
+      "text": "战士们自己也不知道怎么回答。",
+      "chapter_id": "ch01",
+      "plate_id": "P05"
+    },
+    {
+      "index": 18,
+      "start": 78.11,
+      "end": 85.11,
+      "text": "因为就在出发的这一刻，除了最顶层的寥寥几个人，几乎没人知道他们要去哪儿。",
+      "chapter_id": "ch01",
+      "plate_id": "P05"
+    },
+    {
+      "index": 19,
+      "start": 85.39,
+      "end": 92.2,
+      "text": "不是说中央红军从瑞金出发吗，怎么真正的长征第一渡却在几十公里外的于都？",
+      "chapter_id": "ch02",
+      "plate_id": "P06"
+    },
+    {
+      "index": 20,
+      "start": 92.48,
+      "end": 98.71,
+      "text": "既然是被敌军逼到绝境的生死突围，为什么红军要背着X光机、印钞机，",
+      "chapter_id": "ch02",
+      "plate_id": "P07"
+    },
+    {
+      "index": 21,
+      "start": 98.99,
+      "end": 101.52,
+      "text": "甚至几百斤重的石印机上路？",
+      "chapter_id": "ch02",
+      "plate_id": "P07"
+    },
+    {
+      "index": 22,
+      "start": 101.8,
+      "end": 107.64,
+      "text": "蒋介石号称调集了五十万大军把苏区围成铁桶，红军迈出第一步时，",
+      "chapter_id": "ch02",
+      "plate_id": "P08"
+    },
+    {
+      "index": 23,
+      "start": 107.92,
+      "end": 111.23,
+      "text": "敌人南面的防线怎么突然开了个口子？",
+      "chapter_id": "ch02",
+      "plate_id": "P08"
+    },
+    {
+      "index": 24,
+      "start": 111.51,
+      "end": 116.57,
+      "text": "把地图拉近，咱们一层一层剥开长征第一站背后那些细节。",
+      "chapter_id": "ch02",
+      "plate_id": "P08"
+    },
+    {
+      "index": 25,
+      "start": 116.85,
+      "end": 123.08,
+      "text": "要讲清楚为什么从于都走，得先看看当时的瑞金已经绝望到了什么程度。",
+      "chapter_id": "ch03",
+      "plate_id": "P09"
+    },
+    {
+      "index": 26,
+      "start": 123.36,
+      "end": 129.39,
+      "text": "1933年秋天，蒋介石发动了第五次围剿，直接投入了五十万兵力。",
+      "chapter_id": "ch03",
+      "plate_id": "P09"
+    },
+    {
+      "index": 27,
+      "start": 129.67,
+      "end": 134.53,
+      "text": "和前四次不一样，这一次他放弃了长驱直入、分进合击。",
+      "chapter_id": "ch03",
+      "plate_id": "P10"
+    },
+    {
+      "index": 28,
+      "start": 134.81,
+      "end": 141.23,
+      "text": "以前那样打，部队孤军深入，正好中了毛泽东诱敌深入、各个击破的圈套。",
+      "chapter_id": "ch03",
+      "plate_id": "P10"
+    },
+    {
+      "index": 29,
+      "start": 141.51,
+      "end": 145.6,
+      "text": "这一次，蒋介石改成了冷酷而机械的堡垒主义。",
+      "chapter_id": "ch03",
+      "plate_id": "P11"
+    },
+    {
+      "index": 30,
+      "start": 145.88,
+      "end": 148.23,
+      "text": "什么叫堡垒主义？",
+      "chapter_id": "ch03",
+      "plate_id": "P11"
+    },
+    {
+      "index": 31,
+      "start": 148.51,
+      "end": 150.86,
+      "text": "不跟你野战。",
+      "chapter_id": "ch03",
+      "plate_id": "P11"
+    },
+    {
+      "index": 32,
+      "start": 151.14,
+      "end": 156.59,
+      "text": "部队往前推五里，就修一排碉堡、通一条公路、拉一道铁丝网。",
+      "chapter_id": "ch03",
+      "plate_id": "P11"
+    },
+    {
+      "index": 33,
+      "start": 156.87,
+      "end": 159.22,
+      "text": "修稳了，再往前推五里。",
+      "chapter_id": "ch03",
+      "plate_id": "P12"
+    },
+    {
+      "index": 34,
+      "start": 159.5,
+      "end": 165.53,
+      "text": "哪怕红军再能打，面对密密麻麻的钢筋水泥和优势炮火，也无从下口。",
+      "chapter_id": "ch03",
+      "plate_id": "P12"
+    },
+    {
+      "index": 35,
+      "start": 165.81,
+      "end": 170.09,
+      "text": "偏偏在这个节骨眼上，红军内部的指挥权换人了。",
+      "chapter_id": "ch04",
+      "plate_id": "P13"
+    },
+    {
+      "index": 36,
+      "start": 170.37,
+      "end": 177.57,
+      "text": "真正拍板的是三人团：博古总负责，共产国际顾问李德拍板军事，周恩来负责执行。",
+      "chapter_id": "ch04",
+      "plate_id": "P13"
+    },
+    {
+      "index": 37,
+      "start": 177.85,
+      "end": 183.1,
+      "text": "打赢过前三次反围剿的毛泽东，已经被排挤出军事指挥核心。",
+      "chapter_id": "ch04",
+      "plate_id": "P13"
+    },
+    {
+      "index": 38,
+      "start": 183.38,
+      "end": 187.85,
+      "text": "李德把欧洲平原上的阵地战，搬到了江西的丘陵里。",
+      "chapter_id": "ch04",
+      "plate_id": "P14"
+    },
+    {
+      "index": 39,
+      "start": 188.13,
+      "end": 192.99,
+      "text": "御敌于国门之外，不打烂坛坛罐罐，跟国民党军硬碰硬。",
+      "chapter_id": "ch04",
+      "plate_id": "P14"
+    },
+    {
+      "index": 40,
+      "start": 193.27,
+      "end": 195.62,
+      "text": "结果是一场灾难。",
+      "chapter_id": "ch04",
+      "plate_id": "P14"
+    },
+    {
+      "index": 41,
+      "start": 195.9,
+      "end": 202.13,
+      "text": "1934年4月的广昌保卫战，红军在敌机和重炮下死守，北大门洞开。",
+      "chapter_id": "ch04",
+      "plate_id": "P15"
+    },
+    {
+      "index": 42,
+      "start": 202.41,
+      "end": 206.88,
+      "text": "9月的松毛岭血战，福建方向的东大门也守不住了。",
+      "chapter_id": "ch04",
+      "plate_id": "P15"
+    },
+    {
+      "index": 43,
+      "start": 207.16,
+      "end": 212.02,
+      "text": "到了1934年秋天，曾经横跨赣南、闽西的中央苏区，",
+      "chapter_id": "ch04",
+      "plate_id": "P16"
+    },
+    {
+      "index": 44,
+      "start": 212.3,
+      "end": 216.0,
+      "text": "被挤得只剩下瑞金、于都、兴国几座县城。",
+      "chapter_id": "ch04",
+      "plate_id": "P16"
+    },
+    {
+      "index": 45,
+      "start": 216.28,
+      "end": 220.17,
+      "text": "苏区里没有了盐，伤口消毒的盐水都凑不齐。",
+      "chapter_id": "ch04",
+      "plate_id": "P17"
+    },
+    {
+      "index": 46,
+      "start": 220.45,
+      "end": 224.73,
+      "text": "粮食见了底，十六七岁的半大孩子已经上了战场。",
+      "chapter_id": "ch04",
+      "plate_id": "P17"
+    },
+    {
+      "index": 47,
+      "start": 225.01,
+      "end": 227.36,
+      "text": "留下来，只有死路一条。",
+      "chapter_id": "ch04",
+      "plate_id": "P17"
+    },
+    {
+      "index": 48,
+      "start": 227.64,
+      "end": 233.48,
+      "text": "1934年10月初，三人团终于决定：放弃中央苏区，主力突围。",
+      "chapter_id": "ch04",
+      "plate_id": "P17"
+    },
+    {
+      "index": 49,
+      "start": 233.76,
+      "end": 237.65,
+      "text": "决定突围之后，先是一份走与留的生死名单。",
+      "chapter_id": "ch05",
+      "plate_id": "P18"
+    },
+    {
+      "index": 50,
+      "start": 237.93,
+      "end": 240.28,
+      "text": "突围计划是绝密。",
+      "chapter_id": "ch05",
+      "plate_id": "P18"
+    },
+    {
+      "index": 51,
+      "start": 240.56,
+      "end": 248.34,
+      "text": "连林彪、彭德怀，最初也只接到准备长途行军、打大仗的命令，不知道是要彻底告别苏区。",
+      "chapter_id": "ch05",
+      "plate_id": "P18"
+    },
+    {
+      "index": 52,
+      "start": 248.62,
+      "end": 250.97,
+      "text": "总得有人留下来拖住敌人。",
+      "chapter_id": "ch05",
+      "plate_id": "P19"
+    },
+    {
+      "index": 53,
+      "start": 251.25,
+      "end": 256.5,
+      "text": "项英、陈毅率领一万六千多名伤病员和地方部队留下打游击。",
+      "chapter_id": "ch05",
+      "plate_id": "P19"
+    },
+    {
+      "index": 54,
+      "start": 256.78,
+      "end": 260.28,
+      "text": "留下来面对几十万敌军，几乎十死无生。",
+      "chapter_id": "ch05",
+      "plate_id": "P19"
+    },
+    {
+      "index": 55,
+      "start": 260.56,
+      "end": 265.81,
+      "text": "毛泽东当时住在于都以西的何屋养病，刚得过一场恶性疟疾。",
+      "chapter_id": "ch05",
+      "plate_id": "P20"
+    },
+    {
+      "index": 56,
+      "start": 266.09,
+      "end": 269.2,
+      "text": "出发前甚至有人提议把他留在苏区。",
+      "chapter_id": "ch05",
+      "plate_id": "P20"
+    },
+    {
+      "index": 57,
+      "start": 269.48,
+      "end": 273.37,
+      "text": "直到临行前，才接到随中央纵队出发的通知。",
+      "chapter_id": "ch05",
+      "plate_id": "P20"
+    },
+    {
+      "index": 58,
+      "start": 273.65,
+      "end": 276.76,
+      "text": "许多干部把襁褓里的孩子托给老乡。",
+      "chapter_id": "ch05",
+      "plate_id": "P21"
+    },
+    {
+      "index": 59,
+      "start": 277.04,
+      "end": 282.1,
+      "text": "毛泽东和贺子珍两岁的小儿子毛岸红，交给了弟弟毛泽覃。",
+      "chapter_id": "ch05",
+      "plate_id": "P21"
+    },
+    {
+      "index": 60,
+      "start": 282.38,
+      "end": 285.88,
+      "text": "后来毛泽覃牺牲，小毛毛从此下落不明。",
+      "chapter_id": "ch05",
+      "plate_id": "P21"
+    },
+    {
+      "index": 61,
+      "start": 286.16,
+      "end": 290.63,
+      "text": "说完残酷，再说那件魔幻的事：史无前例的大搬家。",
+      "chapter_id": "ch06",
+      "plate_id": "P22"
+    },
+    {
+      "index": 62,
+      "start": 290.91,
+      "end": 298.5,
+      "text": "八万六千人里，五个主力军团夹着两个极其臃肿的军委纵队，后来被戏称抬轿子的队伍。",
+      "chapter_id": "ch06",
+      "plate_id": "P22"
+    },
+    {
+      "index": 63,
+      "start": 298.78,
+      "end": 305.39,
+      "text": "博古和李德没把这次行动当成轻装突围，而是把整个苏维埃政府搬到湘西去。",
+      "chapter_id": "ch06",
+      "plate_id": "P22"
+    },
+    {
+      "index": 64,
+      "start": 305.67,
+      "end": 311.31,
+      "text": "他们带上了国家银行的印钞机、造币机，一箱一箱的银元和铜板。",
+      "chapter_id": "ch06",
+      "plate_id": "P23"
+    },
+    {
+      "index": 65,
+      "start": 311.59,
+      "end": 315.29,
+      "text": "报社的石印机、铅字架，动辄几百上千斤。",
+      "chapter_id": "ch06",
+      "plate_id": "P23"
+    },
+    {
+      "index": 66,
+      "start": 315.57,
+      "end": 321.21,
+      "text": "后方医院的X光机、手术台，兵工厂的机床，还有档案箱和桌椅。",
+      "chapter_id": "ch06",
+      "plate_id": "P23"
+    },
+    {
+      "index": 67,
+      "start": 321.49,
+      "end": 324.21,
+      "text": "一台机器要十几个壮汉轮流抬。",
+      "chapter_id": "ch06",
+      "plate_id": "P24"
+    },
+    {
+      "index": 68,
+      "start": 324.49,
+      "end": 327.41,
+      "text": "山路一堵，后面几万人全得干等。",
+      "chapter_id": "ch06",
+      "plate_id": "P24"
+    },
+    {
+      "index": 69,
+      "start": 327.69,
+      "end": 334.5,
+      "text": "出发第一天，这支部队就被拖成一条几十公里、每天只能挪一二十公里的长蛇。",
+      "chapter_id": "ch06",
+      "plate_id": "P24"
+    },
+    {
+      "index": 70,
+      "start": 334.78,
+      "end": 337.13,
+      "text": "这个错误当时还没显出来。",
+      "chapter_id": "ch06",
+      "plate_id": "P25"
+    },
+    {
+      "index": 71,
+      "start": 337.41,
+      "end": 342.08,
+      "text": "一个月后，它会在湘江边上，让红军付出几万条人命。",
+      "chapter_id": "ch06",
+      "plate_id": "P25"
+    },
+    {
+      "index": 72,
+      "start": 342.36,
+      "end": 344.71,
+      "text": "出发前，陈毅大腿负重伤。",
+      "chapter_id": "ch06",
+      "plate_id": "P26"
+    },
+    {
+      "index": 73,
+      "start": 344.99,
+      "end": 350.24,
+      "text": "已经装箱的X光机被重新拆开，帮他取出弹片，保住了右腿。",
+      "chapter_id": "ch06",
+      "plate_id": "P26"
+    },
+    {
+      "index": 74,
+      "start": 350.52,
+      "end": 355.58,
+      "text": "这台机器一直抬到1935年2月扎西会议，才彻底舍弃。",
+      "chapter_id": "ch06",
+      "plate_id": "P26"
+    },
+    {
+      "index": 75,
+      "start": 355.86,
+      "end": 361.5,
+      "text": "既然队伍这么慢，蒋介石又布下天罗地网，为什么要在于都集结，",
+      "chapter_id": "ch07",
+      "plate_id": "P27"
+    },
+    {
+      "index": 76,
+      "start": 361.78,
+      "end": 364.5,
+      "text": "往西南的赣南、粤北撕开口子？",
+      "chapter_id": "ch07",
+      "plate_id": "P27"
+    },
+    {
+      "index": 77,
+      "start": 364.78,
+      "end": 369.64,
+      "text": "北面和东面，是蒋介石的嫡系中央军，装备好，听招呼。",
+      "chapter_id": "ch07",
+      "plate_id": "P27"
+    },
+    {
+      "index": 78,
+      "start": 369.92,
+      "end": 374.78,
+      "text": "西南紧挨广东的，是绰号南天王的粤军，陈济棠的部队。",
+      "chapter_id": "ch07",
+      "plate_id": "P28"
+    },
+    {
+      "index": 79,
+      "start": 375.06,
+      "end": 381.67,
+      "text": "陈济棠心里清楚：红军如果被彻底消灭，中央军接着进广东，下一个就是他。",
+      "chapter_id": "ch07",
+      "plate_id": "P28"
+    },
+    {
+      "index": 80,
+      "start": 381.95,
+      "end": 385.45,
+      "text": "所以他对剿共嘴上喊得凶，脚下慢慢挪。",
+      "chapter_id": "ch07",
+      "plate_id": "P29"
+    },
+    {
+      "index": 81,
+      "start": 385.73,
+      "end": 391.37,
+      "text": "只要红军不打广东老巢，他巴不得红军过境，把中央军一起引走。",
+      "chapter_id": "ch07",
+      "plate_id": "P29"
+    },
+    {
+      "index": 82,
+      "start": 391.65,
+      "end": 396.71,
+      "text": "更巧的是，陈济棠居然先派人秘密送信到苏区，试探停战。",
+      "chapter_id": "ch08",
+      "plate_id": "P30"
+    },
+    {
+      "index": 83,
+      "start": 396.99,
+      "end": 400.1,
+      "text": "周恩来立刻派何长工和潘汉年去谈。",
+      "chapter_id": "ch08",
+      "plate_id": "P30"
+    },
+    {
+      "index": 84,
+      "start": 400.38,
+      "end": 407.97,
+      "text": "1934年10月6日到9日，长征出发前一周，谈判在寻乌、会昌交界的罗塘村展开。",
+      "chapter_id": "ch08",
+      "plate_id": "P30"
+    },
+    {
+      "index": 85,
+      "start": 408.25,
+      "end": 413.31,
+      "text": "两人换了便装，坐着对方派来的花轿，进了一栋两层小楼。",
+      "chapter_id": "ch08",
+      "plate_id": "P31"
+    },
+    {
+      "index": 86,
+      "start": 413.59,
+      "end": 418.06,
+      "text": "楼上是红军代表，楼下是粤军将领，谈了三天三夜。",
+      "chapter_id": "ch08",
+      "plate_id": "P31"
+    },
+    {
+      "index": 87,
+      "start": 418.34,
+      "end": 421.45,
+      "text": "最后达成罗塘五项协议：就地停战。",
+      "chapter_id": "ch08",
+      "plate_id": "P32"
+    },
+    {
+      "index": 88,
+      "start": 421.73,
+      "end": 424.08,
+      "text": "互通情报。",
+      "chapter_id": "ch08",
+      "plate_id": "P32"
+    },
+    {
+      "index": 89,
+      "start": 424.36,
+      "end": 426.71,
+      "text": "解除封锁，互相通商。",
+      "chapter_id": "ch08",
+      "plate_id": "P32"
+    },
+    {
+      "index": 90,
+      "start": 426.99,
+      "end": 430.3,
+      "text": "必要时红军可在粤军防区设后方医院。",
+      "chapter_id": "ch08",
+      "plate_id": "P32"
+    },
+    {
+      "index": 91,
+      "start": 430.58,
+      "end": 436.42,
+      "text": "最核心的一条：红军过境前先打招呼，粤军主动后撤四十华里让路。",
+      "chapter_id": "ch08",
+      "plate_id": "P33"
+    },
+    {
+      "index": 92,
+      "start": 436.7,
+      "end": 439.81,
+      "text": "为什么偏偏在于都集结，往西南走？",
+      "chapter_id": "ch08",
+      "plate_id": "P34"
+    },
+    {
+      "index": 93,
+      "start": 440.09,
+      "end": 443.2,
+      "text": "于都在瑞金西边，正对着这个出口。",
+      "chapter_id": "ch08",
+      "plate_id": "P34"
+    },
+    {
+      "index": 94,
+      "start": 443.48,
+      "end": 446.79,
+      "text": "跨过于都河，迎面就是陈济棠的防区。",
+      "chapter_id": "ch08",
+      "plate_id": "P34"
+    },
+    {
+      "index": 95,
+      "start": 447.07,
+      "end": 450.38,
+      "text": "枪还没响，西南角已经拧开一道门缝。",
+      "chapter_id": "ch08",
+      "plate_id": "P34"
+    },
+    {
+      "index": 96,
+      "start": 450.66,
+      "end": 454.55,
+      "text": "方向定了，密约签了，第一道天堑是于都河。",
+      "chapter_id": "ch09",
+      "plate_id": "P35"
+    },
+    {
+      "index": 97,
+      "start": 454.83,
+      "end": 457.18,
+      "text": "当时连一座桥都没有。",
+      "chapter_id": "ch09",
+      "plate_id": "P35"
+    },
+    {
+      "index": 98,
+      "start": 457.46,
+      "end": 462.13,
+      "text": "秋季枯水，河面仍宽四百到六百米，最深处约二十米。",
+      "chapter_id": "ch09",
+      "plate_id": "P35"
+    },
+    {
+      "index": 99,
+      "start": 462.41,
+      "end": 469.02,
+      "text": "八万六千人，加上骡马和那堆机器，怎么在几天里过河，还不被侦察机发现？",
+      "chapter_id": "ch09",
+      "plate_id": "P35"
+    },
+    {
+      "index": 100,
+      "start": 469.3,
+      "end": 471.65,
+      "text": "答案是人民。",
+      "chapter_id": "ch09",
+      "plate_id": "P36"
+    },
+    {
+      "index": 101,
+      "start": 471.93,
+      "end": 476.21,
+      "text": "于都全县三十万老百姓，十几天里没有走漏风声。",
+      "chapter_id": "ch09",
+      "plate_id": "P36"
+    },
+    {
+      "index": 102,
+      "start": 476.49,
+      "end": 482.33,
+      "text": "从10月17日开始，东门、潭头圩、孟口等渡口计划架五座浮桥。",
+      "chapter_id": "ch09",
+      "plate_id": "P36"
+    },
+    {
+      "index": 103,
+      "start": 482.61,
+      "end": 484.96,
+      "text": "全县凑出八百多条船。",
+      "chapter_id": "ch09",
+      "plate_id": "P36"
+    },
+    {
+      "index": 104,
+      "start": 485.24,
+      "end": 489.91,
+      "text": "木板不够，老乡拆了门板、床板，连寿材也抬了出来。",
+      "chapter_id": "ch09",
+      "plate_id": "P36"
+    },
+    {
+      "index": 105,
+      "start": 490.19,
+      "end": 492.54,
+      "text": "更绝的是昼拆夜搭。",
+      "chapter_id": "ch09",
+      "plate_id": "P37"
+    },
+    {
+      "index": 106,
+      "start": 492.82,
+      "end": 495.17,
+      "text": "敌机返航后才下河搭桥。",
+      "chapter_id": "ch09",
+      "plate_id": "P37"
+    },
+    {
+      "index": 107,
+      "start": 495.45,
+      "end": 499.54,
+      "text": "夜幕里，船头一盏盏马灯，江面亮起一条火龙。",
+      "chapter_id": "ch09",
+      "plate_id": "P37"
+    },
+    {
+      "index": 108,
+      "start": 499.82,
+      "end": 502.17,
+      "text": "天快亮就停。",
+      "chapter_id": "ch09",
+      "plate_id": "P38"
+    },
+    {
+      "index": 109,
+      "start": 502.45,
+      "end": 505.17,
+      "text": "浮桥拆掉，船和木板藏进芦苇。",
+      "chapter_id": "ch09",
+      "plate_id": "P38"
+    },
+    {
+      "index": 110,
+      "start": 505.45,
+      "end": 508.56,
+      "text": "白天飞过的飞机，只看见一条空河。",
+      "chapter_id": "ch09",
+      "plate_id": "P38"
+    },
+    {
+      "index": 111,
+      "start": 508.84,
+      "end": 515.07,
+      "text": "10月17日到20日，四个昼夜，五座浮桥反复架设、拆除了十五次。",
+      "chapter_id": "ch09",
+      "plate_id": "P39"
+    },
+    {
+      "index": 112,
+      "start": 515.35,
+      "end": 519.05,
+      "text": "1934年10月18日傍晚，残阳如血。",
+      "chapter_id": "ch10",
+      "plate_id": "P40"
+    },
+    {
+      "index": 113,
+      "start": 519.33,
+      "end": 525.94,
+      "text": "大病初愈的毛泽东走出何家老屋，走向东门渡口，看战士们排着队走上浮桥。",
+      "chapter_id": "ch10",
+      "plate_id": "P40"
+    },
+    {
+      "index": 114,
+      "start": 526.22,
+      "end": 531.67,
+      "text": "周恩来等人踏上浮桥前，转过身，向岸边的百姓深深鞠了一躬。",
+      "chapter_id": "ch10",
+      "plate_id": "P40"
+    },
+    {
+      "index": 115,
+      "start": 531.95,
+      "end": 537.4,
+      "text": "岸上很多亲人以为这只是又一次出征，喊着打了胜仗早点回来。",
+      "chapter_id": "ch10",
+      "plate_id": "P41"
+    },
+    {
+      "index": 116,
+      "start": 537.68,
+      "end": 542.54,
+      "text": "他们不会想到，送行的人里有无数父母再也等不回儿子。",
+      "chapter_id": "ch10",
+      "plate_id": "P41"
+    },
+    {
+      "index": 117,
+      "start": 542.82,
+      "end": 548.46,
+      "text": "浮桥上八万六千名年轻人，最后活着走到陕北的，不到十分之一。",
+      "chapter_id": "ch10",
+      "plate_id": "P41"
+    },
+    {
+      "index": 118,
+      "start": 548.74,
+      "end": 554.19,
+      "text": "1934年10月21日拂晓前，最后一批殿后部队踏上南岸。",
+      "chapter_id": "ch10",
+      "plate_id": "P42"
+    },
+    {
+      "index": 119,
+      "start": 554.47,
+      "end": 558.17,
+      "text": "主力全部渡过于都河，消失在赣南群山里。",
+      "chapter_id": "ch10",
+      "plate_id": "P42"
+    },
+    {
+      "index": 120,
+      "start": 558.45,
+      "end": 560.8,
+      "text": "这一站没有豪言壮语。",
+      "chapter_id": "ch10",
+      "plate_id": "P43"
+    },
+    {
+      "index": 121,
+      "start": 561.08,
+      "end": 566.14,
+      "text": "一边是大搬家埋下的隐患，一边是罗塘谈判打开的那道缝。",
+      "chapter_id": "ch10",
+      "plate_id": "P43"
+    },
+    {
+      "index": 122,
+      "start": 566.42,
+      "end": 571.48,
+      "text": "一边是生离死别，一边是三十万百姓用门板托起的第一渡。",
+      "chapter_id": "ch10",
+      "plate_id": "P43"
+    },
+    {
+      "index": 123,
+      "start": 571.76,
+      "end": 578.96,
+      "text": "如今当年架桥的河段上，有了五座桥：红军桥、集结桥、渡江桥、长征桥、胜利桥。",
+      "chapter_id": "ch10",
+      "plate_id": "P44"
+    },
+    {
+      "index": 124,
+      "start": 579.24,
+      "end": 581.59,
+      "text": "红军迈出了第一步。",
+      "chapter_id": "ch10",
+      "plate_id": "P45"
+    },
+    {
+      "index": 125,
+      "start": 581.87,
+      "end": 584.22,
+      "text": "陈济棠真的说话算话了吗？",
+      "chapter_id": "ch10",
+      "plate_id": "P45"
+    },
+    {
+      "index": 126,
+      "start": 584.5,
+      "end": 588.78,
+      "text": "蒋介石又是怎么突然醒过来，调动大军追上来的？",
+      "chapter_id": "ch10",
+      "plate_id": "P45"
+    },
+    {
+      "index": 127,
+      "start": 589.06,
+      "end": 592.56,
+      "text": "下一站，顺着地图向西，穿过赣南粤北，",
+      "chapter_id": "ch10",
+      "plate_id": "P45"
+    },
+    {
+      "index": 128,
+      "start": 592.84,
+      "end": 598.48,
+      "text": "直奔几乎让红军全军覆没的鬼门关：突破四道封锁线，血战湘江。",
+      "chapter_id": "ch10",
+      "plate_id": "P45"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" class="v7-svg">
+  <title>避实击虚：四面敌情对比</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .place { font-size: 20px; fill: #2c261f; font-weight: 700; }
+      .place-r { font-size: 22px; fill: #c31b1b; font-weight: 700; }
+      .place-b { font-size: 19px; fill: #2b4c7e; font-weight: 700; }
+      .place-g { font-size: 19px; fill: #8a6017; font-weight: 700; }
+      .tag { font-size: 15px; fill: #6e675c; font-weight: 600; }
+      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }
+      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.42; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f6f1e6"/>
+  <path class="contour" d="M-20,88 C170,56 300,136 490,96 C695,56 820,118 980,84"/>
+  <path class="contour" d="M-20,456 C190,418 340,492 560,446 C745,412 855,478 980,442"/>
+  <path class="contour" d="M130,-10 C160,150 96,340 165,550" opacity="0.45"/>
+  <path class="contour" d="M800,-10 C768,160 842,360 775,550" opacity="0.45"/>
+
+  <!-- Center: Red Army tactical eye -->
+  <circle cx="480" cy="276" r="54" fill="rgba(195,27,27,0.12)" stroke="#c31b1b" stroke-width="2.5"/>
+  <text x="480" y="284" text-anchor="middle" class="serif place-r" font-size="24">避实击虚</text>
+
+  <!-- 3 Heavy Iron Barriers (North/East/South) -->
+  <g data-step="1" data-anim="fade">
+    <rect x="355" y="48" width="250" height="58" rx="29" fill="#dce4ee" stroke="#2b4c7e" stroke-width="2.5"/>
+    <text x="480" y="84" text-anchor="middle" class="serif place-b">北 · 湘军/川军重兵</text>
+    <rect x="655" y="246" width="235" height="58" rx="29" fill="#dce4ee" stroke="#2b4c7e" stroke-width="2.5"/>
+    <text x="772" y="282" text-anchor="middle" class="serif place-b">东 · 蒋介石嫡系</text>
+    <rect x="355" y="438" width="250" height="58" rx="29" fill="#f5ecd6" stroke="#b0893e" stroke-width="2.5"/>
+    <text x="480" y="474" text-anchor="middle" class="serif place-g">南 · 凶悍钢军桂系</text>
+  </g>
+
+  <!-- West Soft Gap: Guizhou Wang Jialie -->
+  <path data-step="2" data-anim="draw" d="M424,276 L278,276" fill="none" stroke="#c31b1b" stroke-width="8" stroke-linecap="round" pathLength="1" marker-end="url(#arr-red)"/>
+  <g data-step="2" data-anim="fade">
+    <rect x="64" y="228" width="198" height="96" rx="10" fill="#f2dfd9" stroke="#c31b1b" stroke-width="2.8" stroke-dasharray="7 4"/>
+    <text x="163" y="268" text-anchor="middle" class="serif place-r" font-size="24">西 · 贵州</text>
+    <text x="163" y="300" text-anchor="middle" class="sans tag">王家烈 · 双枪兵</text>
+  </g>
+
+</svg>

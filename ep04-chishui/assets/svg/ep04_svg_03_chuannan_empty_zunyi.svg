@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" class="v7-svg">
+  <title>川南重兵云集与黔北遵义空虚</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .place { font-size: 19px; fill: #2c261f; font-weight: 700; }
+      .place-r { font-size: 21px; fill: #c31b1b; font-weight: 700; }
+      .place-b { font-size: 18px; fill: #2b4c7e; font-weight: 700; }
+      .place-g { font-size: 18px; fill: #8a6017; font-weight: 700; }
+      .tag { font-size: 14px; fill: #6e675c; font-weight: 600; }
+      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }
+      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.42; }
+      .river-accent { fill: none; stroke: #4a6b7c; stroke-width: 2; stroke-dasharray: 7 5; opacity: 0.55; }
+      .past-track { fill: none; stroke: #9e9382; stroke-width: 4; stroke-dasharray: 6 5; opacity: 0.58; stroke-linecap: round; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f6f1e6"/>
+  <path class="contour" d="M-20,92 C175,58 310,138 500,98 C705,58 825,120 980,86"/>
+  <path class="contour" d="M-20,458 C195,420 345,494 565,448 C750,414 860,480 980,444"/>
+
+  <!-- Shared River Backbone: Jinsha/Yangtze (West-North), Chishui (Center), Wujiang (Southeast) -->
+  <path class="river" d="M112,515 C118,370 148,242 228,162 C335,88 585,68 915,46" stroke-width="26"/>
+  <path class="river-accent" d="M112,515 C118,370 148,242 228,162 C335,88 585,68 915,46"/>
+  <text x="152" y="218" class="serif tag" fill="#4a6b7c">金沙江</text>
+  <text x="515" y="54" class="serif tag" fill="#4a6b7c">长江（川军铁桶）</text>
+
+  <path class="river" d="M622,72 C606,142 590,204 618,258 C640,302 612,344 576,382" stroke-width="18"/>
+  <text x="646" y="114" class="serif tag" fill="#4a6b7c">赤水河</text>
+
+  <path class="river" d="M518,418 C645,388 770,362 920,336" stroke-width="18"/>
+  <text x="860" y="330" class="serif tag" fill="#4a6b7c">乌江</text>
+
+  <!-- Shared Anchor Dots (subtle) -->
+  <circle cx="748" cy="255" r="5" fill="#6e675c"/><text x="764" y="261" class="serif place">遵义</text>
+  <circle cx="620" cy="148" r="5" fill="#6e675c"/><text x="634" y="154" class="sans tag">土城</text>
+  <circle cx="472" cy="198" r="5" fill="#6e675c"/><text x="454" y="204" text-anchor="end" class="serif place">扎西</text>
+  <circle cx="705" cy="442" r="5" fill="#6e675c"/><text x="720" y="448" class="serif place">贵阳</text>
+  <circle cx="268" cy="468" r="5" fill="#6e675c"/><text x="268" y="498" text-anchor="middle" class="serif place">昆明</text>
+  <circle cx="228" cy="178" r="5" fill="#6e675c"/><text x="242" y="172" class="sans tag">皎平渡</text>
+
+  <path class="past-track" d="M748,255 C715,212 665,172 620,148 C565,152 518,176 472,198"/>
+  <!-- Nationalist forces converging toward Zhaxi / Southern Sichuan -->
+  <g data-step="1" data-anim="draw">
+    <path d="M510,58 L482,168" fill="none" stroke="#2b4c7e" stroke-width="7" pathLength="1" marker-end="url(#arr-blue)"/>
+    <path d="M350,350 L448,225" fill="none" stroke="#b0893e" stroke-width="6" pathLength="1" marker-end="url(#arr-gold)"/>
+    <path d="M720,255 C635,235 572,218 504,205" fill="none" stroke="#2b4c7e" stroke-width="6.5" stroke-dasharray="9 6" pathLength="1" marker-end="url(#arr-blue)"/>
+  </g>
+  <text x="385" y="124" text-anchor="middle" class="serif place-b" data-step="1" data-anim="fade">十余万敌军猛扑川南</text>
+
+  <!-- Empty Zunyi Highlight -->
+  <g data-step="2" data-anim="fade">
+    <circle cx="748" cy="255" r="46" fill="rgba(195,27,27,0.12)" stroke="#c31b1b" stroke-width="2.8" stroke-dasharray="7 5"/>
+    <text x="748" y="324" text-anchor="middle" class="serif place-r" font-size="23">遵义后背空虚</text>
+  </g>
+
+</svg>

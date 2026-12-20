@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <title>陈济棠历史照占位卡</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <marker id="arr-ink" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#3a332c"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .kicker { font-size: 15px; fill: #8a2a22; letter-spacing: 3px; font-weight: 600; }
+      .h1 { font-size: 32px; fill: #2c261f; font-weight: 700; }
+      .h2 { font-size: 22px; fill: #2c261f; font-weight: 700; }
+      .body { font-size: 16px; fill: #3a332c; }
+      .muted { font-size: 13px; fill: #6e675c; }
+      .stamp { fill: none; stroke: #c31b1b; stroke-width: 2.2; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f6f1e6"/>
+  <rect x="18" y="18" width="924" height="504" fill="none" stroke="#c8bc9f" stroke-width="1.2"/>
+  <rect x="24" y="24" width="912" height="492" fill="none" stroke="#d8ceb7" stroke-width="0.8" stroke-dasharray="4 3"/>
+  <path d="M18,38 L18,18 L38,18 M922,18 L942,18 L942,38 M18,502 L18,522 L38,522 M922,522 L942,522 L942,502" fill="none" stroke="#c31b1b" stroke-width="2.2"/>
+
+  <text x="64" y="76" class="sans kicker">WIKIMEDIA COMMONS · 待一键拉取历史档案照</text>
+  <text x="64" y="120" class="serif h1">“南天王”陈济棠（1890–1954）</text>
+  <line x1="64" y1="138" x2="520" y2="138" stroke="#c31b1b" stroke-width="2"/>
+  <rect x="64" y="172" width="832" height="280" rx="8" fill="#fbf7ef" stroke="#c8bc9f" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="480" y="256" text-anchor="middle" class="serif" font-size="26" font-weight="700" fill="#2c261f">粤军第一集团军总司令 · 陈济棠历史肖像</text>
+  <text x="480" y="298" text-anchor="middle" class="sans body">割据广东多年，深忌蒋介石借“剿共”吞并广东，遂密派代表与红军谈妥借道</text>
+  <text x="480" y="344" text-anchor="middle" class="sans muted">图源：Wikimedia Commons · File:Chen Jitang.jpg（公有领域历史照）</text>
+  <rect x="240" y="372" width="480" height="44" rx="6" fill="#f2dfd9" stroke="#c31b1b"/>
+  <text x="480" y="400" text-anchor="middle" class="sans" font-size="15" font-weight="700" fill="#8a2a22">运行 bash scripts/download_wiki_photos.sh 自动替换为真实历史照</text>
+
+</svg>

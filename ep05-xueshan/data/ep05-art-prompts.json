@@ -1,0 +1,136 @@
+{
+  "style_suffix": "traditional Chinese xuan-paper ink-wash and light mineral watercolor documentary illustration, delicate charcoal ink brushwork, muted warm parchment paper texture (#f6f1e6), restrained earthy ochre, grey-blue, slate navy and cinnabar red accents, cinematic 16:9 widescreen composition, historical realism, no modern text, no subtitles, no watermarks, no borders",
+  "negative_prompt": "text, watermark, signature, modern clothing, glossy 3D render, anime neon colors, borders, frames",
+  "target_generate_size": "2720x1530",
+  "target_package_size": "1600x900 JPG q90 4:4:4",
+  "items": [
+    {
+      "index": 1,
+      "plate_id": "P02",
+      "filename": "assets/art/ep05_art_01_west_sichuan_edge.jpg",
+      "title": "紧贴川西边缘北上",
+      "cn_composition": "俯瞰川西崇山峻岭云海，一队红军沿绝壁小道向北蜿蜒行进，右侧远处隐约可见云雾下的成都平原轮廓",
+      "en_prompt": "Aerial panoramic view of dramatic West Sichuan alpine ridges and sea of clouds, a tiny winding column of 1935 Chinese Red Army soldiers marching north along a narrow mountain cliff path on the left, distant misty flat Chengdu Plain faintly visible far on the right, traditional Chinese xuan-paper ink-wash and light mineral watercolor documentary illustration, delicate charcoal ink brushwork, muted warm parchment paper texture (#f6f1e6), restrained earthy ochre, grey-blue, slate navy and cinnabar red accents, cinematic 16:9 widescreen composition, historical realism, no modern text, no subtitles, no watermarks, no borders"
+    },
+    {
+      "index": 2,
+      "plate_id": "P03",
+      "filename": "assets/art/ep05_art_02_daliangshan_forest.jpg",
+      "title": "走进大凉山彝区",
+      "cn_composition": "大凉山原始密林深处，参天古木与山雾间，身披黑羊毛披毡（察尔瓦）的彝族武装持长矛火铳警惕俯瞰山谷",
+      "en_prompt": "Deep misty primeval forest in Daliangshan mountains, towering ancient pines, traditional Yi ethnic warriors in dark wool cloaks (cha'erwa) and cloth turbans holding spears and matchlocks watching cautiously from a rocky ridge overlooking a valley, traditional Chinese xuan-paper ink-wash and light mineral watercolor documentary illustration, delicate charcoal ink brushwork, muted warm parchment paper texture (#f6f1e6), restrained earthy ochre, grey-blue, slate navy and cinnabar red accents, cinematic 16:9 widescreen composition, historical realism, no modern text, no subtitles, no watermarks, no borders"
+    },
+    {
+      "index": 3,
+      "plate_id": "P04",
+      "filename": "assets/art/ep05_art_03_yihai_blood_oath.jpg",
+      "title": "彝海鸡血酒盟誓",
+      "cn_composition": "湛蓝高山湖泊（彝海）岸边，刘伯承与身穿传统服饰的小叶丹双手端起粗瓷大碗歃血为盟，身后红军与彝民并肩而立",
+      "en_prompt": "By the serene alpine Yihai Lake surrounded by misty peaks, Red Army commander Liu Bocheng in grey-blue uniform and Yi chief Xiaoyedan in traditional dark wool cloak raising ceramic bowls together in a solemn blood-oath alliance, Red Army soldiers and Yi villagers standing harmoniously behind, traditional Chinese xuan-paper ink-wash and light mineral watercolor documentary illustration, delicate charcoal ink brushwork, muted warm parchment paper texture (#f6f1e6), restrained earthy ochre, grey-blue, slate navy and cinnabar red accents, cinematic 16:9 widescreen composition, historical realism, no modern text, no subtitles, no watermarks, no borders"
+    },
+    {
+      "index": 4,
+      "plate_id": "P05",
+      "filename": "assets/art/ep05_art_04_yi_escort_march.jpg",
+      "title": "七天无枪声护送",
+      "cn_composition": "高举朱红战旗，小叶丹率彝族向导走在最前方，引领红军纵队安静穿过险峻山谷",
+      "en_prompt": "Yi ethnic guides in dark wool cloaks carrying a fluttering crimson banner leading a peaceful long column of 1935 Red Army soldiers safely through a steep forested Daliangshan canyon, warm daylight breaking through mountain mist, traditional Chinese xuan-paper ink-wash and light mineral watercolor documentary illustration, delicate charcoal ink brushwork, muted warm parchment paper texture (#f6f1e6), restrained earthy ochre, grey-blue, slate navy and cinnabar red accents, cinematic 16:9 widescreen composition, historical realism, no modern text, no subtitles, no watermarks, no borders"
+    },
+    {
+      "index": 5,
+      "plate_id": "P07",
+      "filename": "assets/art/ep05_art_05_anshunchang_night_raid.jpg",
+      "title": "奇袭安顺场渡口",
+      "cn_composition": "暴雨黑夜中大渡河岸边安顺场渡口，红一团战士借闪电火光突袭敌哨所，牢牢护住岸边唯一一条木船",
+      "en_prompt": "Heavy rainstorm at night at Anshunchang ferry landing on the roaring Dadu River, 1935 Red Army scouts emerging from the mist under faint lightning and lantern light to secure the single wooden ferryboat moored by the rocky bank, traditional Chinese xuan-paper ink-wash and light mineral watercolor documentary illustration, delicate charcoal ink brushwork, muted warm parchment paper texture (#f6f1e6), restrained earthy ochre, grey-blue, slate navy and cinnabar red accents, cinematic 16:9 widescreen composition, historical realism, no modern text, no subtitles, no watermarks, no borders"
+    },
+    {
+      "index": 6,
+      "plate_id": "P08",
+      "filename": "assets/art/ep05_art_06_17_warriors_crossing.jpg",
+      "title": "十七勇士强渡大渡河",
+      "cn_composition": "白天怒涛翻滚的大渡河激流中，一条小木船在炮火水柱间劈波斩浪，船头孙继先等十七勇士俯身冲锋",
+      "en_prompt": "Dramatic daylight scene of turbulent whitewater rapids of the Dadu River, a single small wooden ferryboat packed with 17 determined 1935 Red Army warriors rowing fiercely through splashing shell plumes toward the rocky northern cliff bank, traditional Chinese xuan-paper ink-wash and light mineral watercolor documentary illustration, delicate charcoal ink brushwork, muted warm parchment paper texture (#f6f1e6), restrained earthy ochre, grey-blue, slate navy and cinnabar red accents, cinematic 16:9 widescreen composition, historical realism, no modern text, no subtitles, no watermarks, no borders"
+    },
+    {
+      "index": 7,
+      "plate_id": "P11",
+      "filename": "assets/art/ep05_art_07_240li_torch_march.jpg",
+      "title": "暴雨夜240里火把急行",
+      "cn_composition": "暴雨黑夜的大渡河两岸绝壁，红四团战士高举火把沿陡峭山道狂奔，对岸山腰隐约可见另一条敌军火把长龙",
+      "en_prompt": "Torrential rain at night inside the deep steep Dadu River canyon, a winding glowing dragon of torch-bearing Red Army soldiers sprinting along a muddy cliffside trail on the left bank, while a parallel line of enemy torches snakes along the opposite cliff across the river, traditional Chinese xuan-paper ink-wash and light mineral watercolor documentary illustration, delicate charcoal ink brushwork, muted warm parchment paper texture (#f6f1e6), restrained earthy ochre, grey-blue, slate navy and cinnabar red accents, cinematic 16:9 widescreen composition, historical realism, no modern text, no subtitles, no watermarks, no borders"
+    },
+    {
+      "index": 8,
+      "plate_id": "P12",
+      "filename": "assets/art/ep05_art_08_luding_bare_chains.jpg",
+      "title": "十三根光溜溜铁索",
+      "cn_composition": "晨雾中的泸定桥全貌：桥面木板被拆空，只剩十三根光溜溜铁索横跨汹涌大渡河，对岸桥头堡烈火浓烟滚滚",
+      "en_prompt": "Wide atmospheric morning mist view of the historic Luding Suspension Bridge over the raging Dadu River, all wooden planks stripped away leaving thirteen bare heavy iron chains swaying over roaring rapids, thick smoke and orange flames rising from the stone bridge guardhouse on the far bank, traditional Chinese xuan-paper ink-wash and light mineral watercolor documentary illustration, delicate charcoal ink brushwork, muted warm parchment paper texture (#f6f1e6), restrained earthy ochre, grey-blue, slate navy and cinnabar red accents, cinematic 16:9 widescreen composition, historical realism, no modern text, no subtitles, no watermarks, no borders"
+    },
+    {
+      "index": 9,
+      "plate_id": "P13",
+      "filename": "assets/art/ep05_art_09_22_warriors_assault.jpg",
+      "title": "二十二勇士踏火夺桥",
+      "cn_composition": "仰拍视角特写：廖大珠等勇士紧抓铁索向前攀爬冲锋，身后战士背负木板顶着火海铺设桥面",
+      "en_prompt": "Heroic low-angle documentary illustration of 1935 Red Army assault warriors with broadswords strapped to their backs crawling forward hand-over-hand along bare iron chains over foaming rapids, comrades immediately behind carrying and laying wooden planks while advancing into the blazing far bridgehouse, traditional Chinese xuan-paper ink-wash and light mineral watercolor documentary illustration, delicate charcoal ink brushwork, muted warm parchment paper texture (#f6f1e6), restrained earthy ochre, grey-blue, slate navy and cinnabar red accents, cinematic 16:9 widescreen composition, historical realism, no modern text, no subtitles, no watermarks, no borders"
+    },
+    {
+      "index": 10,
+      "plate_id": "P15",
+      "filename": "assets/art/ep05_art_10_jiajin_snow_climb.jpg",
+      "title": "单衣草鞋翻夹金山",
+      "cn_composition": "刺眼白雪覆盖的夹金山陡坡，穿着单薄军装和草鞋的红军战士拄竹竿、手拉手排成“之”字形长龙顶风雪向上攀登",
+      "en_prompt": "Vast snow-covered steep ridge of 4100m Jiajin Mountain under swirling blizzard wind, a long zigzagging line of 1935 Red Army soldiers in thin cotton grey-blue uniforms and straw sandals leaning on bamboo sticks and pulling each other upward across deep snow, traditional Chinese xuan-paper ink-wash and light mineral watercolor documentary illustration, delicate charcoal ink brushwork, muted warm parchment paper texture (#f6f1e6), restrained earthy ochre, grey-blue, slate navy and cinnabar red accents, cinematic 16:9 widescreen composition, historical realism, no modern text, no subtitles, no watermarks, no borders"
+    },
+    {
+      "index": 11,
+      "plate_id": "P16",
+      "filename": "assets/art/ep05_art_11_snow_ridge_rescue.jpg",
+      "title": "雪线上的生死接力",
+      "cn_composition": "夹金山垭口风雪中，指挥员把战马让给伤员骑，战士们互相搀扶拉扯前行，风雪卷起阵阵雪雾",
+      "en_prompt": "High snowy mountain pass in swirling snowstorm, a Red Army officer leading a pack horse carrying a frostbitten wounded comrade while tired soldiers support each other arm-in-arm through knee-deep snowdrifts, traditional Chinese xuan-paper ink-wash and light mineral watercolor documentary illustration, delicate charcoal ink brushwork, muted warm parchment paper texture (#f6f1e6), restrained earthy ochre, grey-blue, slate navy and cinnabar red accents, cinematic 16:9 widescreen composition, historical realism, no modern text, no subtitles, no watermarks, no borders"
+    },
+    {
+      "index": 12,
+      "plate_id": "P17",
+      "filename": "assets/art/ep05_art_12_maogong_reunion.jpg",
+      "title": "懋功达维两军会师",
+      "cn_composition": "四川懋功达维廊桥前，衣衫破旧的中央红军战士与身穿整齐军装的红四方面军战士激动相拥欢呼，背后雪山巍峨",
+      "en_prompt": "Emotional reunion at the traditional wooden roofed Dawei Bridge at the foot of snow-capped Sichuan peaks, tattered thin Central Red Army soldiers embracing and cheering with well-equipped Fourth Front Red Army comrades under warm sunlit clouds, traditional Chinese xuan-paper ink-wash and light mineral watercolor documentary illustration, delicate charcoal ink brushwork, muted warm parchment paper texture (#f6f1e6), restrained earthy ochre, grey-blue, slate navy and cinnabar red accents, cinematic 16:9 widescreen composition, historical realism, no modern text, no subtitles, no watermarks, no borders"
+    },
+    {
+      "index": 13,
+      "plate_id": "P20",
+      "filename": "assets/art/ep05_art_13_grassland_swamp_trap.jpg",
+      "title": "松潘草地黑泥潭",
+      "cn_composition": "灰暗阴冷的松潘大草地，无边水洼与枯黄草墩之间，几名红军战士合力用长竹竿拉起陷进黑泥潭的战友",
+      "en_prompt": "Bleak overcast high-altitude Ruoergai Songpan marshland stretching endlessly under cold mist, dark stagnant water pools between yellowed grass tussocks, several Red Army soldiers straining together with long bamboo poles to pull a comrade out of a deep black mud bog, traditional Chinese xuan-paper ink-wash and light mineral watercolor documentary illustration, delicate charcoal ink brushwork, muted warm parchment paper texture (#f6f1e6), restrained earthy ochre, grey-blue, slate navy and cinnabar red accents, cinematic 16:9 widescreen composition, historical realism, no modern text, no subtitles, no watermarks, no borders"
+    },
+    {
+      "index": 14,
+      "plate_id": "P21",
+      "filename": "assets/art/ep05_art_14_boiling_leather_belt.jpg",
+      "title": "草地夜雨煮皮带",
+      "cn_composition": "草地宿营夜雨中，几名饥饿消瘦的战士围在微弱篝火旁，用搪瓷缸和军用水壶煮切碎的牛皮腰带与野菜",
+      "en_prompt": "Cold drizzling dusk on the vast misty Songpan marshland, gaunt exhausted Red Army soldiers huddled tightly around a tiny flickering brushwood fire under ragged cloth shelters, boiling chopped leather belt strips and wild weeds in battered tin mugs, traditional Chinese xuan-paper ink-wash and light mineral watercolor documentary illustration, delicate charcoal ink brushwork, muted warm parchment paper texture (#f6f1e6), restrained earthy ochre, grey-blue, slate navy and cinnabar red accents, cinematic 16:9 widescreen composition, historical realism, no modern text, no subtitles, no watermarks, no borders"
+    },
+    {
+      "index": 15,
+      "plate_id": "P22",
+      "filename": "assets/art/ep05_art_15_zhou_stretcher_marsh.jpg",
+      "title": "泥水中抬担架护送周恩来",
+      "cn_composition": "齐膝深的草地泥水中，陈赓与战士们肩扛竹制担架稳稳抬着高烧重病的周恩来艰难涉水前行",
+      "en_prompt": "Somber poignant scene in the misty Songpan marsh, Red Army soldiers wading through knee-deep muddy bog water carefully carrying a feverish gravely ill Zhou Enlai wrapped in a faded blanket on a sturdy bamboo stretcher, traditional Chinese xuan-paper ink-wash and light mineral watercolor documentary illustration, delicate charcoal ink brushwork, muted warm parchment paper texture (#f6f1e6), restrained earthy ochre, grey-blue, slate navy and cinnabar red accents, cinematic 16:9 widescreen composition, historical realism, no modern text, no subtitles, no watermarks, no borders"
+    },
+    {
+      "index": 16,
+      "plate_id": "P25",
+      "filename": "assets/art/ep05_art_16_baxi_midnight_decision.jpg",
+      "title": "巴西藏楼深夜决断",
+      "cn_composition": "四川巴西藏式木楼深夜油灯下，毛泽东、周恩来、张闻天围在木桌前神色凝重地审阅密电与西北地图",
+      "en_prompt": "Interior of a dimly lit Tibetan-style wooden house at Baxi late at night, warm glow of a single brass oil lantern illuminating Mao Zedong, Zhou Enlai, and Zhang Wentian huddled gravely over a spread military map and urgent cipher telegrams, traditional Chinese xuan-paper ink-wash and light mineral watercolor documentary illustration, delicate charcoal ink brushwork, muted warm parchment paper texture (#f6f1e6), restrained earthy ochre, grey-blue, slate navy and cinnabar red accents, cinematic 16:9 widescreen composition, historical realism, no modern text, no subtitles, no watermarks, no borders"
+    }
+  ]
+}

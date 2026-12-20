@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" class="v7-svg">
+  <title>苟坝会议：成立新三人团</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .place { font-size: 19px; fill: #2c261f; font-weight: 700; }
+      .place-r { font-size: 21px; fill: #c31b1b; font-weight: 700; }
+      .place-b { font-size: 18px; fill: #2b4c7e; font-weight: 700; }
+      .place-g { font-size: 18px; fill: #8a6017; font-weight: 700; }
+      .tag { font-size: 14px; fill: #6e675c; font-weight: 600; }
+      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }
+      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.42; }
+      .river-accent { fill: none; stroke: #4a6b7c; stroke-width: 2; stroke-dasharray: 7 5; opacity: 0.55; }
+      .past-track { fill: none; stroke: #9e9382; stroke-width: 4; stroke-dasharray: 6 5; opacity: 0.58; stroke-linecap: round; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f6f1e6"/>
+  <path class="contour" d="M-20,92 C175,58 310,138 500,98 C705,58 825,120 980,86"/>
+  <path class="contour" d="M-20,458 C195,420 345,494 565,448 C750,414 860,480 980,444"/>
+
+  <!-- Top: Cancelled reckless attack -->
+  <g data-step="1" data-anim="fade">
+    <rect x="275" y="54" width="410" height="72" rx="8" fill="#ece6da" stroke="#6e675c" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="480" y="98" text-anchor="middle" class="serif place">攻打打鼓新场（一盏马灯叫停）</text>
+    <line x1="295" y1="90" x2="665" y2="90" stroke="#c31b1b" stroke-width="4"/>
+  </g>
+
+  <path data-step="2" data-anim="draw" d="M480,136 L480,204" fill="none" stroke="#c31b1b" stroke-width="6" pathLength="1" marker-end="url(#arr-red)"/>
+
+  <!-- Bottom: New Military Troika -->
+  <g data-step="2" data-anim="fade">
+    <rect x="96" y="218" width="768" height="248" rx="12" fill="#f2dfd9" stroke="#c31b1b" stroke-width="2.8"/>
+    <text x="480" y="264" text-anchor="middle" class="serif place-r" font-size="25">1935.3 苟坝会议 · 新“三人团”</text>
+
+    <rect x="136" y="294" width="208" height="134" rx="8" fill="#fbf7ef" stroke="#c31b1b" stroke-width="2.2"/>
+    <text x="240" y="352" text-anchor="middle" class="serif place-r" font-size="28">毛泽东</text>
+    <text x="240" y="392" text-anchor="middle" class="sans tag">核心统帅</text>
+
+    <rect x="376" y="294" width="208" height="134" rx="8" fill="#fbf7ef" stroke="#b0893e" stroke-width="2"/>
+    <text x="480" y="352" text-anchor="middle" class="serif place" font-size="28">周恩来</text>
+    <text x="480" y="392" text-anchor="middle" class="sans tag">军事总统筹</text>
+
+    <rect x="616" y="294" width="208" height="134" rx="8" fill="#fbf7ef" stroke="#b0893e" stroke-width="2"/>
+    <text x="720" y="352" text-anchor="middle" class="serif place" font-size="28">王稼祥</text>
+    <text x="720" y="392" text-anchor="middle" class="sans tag">政治与决策支持</text>
+  </g>
+
+</svg>

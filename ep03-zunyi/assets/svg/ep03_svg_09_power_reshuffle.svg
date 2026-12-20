@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" class="v7-svg">
+  <title>遵义至苟坝权力洗牌三步演进</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .place { font-size: 20px; fill: #2c261f; font-weight: 700; }
+      .place-r { font-size: 22px; fill: #c31b1b; font-weight: 700; }
+      .place-b { font-size: 19px; fill: #2b4c7e; font-weight: 700; }
+      .place-g { font-size: 19px; fill: #8a6017; font-weight: 700; }
+      .tag { font-size: 15px; fill: #6e675c; font-weight: 600; }
+      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }
+      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.42; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f6f1e6"/>
+  <path class="contour" d="M-20,88 C170,56 300,136 490,96 C695,56 820,118 980,84"/>
+  <path class="contour" d="M-20,456 C190,418 340,492 560,446 C745,412 855,478 980,442"/>
+  <path class="contour" d="M130,-10 C160,150 96,340 165,550" opacity="0.45"/>
+  <path class="contour" d="M800,-10 C768,160 842,360 775,550" opacity="0.45"/>
+
+  <!-- Timeline spine -->
+  <path data-step="1" data-anim="draw" d="M125,295 L835,295" fill="none" stroke="#c31b1b" stroke-width="6" stroke-linecap="round" pathLength="1" marker-end="url(#arr-red)"/>
+
+  <!-- Step 1: Zunyi -->
+  <g data-step="1" data-anim="fade" transform="translate(215,295)">
+    <circle r="16" fill="#c31b1b" stroke="#fbf7ef" stroke-width="3"/>
+    <text y="-108" text-anchor="middle" class="serif place-r" font-size="24">1935.1.17 遵义</text>
+    <text y="-72" text-anchor="middle" class="sans place">取消博古李德兵权</text>
+    <text y="-42" text-anchor="middle" class="sans tag">毛入常委 · 协助周恩来</text>
+  </g>
+
+  <!-- Step 2: Zhaxi -->
+  <g data-step="2" data-anim="fade" transform="translate(490,295)">
+    <circle r="13" fill="#b0893e" stroke="#fbf7ef" stroke-width="3"/>
+    <text y="62" text-anchor="middle" class="serif place-g" font-size="22">1935.2 扎西</text>
+    <text y="94" text-anchor="middle" class="sans tag">张闻天接替总负责</text>
+  </g>
+
+  <!-- Step 3: Gouba -->
+  <g data-step="3" data-anim="fade" transform="translate(755,295)">
+    <circle r="16" fill="#c31b1b" stroke="#fbf7ef" stroke-width="3"/>
+    <text y="-108" text-anchor="middle" class="serif place-r" font-size="24">1935.3 苟坝</text>
+    <text y="-72" text-anchor="middle" class="sans place">成立新“三人团”</text>
+    <text y="-42" text-anchor="middle" class="sans tag">毛泽东 · 周恩来 · 王稼祥</text>
+  </g>
+
+</svg>

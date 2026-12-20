@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" class="v8-svg">
+  <title>兵棋推演⑤：腊子口一线天绝壁吊绳奇袭</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <marker id="arr-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#4b6b4d"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .place { font-size: 18px; fill: #2c261f; font-weight: 700; }
+      .place-r { font-size: 20px; fill: #c31b1b; font-weight: 700; }
+      .place-b { font-size: 18px; fill: #2b4c7e; font-weight: 700; }
+      .place-g { font-size: 18px; fill: #8a6017; font-weight: 700; }
+      .tag { font-size: 13.5px; fill: #6e675c; font-weight: 600; }
+      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }
+      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.42; }
+      .river-accent { fill: none; stroke: #4a6b7c; stroke-width: 2; stroke-dasharray: 7 5; opacity: 0.55; }
+      .past-track { fill: none; stroke: #9e9382; stroke-width: 4.2; stroke-dasharray: 6 5; opacity: 0.56; stroke-linecap: round; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f6f1e6"/>
+  <path class="contour" d="M-20,96 C180,62 320,140 520,100 C720,60 830,122 980,88"/>
+  <path class="contour" d="M-20,462 C200,425 350,498 570,452 C755,418 865,482 980,446"/>
+  <!-- Left & Right 100m Sheer Cliffs (8m Narrow Gorge) -->
+  <polygon points="0,40 315,72 355,260 328,540 0,540" fill="#cfc3aa" stroke="#6e675c" stroke-width="2.4"/>
+  <polygon points="960,40 645,72 605,260 632,540 960,540" fill="#cfc3aa" stroke="#6e675c" stroke-width="2.4"/>
+  <text x="155" y="138" text-anchor="middle" class="serif place">百米绝壁（西崖）</text>
+  <text x="805" y="138" text-anchor="middle" class="serif place">百米绝壁（东崖）</text>
+
+  <!-- Narrow 8m Gorge + Wooden Bridge -->
+  <rect x="335" y="396" width="290" height="24" rx="4" fill="#8f6a43" stroke="#2c261f" stroke-width="2"/>
+  <text x="480" y="458" text-anchor="middle" class="serif place-r" font-size="22">宽仅 8 米“一线天”木桥</text>
+
+  <!-- Cliff Climb Vertical Path on Left Sheer Wall -->
+  <path id="wg-cliff-climb" d="M312,475 C322,360 330,245 316,125" fill="none" stroke="#c31b1b" stroke-width="4.5" stroke-dasharray="7 5" opacity="0.72"/>
+  <text x="148" y="315" text-anchor="middle" class="serif place-r">苗族战士“云贵川”</text>
+  <text x="148" y="344" text-anchor="middle" class="sans tag">徒手攀崖 · 绑腿吊兵居高临下</text>
+
+</svg>

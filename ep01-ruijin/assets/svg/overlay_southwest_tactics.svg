@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <title>赣南粤北西南突围矢量叠加层</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <marker id="arr-ink" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#3a332c"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .kicker { font-size: 15px; fill: #8a2a22; letter-spacing: 3px; font-weight: 600; }
+      .h1 { font-size: 32px; fill: #2c261f; font-weight: 700; }
+      .h2 { font-size: 22px; fill: #2c261f; font-weight: 700; }
+      .body { font-size: 16px; fill: #3a332c; }
+      .muted { font-size: 13px; fill: #6e675c; }
+      .stamp { fill: none; stroke: #c31b1b; stroke-width: 2.2; }
+    </style>
+  </defs>
+
+  <!-- North & East KMT Central Army pressure zone -->
+  <path d="M350,82 C520,56 760,96 860,210" fill="none" stroke="#2b4c7e" stroke-width="4" stroke-dasharray="10 6"/>
+  <rect x="520" y="46" width="262" height="36" rx="18" fill="rgba(43,76,126,0.9)"/>
+  <text x="651" y="70" text-anchor="middle" class="sans" font-size="16" font-weight="700" fill="#fffdf8">北/东面：蒋介石嫡系中央军</text>
+
+  <!-- Ruijin & Yudu & Luotang pins -->
+  <circle cx="675" cy="242" r="9" fill="#c31b1b" stroke="#fbf7ef" stroke-width="2.5"/>
+  <rect x="690" y="224" width="66" height="30" rx="4" fill="rgba(251,247,239,0.92)" stroke="#c31b1b"/>
+  <text x="723" y="245" text-anchor="middle" class="serif" font-size="18" font-weight="700" fill="#2c261f">瑞金</text>
+
+  <circle cx="486" cy="285" r="10" fill="#c31b1b" stroke="#fbf7ef" stroke-width="2.5"/>
+  <rect x="424" y="236" width="124" height="32" rx="4" fill="rgba(195,27,27,0.92)"/>
+  <text x="486" y="258" text-anchor="middle" class="serif" font-size="17" font-weight="700" fill="#fffdf8">于都（集结）</text>
+
+  <!-- Ruijin -> Yudu -> Southwest arrow -->
+  <path d="M664,246 C600,265 552,276 502,284" fill="none" stroke="#c31b1b" stroke-width="4" stroke-dasharray="8 5" marker-end="url(#arr-red)"/>
+  <path d="M475,296 C410,342 325,392 212,456" fill="none" stroke="#c31b1b" stroke-width="5.5" marker-end="url(#arr-red)"/>
+
+  <!-- Luotang secret point -->
+  <circle cx="386" cy="434" r="8" fill="#b0893e" stroke="#fbf7ef" stroke-width="2.2"/>
+  <rect x="402" y="418" width="142" height="32" rx="4" fill="rgba(251,247,239,0.94)" stroke="#b0893e" stroke-width="1.6"/>
+  <text x="473" y="440" text-anchor="middle" class="serif" font-size="16" font-weight="700" fill="#8a6017">罗塘（密谈点）</text>
+
+  <!-- Southwest Yue Army Gap -->
+  <rect x="74" y="468" width="296" height="38" rx="19" fill="rgba(176,137,62,0.92)"/>
+  <text x="222" y="493" text-anchor="middle" class="sans" font-size="16" font-weight="700" fill="#fffdf8">西南出口：陈济棠粤军（后撤40华里）</text>
+
+</svg>

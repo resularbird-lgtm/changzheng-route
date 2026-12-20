@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" class="v7-svg">
+  <title>通道刹车至黎平焊死方向盘</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .place { font-size: 20px; fill: #2c261f; font-weight: 700; }
+      .place-r { font-size: 22px; fill: #c31b1b; font-weight: 700; }
+      .place-b { font-size: 19px; fill: #2b4c7e; font-weight: 700; }
+      .place-g { font-size: 19px; fill: #8a6017; font-weight: 700; }
+      .tag { font-size: 15px; fill: #6e675c; font-weight: 600; }
+      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }
+      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.42; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f6f1e6"/>
+  <path class="contour" d="M-20,88 C170,56 300,136 490,96 C695,56 820,118 980,84"/>
+  <path class="contour" d="M-20,456 C190,418 340,492 560,446 C745,412 855,478 980,442"/>
+  <path class="contour" d="M130,-10 C160,150 96,340 165,550" opacity="0.45"/>
+  <path class="contour" d="M800,-10 C768,160 842,360 775,550" opacity="0.45"/>
+
+  <!-- Spine route from Tongdao -> Liping -> Zunyi -->
+  <path data-step="1" data-anim="draw" d="M815,392 C730,375 655,345 568,315" fill="none" stroke="#c31b1b" stroke-width="6.5" stroke-linecap="round" pathLength="1" marker-end="url(#arr-red)"/>
+  <circle cx="815" cy="392" r="9" fill="#c31b1b"/><text x="815" y="432" text-anchor="middle" class="serif place">12.12 通道</text>
+  <text x="720" y="328" text-anchor="middle" class="sans tag" data-step="1" data-anim="fade">紧急刹车</text>
+
+  <!-- Liping lock node -->
+  <g data-step="2" data-anim="fade">
+    <circle cx="556" cy="310" r="24" fill="rgba(195,27,27,0.14)" stroke="#c31b1b" stroke-width="3"/>
+    <circle cx="556" cy="310" r="9" fill="#c31b1b"/>
+    <text x="556" y="362" text-anchor="middle" class="serif place-r">12.18 黎平决议</text>
+  </g>
+  <!-- Rejected rebound back to Hunan -->
+  <path data-step="2" data-anim="draw" d="M562,286 C585,210 618,155 660,108" fill="none" stroke="#8a7f70" stroke-width="3.5" stroke-dasharray="7 5" pathLength="1"/>
+  <g data-step="2" data-anim="fade" transform="translate(612,188)">
+    <path d="M-16,-16 L16,16 M16,-16 L-16,16" stroke="#c31b1b" stroke-width="5" stroke-linecap="round"/>
+    <text x="26" y="6" class="sans tag">彻底否决折返</text>
+  </g>
+
+  <!-- Welded steering wheel thrust to Zunyi -->
+  <path data-step="3" data-anim="draw" d="M532,302 C410,262 295,215 168,156" fill="none" stroke="#c31b1b" stroke-width="8" stroke-linecap="round" pathLength="1" marker-end="url(#arr-red)"/>
+  <circle cx="152" cy="148" r="11" fill="#c31b1b" stroke="#fbf7ef" stroke-width="2.5" data-step="3" data-anim="fade"/>
+  <text x="152" y="114" text-anchor="middle" class="serif place-r" font-size="26" data-step="3" data-anim="fade">黔北 · 遵义</text>
+
+</svg>

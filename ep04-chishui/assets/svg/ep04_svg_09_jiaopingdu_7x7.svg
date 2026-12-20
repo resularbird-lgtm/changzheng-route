@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" class="v7-svg">
+  <title>皎平渡七条船七天七夜渡江奇迹</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .place { font-size: 19px; fill: #2c261f; font-weight: 700; }
+      .place-r { font-size: 21px; fill: #c31b1b; font-weight: 700; }
+      .place-b { font-size: 18px; fill: #2b4c7e; font-weight: 700; }
+      .place-g { font-size: 18px; fill: #8a6017; font-weight: 700; }
+      .tag { font-size: 14px; fill: #6e675c; font-weight: 600; }
+      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }
+      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.42; }
+      .river-accent { fill: none; stroke: #4a6b7c; stroke-width: 2; stroke-dasharray: 7 5; opacity: 0.55; }
+      .past-track { fill: none; stroke: #9e9382; stroke-width: 4; stroke-dasharray: 6 5; opacity: 0.58; stroke-linecap: round; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f6f1e6"/>
+  <path class="contour" d="M-20,92 C175,58 310,138 500,98 C705,58 825,120 980,86"/>
+  <path class="contour" d="M-20,458 C195,420 345,494 565,448 C750,414 860,480 980,444"/>
+
+  <!-- River channel -->
+  <path class="river" d="M40,270 C280,235 660,305 920,260" stroke-width="92"/>
+  <text x="860" y="206" text-anchor="end" class="serif place-b">金沙江 · 皎平渡</text>
+
+  <!-- 7 Little Boat Icons Shuttling -->
+  <g data-step="1" data-anim="fade" fill="#b0893e" stroke="#2c261f" stroke-width="1.8">
+    <path d="M135,270 L185,270 L175,284 L145,284 Z"/>
+    <path d="M245,256 L295,256 L285,270 L255,270 Z"/>
+    <path d="M355,278 L405,278 L395,292 L365,292 Z"/>
+    <path d="M465,260 L515,260 L505,274 L475,274 Z"/>
+    <path d="M575,282 L625,282 L615,296 L585,296 Z"/>
+    <path d="M685,264 L735,264 L725,278 L695,278 Z"/>
+    <path d="M795,272 L845,272 L835,286 L805,286 Z"/>
+  </g>
+
+  <!-- Top & Bottom Clean Big Numbers -->
+  <g data-step="1" data-anim="fade">
+    <text x="195" y="128" text-anchor="middle" class="serif place-r" font-size="42">7 条木船</text>
+    <text x="480" y="128" text-anchor="middle" class="serif place" font-size="42">30+ 船工</text>
+    <text x="765" y="128" text-anchor="middle" class="serif place-r" font-size="42">7 天 7 夜</text>
+  </g>
+
+  <!-- South -> North Crossing Arrow -->
+  <path data-step="2" data-anim="draw" d="M480,418 L480,178" fill="none" stroke="#c31b1b" stroke-width="7" stroke-dasharray="10 6" pathLength="1" marker-end="url(#arr-red)"/>
+  <text x="480" y="468" text-anchor="middle" class="serif place-r" font-size="26" data-step="2" data-anim="fade">两三万中央红军全部安全北渡</text>
+
+</svg>

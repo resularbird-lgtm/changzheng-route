@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320">
+  <rect width="480" height="320" fill="#f3ecde"/>
+  <rect x="12" y="12" width="456" height="296" rx="6" fill="#fbf7ef" stroke="#c8bc9f" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <rect x="145" y="34" width="190" height="28" rx="14" fill="#8a6017"/>
+  <text x="240" y="53" text-anchor="middle" font-family="PingFang SC,Noto Sans SC,sans-serif" font-size="13" font-weight="700" fill="#fffdf8">旧址与山川实拍</text>
+  <rect x="182" y="102" width="116" height="82" rx="4" fill="#e7dfd0" stroke="#8a7f70" stroke-width="2"/><path d="M188,176 L218,140 L242,162 L264,132 L292,176 Z" fill="#c8bc9f"/>
+  <text x="240" y="236" text-anchor="middle" font-family="Songti SC,Noto Serif SC,serif" font-size="22" font-weight="700" fill="#2c261f">娄山关（1967 历史实拍）</text>
+  <text x="240" y="262" text-anchor="middle" font-family="PingFang SC,Noto Sans SC,sans-serif" font-size="13" fill="#6e675c">雄关漫道真如铁，而今迈步从头越</text>
+  <text x="240" y="290" text-anchor="middle" font-family="PingFang SC,Noto Sans SC,sans-serif" font-size="11" fill="#8a2a22">运行 python3 scripts/fetch_ep04_evidence.py 自动拉取高清史料原图</text>
+</svg>

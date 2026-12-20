@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" class="v8-svg">
+  <title>兵棋推演④：张国焘拖延一月导致松潘官道被封、被迫走草地</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <marker id="arr-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#4b6b4d"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .place { font-size: 18px; fill: #2c261f; font-weight: 700; }
+      .place-r { font-size: 20px; fill: #c31b1b; font-weight: 700; }
+      .place-b { font-size: 18px; fill: #2b4c7e; font-weight: 700; }
+      .place-g { font-size: 18px; fill: #8a6017; font-weight: 700; }
+      .tag { font-size: 13.5px; fill: #6e675c; font-weight: 600; }
+      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }
+      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.42; }
+      .river-accent { fill: none; stroke: #4a6b7c; stroke-width: 2; stroke-dasharray: 7 5; opacity: 0.55; }
+      .past-track { fill: none; stroke: #9e9382; stroke-width: 4.2; stroke-dasharray: 6 5; opacity: 0.56; stroke-linecap: round; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f6f1e6"/>
+  <path class="contour" d="M-20,96 C180,62 320,140 520,100 C720,60 830,122 980,88"/>
+  <path class="contour" d="M-20,462 C200,425 350,498 570,452 C755,418 865,482 980,446"/>
+  <!-- East: Green Official Songpan Road -->
+  <path d="M320,468 C450,410 565,335 660,210 C695,162 725,115 748,54" fill="none" stroke="#4b6b4d" stroke-width="12" opacity="0.34" stroke-linecap="round"/>
+  <path d="M320,468 C450,410 565,335 660,210 C695,162 725,115 748,54" fill="none" stroke="#4b6b4d" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#arr-green)"/>
+  <text x="728" y="268" text-anchor="middle" class="serif place" fill="#3a573c" font-size="21">原计划：松潘大路</text>
+  <text x="728" y="296" text-anchor="middle" class="sans tag">有粮 · 有村落 · 易通行</text>
+
+  <!-- West: Dark Swamp Grassland Zone -->
+  <ellipse cx="268" cy="215" rx="185" ry="138" fill="rgba(96,84,62,0.16)" stroke="#7a6849" stroke-width="2.4" stroke-dasharray="7 5"/>
+  <text x="268" y="114" text-anchor="middle" class="serif place-g" font-size="22">松潘若尔盖死亡草地</text>
+  <text x="268" y="142" text-anchor="middle" class="sans tag">海拔3500m · 七分水三分草 · 无粮无柴</text>
+
+  <!-- Red Forced Detour Track into Swamp -->
+  <path id="wg-swamp-red" d="M320,468 C295,385 268,315 268,215 C268,145 318,95 420,58" fill="none" stroke="#c31b1b" stroke-width="6" stroke-dasharray="10 6" opacity="0.72"/>
+  <circle cx="320" cy="468" r="8" fill="#c31b1b"/><text x="342" y="476" class="serif place">毛儿盖出发</text>
+  <circle cx="430" cy="54" r="8" fill="#c31b1b"/><text x="452" y="60" class="serif place-r">包座突围出口</text>
+
+</svg>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <rect width="960" height="540" fill="#f3ecde"/>
+  <rect x="20" y="20" width="920" height="500" rx="10" fill="#fbf7ef" stroke="#cfc2a7" stroke-width="2" stroke-dasharray="8 6"/>
+  <path d="M20,410 Q220,310 420,375 T760,335 L940,385 L940,520 L20,520 Z" fill="#e6dcc8" opacity="0.55"/>
+  <path d="M20,455 Q290,375 560,425 T940,415 L940,520 L20,520 Z" fill="#d9ccb2" opacity="0.5"/>
+  <rect x="360" y="54" width="240" height="34" rx="17" fill="#8a2a22"/>
+  <text x="480" y="76" text-anchor="middle" font-family="PingFang SC,Noto Sans SC,sans-serif" font-size="14" font-weight="700" fill="#fffdf8">水墨总述待出图 · P20 (13/16)</text>
+  <text x="480" y="168" text-anchor="middle" font-family="Songti SC,Noto Serif SC,serif" font-size="38" font-weight="700" fill="#2c261f">松潘草地黑泥潭</text>
+  <text x="480" y="222" text-anchor="middle" font-family="PingFang SC,Noto Sans SC,sans-serif" font-size="16" fill="#4f473d">灰暗阴冷的松潘大草地，无边水洼与枯黄草墩之间，几名红军战士合力用长竹竿拉</text>
+  <text x="480" y="250" text-anchor="middle" font-family="PingFang SC,Noto Sans SC,sans-serif" font-size="16" fill="#4f473d">起陷进黑泥潭的战友</text>
+  <rect x="190" y="302" width="580" height="44" rx="6" fill="#f0e7d4" stroke="#d5c7a7"/>
+  <text x="480" y="329" text-anchor="middle" font-family="monospace" font-size="14" fill="#8a2a22">assets/art/ep05_art_13_grassland_swamp_trap.jpg</text>
+  <text x="480" y="388" text-anchor="middle" font-family="PingFang SC,Noto Sans SC,sans-serif" font-size="13.5" fill="#6e675c">本地 ComfyUI 按 data/ep05-art-prompts.json 出图后运行 python3 scripts/import_ep05_art.py 自动替换</text>
+</svg>

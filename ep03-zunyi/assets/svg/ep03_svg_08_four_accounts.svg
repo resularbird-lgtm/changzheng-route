@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" class="v7-svg">
+  <title>毛泽东发言清算四笔血账</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .place { font-size: 20px; fill: #2c261f; font-weight: 700; }
+      .place-r { font-size: 22px; fill: #c31b1b; font-weight: 700; }
+      .place-b { font-size: 19px; fill: #2b4c7e; font-weight: 700; }
+      .place-g { font-size: 19px; fill: #8a6017; font-weight: 700; }
+      .tag { font-size: 15px; fill: #6e675c; font-weight: 600; }
+      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }
+      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.42; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f6f1e6"/>
+  <path class="contour" d="M-20,88 C170,56 300,136 490,96 C695,56 820,118 980,84"/>
+  <path class="contour" d="M-20,456 C190,418 340,492 560,446 C745,412 855,478 980,442"/>
+  <path class="contour" d="M130,-10 C160,150 96,340 165,550" opacity="0.45"/>
+  <path class="contour" d="M800,-10 C768,160 842,360 775,550" opacity="0.45"/>
+
+  <!-- Connected chain of 4 fatal mistakes liquidated -->
+  <path data-step="1" data-anim="draw" d="M135,270 L825,270" fill="none" stroke="#c31b1b" stroke-width="5" stroke-dasharray="10 6" pathLength="1"/>
+
+  <g data-step="1" data-anim="fade" transform="translate(155,270)">
+    <circle r="44" fill="#fbf7ef" stroke="#c31b1b" stroke-width="3"/>
+    <text y="-4" text-anchor="middle" class="serif place-r">① 广昌</text>
+    <text y="20" text-anchor="middle" class="sans tag">阵地死守</text>
+  </g>
+  <g data-step="1" data-anim="fade" transform="translate(372,270)">
+    <circle r="44" fill="#fbf7ef" stroke="#c31b1b" stroke-width="3"/>
+    <text y="-4" text-anchor="middle" class="serif place-r">② 瑞金</text>
+    <text y="20" text-anchor="middle" class="sans tag">搬家逃跑</text>
+  </g>
+  <g data-step="2" data-anim="fade" transform="translate(588,270)">
+    <circle r="44" fill="#fbf7ef" stroke="#c31b1b" stroke-width="3"/>
+    <text y="-4" text-anchor="middle" class="serif place-r">③ 湘江</text>
+    <text y="20" text-anchor="middle" class="sans tag">错失四天</text>
+  </g>
+  <g data-step="3" data-anim="fade" transform="translate(805,270)">
+    <circle r="44" fill="#f2dfd9" stroke="#c31b1b" stroke-width="3.5"/>
+    <text y="-4" text-anchor="middle" class="serif place-r">④ 湘西</text>
+    <text y="20" text-anchor="middle" class="sans tag">硬钻口袋</text>
+  </g>
+  <text x="480" y="128" text-anchor="middle" class="serif place" font-size="26" data-step="1" data-anim="fade">不谈空洞理论 · 逐笔清算血账</text>
+  <text x="480" y="422" text-anchor="middle" class="serif place-r" font-size="22" data-step="3" data-anim="fade">句句戳中要害 → 彻底扭转军事路线</text>
+
+</svg>

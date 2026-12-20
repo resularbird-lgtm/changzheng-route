@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" class="v8-svg">
+  <title>动态对照：两万疲师对八万雄师</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <marker id="arr-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#4b6b4d"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .place { font-size: 18px; fill: #2c261f; font-weight: 700; }
+      .place-r { font-size: 20px; fill: #c31b1b; font-weight: 700; }
+      .place-b { font-size: 18px; fill: #2b4c7e; font-weight: 700; }
+      .place-g { font-size: 18px; fill: #8a6017; font-weight: 700; }
+      .tag { font-size: 13.5px; fill: #6e675c; font-weight: 600; }
+      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }
+      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.42; }
+      .river-accent { fill: none; stroke: #4a6b7c; stroke-width: 2; stroke-dasharray: 7 5; opacity: 0.55; }
+      .past-track { fill: none; stroke: #9e9382; stroke-width: 4.2; stroke-dasharray: 6 5; opacity: 0.56; stroke-linecap: round; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f6f1e6"/>
+  <path class="contour" d="M-20,96 C180,62 320,140 520,100 C720,60 830,122 980,88"/>
+  <path class="contour" d="M-20,462 C200,425 350,498 570,452 C755,418 865,482 980,446"/>
+  <text x="480" y="64" text-anchor="middle" class="serif place" font-size="28">1935.6 懋功会师 · 实力悬殊与路线分歧</text>
+  <!-- Left: Central Red Army (1st Front) -->
+  <g data-step="1" data-anim="fade">
+    <rect x="64" y="108" width="380" height="352" rx="12" fill="#f5e2dd" stroke="#c31b1b" stroke-width="2.6"/>
+    <text x="254" y="158" text-anchor="middle" class="serif place-r" font-size="25">中央红军（一方面军）</text>
+    <text x="254" y="226" text-anchor="middle" class="serif place-r" font-size="48">约 2 万余人</text>
+    <text x="254" y="274" text-anchor="middle" class="sans tag">历经湘江、赤水、雪山血战疲师</text>
+    <line x1="108" y1="308" x2="400" y2="308" stroke="#c31b1b" stroke-width="1.5" opacity="0.4"/>
+    <text x="254" y="358" text-anchor="middle" class="serif place-r" font-size="22">坚持北上川陕甘</text>
+    <text x="254" y="396" text-anchor="middle" class="sans place">抢占松潘官道 · 背靠抗日前线</text>
+  </g>
+  <!-- Right: 4th Front Army -->
+  <g data-step="2" data-anim="fade">
+    <rect x="516" y="108" width="380" height="352" rx="12" fill="#e6ecf3" stroke="#2b4c7e" stroke-width="2.6"/>
+    <text x="706" y="158" text-anchor="middle" class="serif place-b" font-size="25">张国焘部（四方面军）</text>
+    <text x="706" y="226" text-anchor="middle" class="serif place-b" font-size="48">约 8 万余人</text>
+    <text x="706" y="274" text-anchor="middle" class="sans tag">兵强马壮 · 粮足弹丰 · 装备齐全</text>
+    <line x1="560" y1="308" x2="852" y2="308" stroke="#2b4c7e" stroke-width="1.5" opacity="0.4"/>
+    <text x="706" y="358" text-anchor="middle" class="serif place-b" font-size="22">主张南下川康</text>
+    <text x="706" y="396" text-anchor="middle" class="sans place">按兵拖延一月 · 错失松潘战机</text>
+  </g>
+  <text x="480" y="294" text-anchor="middle" class="serif place" font-size="30" data-step="2" data-anim="fade">VS</text>
+
+</svg>

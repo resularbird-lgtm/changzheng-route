@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <title>罗塘五项协议核心条文</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <marker id="arr-ink" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#3a332c"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .kicker { font-size: 15px; fill: #8a2a22; letter-spacing: 3px; font-weight: 600; }
+      .h1 { font-size: 32px; fill: #2c261f; font-weight: 700; }
+      .h2 { font-size: 22px; fill: #2c261f; font-weight: 700; }
+      .body { font-size: 16px; fill: #3a332c; }
+      .muted { font-size: 13px; fill: #6e675c; }
+      .stamp { fill: none; stroke: #c31b1b; stroke-width: 2.2; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f6f1e6"/>
+  <rect x="18" y="18" width="924" height="504" fill="none" stroke="#c8bc9f" stroke-width="1.2"/>
+  <rect x="24" y="24" width="912" height="492" fill="none" stroke="#d8ceb7" stroke-width="0.8" stroke-dasharray="4 3"/>
+  <path d="M18,38 L18,18 L38,18 M922,18 L942,18 L942,38 M18,502 L18,522 L38,522 M922,522 L942,522 L942,502" fill="none" stroke="#c31b1b" stroke-width="2.2"/>
+
+  <text x="64" y="72" class="sans kicker">SECRET TREATY · 1934.10.06–09 寻乌罗塘</text>
+  <text x="64" y="114" class="serif h1">罗塘密约：五项协议核心条文</text>
+  <line x1="64" y1="132" x2="540" y2="132" stroke="#c31b1b" stroke-width="2"/>
+
+  <!-- Document card -->
+  <rect x="64" y="156" width="832" height="330" rx="6" fill="#fbf7ef" stroke="#c8bc9f" stroke-width="1.6"/>
+  <text x="92" y="188" class="sans muted">红军代表：何长工、潘汉年（化名潘健行）　｜　粤军代表：杨幼敏、黄质文等　｜　寻乌·会昌交界罗塘村</text>
+  <line x1="92" y1="202" x2="868" y2="202" stroke="#d8ceb7"/>
+
+  <g transform="translate(96,238)">
+    <circle cx="0" cy="-6" r="14" fill="#c31b1b"/><text x="0" y="0" text-anchor="middle" class="sans" font-size="14" font-weight="700" fill="#fff">1</text>
+    <text x="28" y="0" class="serif" font-size="20" font-weight="700" fill="#2c261f">就地停战</text>
+    <text x="136" y="0" class="sans body">双方取消敌对局面，停止前线武装冲突</text>
+  </g>
+  <g transform="translate(96,288)">
+    <circle cx="0" cy="-6" r="14" fill="#c31b1b"/><text x="0" y="0" text-anchor="middle" class="sans" font-size="14" font-weight="700" fill="#fff">2</text>
+    <text x="28" y="0" class="serif" font-size="20" font-weight="700" fill="#2c261f">互通情报</text>
+    <text x="136" y="0" class="sans body">用有线电通报敌我动态，避免误判交火</text>
+  </g>
+  <g transform="translate(96,338)">
+    <circle cx="0" cy="-6" r="14" fill="#c31b1b"/><text x="0" y="0" text-anchor="middle" class="sans" font-size="14" font-weight="700" fill="#fff">3</text>
+    <text x="28" y="0" class="serif" font-size="20" font-weight="700" fill="#2c261f">解除封锁</text>
+    <text x="136" y="0" class="sans body">互相通商，缓解中央苏区极度缺盐缺药困境</text>
+  </g>
+  <g transform="translate(96,388)">
+    <circle cx="0" cy="-6" r="14" fill="#c31b1b"/><text x="0" y="0" text-anchor="middle" class="sans" font-size="14" font-weight="700" fill="#fff">4</text>
+    <text x="28" y="0" class="serif" font-size="20" font-weight="700" fill="#2c261f">后方医院</text>
+    <text x="136" y="0" class="sans body">必要时红军可在粤军防区设立后方医院并持护照通行</text>
+  </g>
+  <g transform="translate(96,442)">
+    <rect x="-18" y="-26" width="790" height="44" rx="4" fill="#f2dfd9" stroke="#c31b1b" stroke-width="1.4"/>
+    <circle cx="0" cy="-4" r="14" fill="#c31b1b"/><text x="0" y="2" text-anchor="middle" class="sans" font-size="14" font-weight="700" fill="#fff">5</text>
+    <text x="28" y="2" class="serif" font-size="20" font-weight="700" fill="#c31b1b">核心条款 · 互相借道</text>
+    <text x="230" y="2" class="sans" font-size="16" font-weight="700" fill="#8a2a22">红军过境前先打招呼，粤军主动后撤四十华里让路</text>
+  </g>
+
+  <!-- Official red seal -->
+  <g transform="translate(746,232) rotate(12)">
+    <rect width="106" height="106" rx="6" fill="none" stroke="#c31b1b" stroke-width="3" opacity="0.72"/>
+    <rect x="6" y="6" width="94" height="94" rx="3" fill="none" stroke="#c31b1b" stroke-width="1.2" opacity="0.72"/>
+    <text x="53" y="46" text-anchor="middle" class="serif" font-size="26" font-weight="700" fill="#c31b1b" opacity="0.75">罗塘</text>
+    <text x="53" y="82" text-anchor="middle" class="serif" font-size="26" font-weight="700" fill="#c31b1b" opacity="0.75">密约</text>
+  </g>
+
+</svg>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" class="v7-svg">
+  <title>遵义会议20人席位交锋阵营</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .place { font-size: 20px; fill: #2c261f; font-weight: 700; }
+      .place-r { font-size: 22px; fill: #c31b1b; font-weight: 700; }
+      .place-b { font-size: 19px; fill: #2b4c7e; font-weight: 700; }
+      .place-g { font-size: 19px; fill: #8a6017; font-weight: 700; }
+      .tag { font-size: 15px; fill: #6e675c; font-weight: 600; }
+      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }
+      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.42; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f6f1e6"/>
+  <path class="contour" d="M-20,88 C170,56 300,136 490,96 C695,56 820,118 980,84"/>
+  <path class="contour" d="M-20,456 C190,418 340,492 560,446 C745,412 855,478 980,442"/>
+  <path class="contour" d="M130,-10 C160,150 96,340 165,550" opacity="0.45"/>
+  <path class="contour" d="M800,-10 C768,160 842,360 775,550" opacity="0.45"/>
+
+  <!-- Long rectangular conference table -->
+  <rect x="245" y="185" width="380" height="170" rx="8" fill="#e6dcc8" stroke="#6e675c" stroke-width="2.5"/>
+  <text x="435" y="278" text-anchor="middle" class="serif place" font-size="24">柏辉章公馆二楼 · 20人</text>
+
+  <!-- Top side: Bo Gu (Main report) vs Zhou Enlai (Self-criticism) -->
+  <g data-step="1" data-anim="fade">
+    <rect x="255" y="72" width="164" height="72" rx="8" fill="#ece6da" stroke="#6e675c" stroke-width="2"/>
+    <text x="337" y="104" text-anchor="middle" class="serif place">博 古</text>
+    <text x="337" y="130" text-anchor="middle" class="sans tag">主报告：强调客观</text>
+
+    <rect x="448" y="72" width="174" height="72" rx="8" fill="#f5ecd6" stroke="#b0893e" stroke-width="2.2"/>
+    <text x="535" y="104" text-anchor="middle" class="serif place-g">周恩来</text>
+    <text x="535" y="130" text-anchor="middle" class="sans tag">副报告：主动揽责</text>
+  </g>
+
+  <!-- Bottom side: Mao + Zhang Wentian + Wang Jiaxiang + Generals -->
+  <g data-step="2" data-anim="fade">
+    <rect x="170" y="395" width="530" height="84" rx="10" fill="#f2dfd9" stroke="#c31b1b" stroke-width="2.8"/>
+    <text x="435" y="432" text-anchor="middle" class="serif place-r" font-size="23">毛泽东 · 张闻天 · 王稼祥 · 朱德 · 彭德怀</text>
+    <text x="435" y="462" text-anchor="middle" class="sans tag">“反报告” ＋ 系统清算军事错误</text>
+  </g>
+  <path data-step="2" data-anim="draw" d="M350,390 L338,154" fill="none" stroke="#c31b1b" stroke-width="5" stroke-dasharray="8 5" pathLength="1" marker-end="url(#arr-red)"/>
+
+  <!-- Far right corner: Li De isolated by doorway -->
+  <g data-step="3" data-anim="fade">
+    <rect x="742" y="218" width="152" height="104" rx="8" fill="#e4ddd0" stroke="#6e675c" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="818" y="264" text-anchor="middle" class="serif place">李 德</text>
+    <text x="818" y="294" text-anchor="middle" class="sans tag">门边独坐抽烟</text>
+  </g>
+
+</svg>

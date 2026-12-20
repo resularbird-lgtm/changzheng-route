@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" class="v8-svg">
+  <title>共享沙盘全景：川西百日生死边缘大突围</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <marker id="arr-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#4b6b4d"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .place { font-size: 18px; fill: #2c261f; font-weight: 700; }
+      .place-r { font-size: 20px; fill: #c31b1b; font-weight: 700; }
+      .place-b { font-size: 18px; fill: #2b4c7e; font-weight: 700; }
+      .place-g { font-size: 18px; fill: #8a6017; font-weight: 700; }
+      .tag { font-size: 13.5px; fill: #6e675c; font-weight: 600; }
+      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }
+      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.42; }
+      .river-accent { fill: none; stroke: #4a6b7c; stroke-width: 2; stroke-dasharray: 7 5; opacity: 0.55; }
+      .past-track { fill: none; stroke: #9e9382; stroke-width: 4.2; stroke-dasharray: 6 5; opacity: 0.56; stroke-linecap: round; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f6f1e6"/>
+  <path class="contour" d="M-20,96 C180,62 320,140 520,100 C720,60 830,122 980,88"/>
+  <path class="contour" d="M-20,462 C200,425 350,498 570,452 C755,418 865,482 980,446"/>
+  <!-- East Forbidden Zone: Rich Sichuan Basin & Chengdu Plain -->
+  <ellipse cx="695" cy="292" rx="185" ry="132" fill="rgba(43,76,126,0.09)" stroke="#2b4c7e" stroke-width="2.2" stroke-dasharray="8 6"/>
+  <text x="695" y="282" text-anchor="middle" class="serif place-b" font-size="22">富饶四川盆地</text>
+  <text x="695" y="310" text-anchor="middle" class="sans tag">成都平原 · 川军二十余万重兵</text>
+
+  <!-- South Jinsha River -->
+  <path class="river" d="M75,478 C175,498 285,492 425,452 C540,420 695,435 905,400" stroke-width="20"/>
+  <text x="112" y="468" class="serif tag" fill="#4a6b7c">金沙江</text>
+
+  <!-- Dadu River cutting West -> Southeast -->
+  <path class="river" d="M238,168 C278,225 316,272 292,342 C355,358 432,374 510,398" stroke-width="16"/>
+  <text x="412" y="358" class="serif tag" fill="#4a6b7c">大渡河</text>
+
+  <!-- Highland Western Edge Contour Shade -->
+  <path d="M60,40 L450,40 C398,170 368,288 338,440 L60,440 Z" fill="rgba(176,137,62,0.06)"/>
+  <text x="95" y="88" class="serif tag" fill="#8a6017">川西高原边缘</text>
+
+  <!-- Shared Locked Anchor Nodes -->
+  <circle cx="245" cy="488" r="5" fill="#6e675c"/><text x="232" y="514" text-anchor="middle" class="sans tag">金沙江渡口</text>
+  <circle cx="268" cy="412" r="5" fill="#6e675c"/><text x="252" y="418" text-anchor="end" class="serif place">大凉山·彝海</text>
+  <circle cx="292" cy="342" r="5" fill="#6e675c"/><text x="276" y="348" text-anchor="end" class="serif place">安顺场</text>
+  <circle cx="316" cy="278" r="5" fill="#6e675c"/><text x="300" y="284" text-anchor="end" class="serif place">泸定桥</text>
+  <circle cx="344" cy="224" r="5" fill="#6e675c"/><text x="328" y="230" text-anchor="end" class="serif place">夹金山</text>
+  <circle cx="366" cy="186" r="5" fill="#6e675c"/><text x="382" y="192" class="serif place">懋功</text>
+  <circle cx="388" cy="118" r="5" fill="#6e675c"/><text x="372" y="124" text-anchor="end" class="serif place">松潘草地</text>
+  <circle cx="515" cy="134" r="5" fill="#2b4c7e"/><text x="530" y="140" class="sans place-b">松潘城</text>
+  <circle cx="524" cy="42" r="5" fill="#6e675c"/><text x="542" y="48" class="serif place">哈达铺</text>
+
+  <path data-step="1" data-anim="draw" d="M245,488 C252,458 260,434 268,412 C276,386 284,364 292,342" fill="none" stroke="#c31b1b" stroke-width="5.5" pathLength="1"/>
+  <path data-step="1" data-anim="draw" d="M292,342 C302,318 310,298 316,278" fill="none" stroke="#c31b1b" stroke-width="6" pathLength="1"/>
+  <path data-step="2" data-anim="draw" d="M316,278 C326,258 335,240 344,224 C352,208 359,196 366,186" fill="none" stroke="#c31b1b" stroke-width="6.5" pathLength="1"/>
+  <path data-step="2" data-anim="draw" d="M366,186 C372,162 378,138 388,118 C402,106 418,98 432,92" fill="none" stroke="#c31b1b" stroke-width="7" pathLength="1"/>
+  <path data-step="3" data-anim="draw" d="M432,92 C446,80 458,72 468,66 C486,56 506,48 524,42" fill="none" stroke="#c31b1b" stroke-width="7.5" pathLength="1" marker-end="url(#arr-red)"/>
+  <g data-step="3" data-anim="fade">
+    <rect x="498" y="388" width="388" height="48" rx="24" fill="rgba(195,27,27,0.12)" stroke="#c31b1b" stroke-width="2.2"/>
+    <text x="692" y="419" text-anchor="middle" class="serif place-r">百日踩着川西绝壁北上 · 彻底跳出包围</text>
+  </g>
+
+</svg>

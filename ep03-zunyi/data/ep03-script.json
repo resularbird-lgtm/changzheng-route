@@ -1,0 +1,2474 @@
+{
+  "schema_version": "v7.0-evidence-deck",
+  "meta": {
+    "project": "地图里的长征",
+    "episode": "EP03_遵义会议",
+    "title": "第三站：转向贵州与遵义会议",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "plate_count": 26,
+    "chapter_count": 8,
+    "line_count": 59,
+    "spoken_chars_total": 2567,
+    "evidence_count": 53,
+    "evidence_breakdown": {
+      "portrait": 23,
+      "doc_quote": 20,
+      "photo": 5,
+      "video_clip": 5
+    }
+  },
+  "timing_config": {
+    "mode": "estimate",
+    "speech_rate": 4.3,
+    "line_base_sec": 0.65,
+    "line_gap_sec": 0.3,
+    "chapter_extra_gap_sec": 0.45,
+    "outro_hold_sec": 2.0,
+    "align_file": null
+  },
+  "style_tokens": {
+    "paper": "#f6f1e6",
+    "cream": "#fbf7ef",
+    "ink": "#2c261f",
+    "red": "#c31b1b",
+    "gold": "#b0893e",
+    "kmt_blue": "#2b4c7e",
+    "photo_grade_css": "saturate(0.76) sepia(0.16) contrast(0.98)"
+  },
+  "chapters": [
+    {
+      "id": "ch01",
+      "name": "通道会议",
+      "plate_count": 3,
+      "plate_ids": [
+        "P01",
+        "P02",
+        "P03"
+      ]
+    },
+    {
+      "id": "ch02",
+      "name": "黎平定音",
+      "plate_count": 3,
+      "plate_ids": [
+        "P04",
+        "P05",
+        "P06"
+      ]
+    },
+    {
+      "id": "ch03",
+      "name": "贵州双枪兵",
+      "plate_count": 3,
+      "plate_ids": [
+        "P07",
+        "P08",
+        "P09"
+      ]
+    },
+    {
+      "id": "ch04",
+      "name": "猴场跨年",
+      "plate_count": 3,
+      "plate_ids": [
+        "P10",
+        "P11",
+        "P12"
+      ]
+    },
+    {
+      "id": "ch05",
+      "name": "强渡乌江",
+      "plate_count": 4,
+      "plate_ids": [
+        "P13",
+        "P14",
+        "P15",
+        "P16"
+      ]
+    },
+    {
+      "id": "ch06",
+      "name": "智取遵义",
+      "plate_count": 3,
+      "plate_ids": [
+        "P17",
+        "P18",
+        "P19"
+      ]
+    },
+    {
+      "id": "ch07",
+      "name": "遵义大辩论",
+      "plate_count": 4,
+      "plate_ids": [
+        "P20",
+        "P21",
+        "P22",
+        "P23"
+      ]
+    },
+    {
+      "id": "ch08",
+      "name": "洗牌交棒",
+      "plate_count": 3,
+      "plate_ids": [
+        "P24",
+        "P25",
+        "P26"
+      ]
+    }
+  ],
+  "plates": [
+    {
+      "id": "P01",
+      "chapter_id": "ch01",
+      "chapter_name": "通道会议",
+      "index_in_chapter": 0,
+      "thumb_label": "湘西送命题",
+      "visual": {
+        "type": "svg_route",
+        "asset": "assets/svg/ep03_svg_01_tongdao_turn.svg",
+        "badge": "动态走线 · 湘西口袋打叉",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L01",
+          "text": "上一集咱们讲到，血战湘江之后，中央红军从出发时的八万六千多人，锐减到了只剩三万多。",
+          "spoken_chars": 37
+        },
+        {
+          "id": "L02",
+          "text": "可比惨败更让人绝望的是，李德和博古竟然还死抱着原计划不放——命令残存的红军继续往北走，去湘西找贺龙会师！",
+          "spoken_chars": 47
+        },
+        {
+          "id": "L03",
+          "text": "这时候摆在面前的是一道送命题：蒋介石早就看穿了这个意图，在湘西张开了一个二十万人的大口袋，布下了四道重兵防线。按原计划继续往北钻，十有八九全军覆没。",
+          "spoken_chars": 68
+        }
+      ],
+      "svg_triggers": [
+        {
+          "line_id": "L02",
+          "phrase": "继续往北走",
+          "step": 1
+        },
+        {
+          "line_id": "L03",
+          "phrase": "全军覆没",
+          "step": 2
+        },
+        {
+          "line_id": "L03",
+          "phrase": "送命题",
+          "step": 3
+        }
+      ],
+      "journal": {
+        "kicker": "通道会议 · P01",
+        "title": "湘江后的送命题",
+        "lines": [
+          {
+            "id": "p01_j1",
+            "line_id": "L01",
+            "before": "湘江后，八万六千人锐减到",
+            "mark": "只剩三万多",
+            "after": "。",
+            "mark_type": "wave"
+          },
+          {
+            "id": "p01_j2",
+            "line_id": "L02",
+            "before": "博古、李德竟仍坚持",
+            "mark": "北上湘西找贺龙",
+            "after": "！",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p01_j3",
+            "line_id": "L03",
+            "before": "二十万口袋布下四道防线，北钻必",
+            "mark": "全军覆没",
+            "after": "。",
+            "mark_type": "circle"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L01",
+            "phrase": "湘江之后"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_bogu.jpg",
+          "fallback_asset": "assets/evidence/ev_person_bogu-fallback.svg",
+          "title": "博古（秦邦宪）",
+          "subtitle": "中共临时中央总负责人",
+          "note": "湘江惨败后仍固守原定北上湘西会师方案，未及时察觉敌军口袋阵。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p01_ev1"
+        },
+        {
+          "trigger": {
+            "line_id": "L02",
+            "phrase": "李德"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_lide.jpg",
+          "fallback_asset": "assets/evidence/ev_person_lide-fallback.svg",
+          "title": "李德（奥托·布劳恩）",
+          "subtitle": "共产国际军事顾问",
+          "note": "坚持按既定战略向湘西推进，与红军前线将领分歧已彻底公开化。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p01_ev2"
+        },
+        {
+          "trigger": {
+            "line_id": "L03",
+            "phrase": "二十万人"
+          },
+          "card_type": "doc_quote",
+          "stamp": "湘西堵截",
+          "title": "蒋介石湘西“口袋阵”部署",
+          "quote": "急调薛岳兵团、湘军何键部及桂军主力于靖县、通道、绥宁、城步构筑四道重兵堵截线，专候红军北上入瓮。",
+          "highlight": "四道重兵堵截线",
+          "credit": "党史文献 · 1934年12月上旬敌情",
+          "id": "p01_ev3"
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "chapter_id": "ch01",
+      "chapter_name": "通道会议",
+      "index_in_chapter": 1,
+      "thumb_label": "恭城书院",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep03_art_01_tongdao_meeting.jpg",
+        "badge": "水墨总述 · 通道会议",
+        "motion": {
+          "from_scale": 1.06,
+          "to_scale": 1.0,
+          "from_x": 0.015,
+          "to_x": -0.012
+        }
+      },
+      "lines": [
+        {
+          "id": "L04",
+          "text": "1934年12月12日，红军抵达湖南西南边陲的通道县。在一座名叫恭城书院的木楼里，中央召开了紧急会议——史称通道会议。",
+          "spoken_chars": 53
+        },
+        {
+          "id": "L05",
+          "text": "会上爆发了激烈争论。博古、李德依然坚持北上湘西；而一直在担架上默默观察的毛泽东，直接摊开地图，提出了彻底改变长征命运的方案：不去湘西了，调头向西，杀进敌军空虚的贵州！",
+          "spoken_chars": 74
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "通道会议 · P02",
+        "title": "12.12 通道紧急会议",
+        "lines": [
+          {
+            "id": "p02_j1",
+            "line_id": "L04",
+            "before": "12月12日湖南通道恭城书院：",
+            "mark": "通道会议",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p02_j2",
+            "line_id": "L05",
+            "before": "毛泽东摊开地图力主：",
+            "mark": "不去湘西，杀进贵州",
+            "after": "！",
+            "mark_type": "dunder"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L04",
+            "phrase": "恭城书院"
+          },
+          "card_type": "doc_quote",
+          "stamp": "会议旧址",
+          "title": "湖南通道 · 恭城书院（通道转兵纪念馆）",
+          "quote": "始建于清嘉庆年间的木构书院。1934年12月12日，中革军委负责人在此召开紧急会议，成为挽救红军的第一步。",
+          "highlight": "挽救红军的第一步",
+          "credit": "全国重点文物保护单位 · 湖南通道",
+          "id": "p02_ev1"
+        },
+        {
+          "trigger": {
+            "line_id": "L05",
+            "phrase": "毛泽东"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_mao.jpg",
+          "fallback_asset": "assets/evidence/ev_person_mao-fallback.svg",
+          "title": "毛泽东（1935年前后）",
+          "subtitle": "力主避实击虚转向贵州",
+          "note": "被排挤出指挥核心后首次在紧要关头提出决定性战略转向方案，赢得多数赞同。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p02_ev2"
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "chapter_id": "ch01",
+      "chapter_name": "通道会议",
+      "index_in_chapter": 2,
+      "thumb_label": "连夜转向",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep03_art_02_night_turn_west.jpg",
+        "badge": "水墨总述 · 连夜西进",
+        "motion": {
+          "from_scale": 1.01,
+          "to_scale": 1.07,
+          "from_x": 0.0,
+          "to_x": -0.018
+        }
+      },
+      "lines": [
+        {
+          "id": "L06",
+          "text": "周恩来、朱德、张闻天、王稼祥全都站在了毛泽东一边。虽然李德气得中途离席，但大部队连夜调转了枪口。",
+          "spoken_chars": 42
+        },
+        {
+          "id": "L07",
+          "text": "这是红军从瑞金出发以来，第一次没有听从李德的瞎指挥。",
+          "spoken_chars": 24
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "通道会议 · P03",
+        "title": "第一次拒绝瞎指挥",
+        "lines": [
+          {
+            "id": "p03_j1",
+            "line_id": "L06",
+            "before": "周恩来、朱德、张闻天、王稼祥",
+            "mark": "集体力挺",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p03_j2",
+            "line_id": "L07",
+            "before": "从瑞金出发以来，第一次",
+            "mark": "不听李德瞎指挥",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L06",
+            "phrase": "周恩来"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_zhou.jpg",
+          "fallback_asset": "assets/evidence/ev_person_zhou-fallback.svg",
+          "title": "周恩来",
+          "subtitle": "中央军委副主席 · 军事统筹",
+          "note": "在通道会议上果断支持毛泽东西进贵州的建议，签发连夜转向电令。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p03_ev1"
+        },
+        {
+          "trigger": {
+            "line_id": "L06",
+            "phrase": "王稼祥"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_wangjiaxiang.jpg",
+          "fallback_asset": "assets/evidence/ev_person_wangjiaxiang-fallback.svg",
+          "title": "王稼祥",
+          "subtitle": "总政治部主任（重伤担架随行）",
+          "note": "行军途中与毛泽东、张闻天反复长谈，率先坚定支持纠正军事路线。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p03_ev2"
+        },
+        {
+          "trigger": {
+            "line_id": "L07",
+            "phrase": "第一次"
+          },
+          "card_type": "doc_quote",
+          "stamp": "绝密电令",
+          "title": "1934年12月12日19时30分“万万火急”电",
+          "quote": "通道会议闭幕当晚，中革军委即向各军团发出西入贵州进军令，大部队连夜脱离湘西口袋。",
+          "highlight": "西入贵州 · 脱离口袋",
+          "credit": "中革军委作战电报档案",
+          "id": "p03_ev3"
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "chapter_id": "ch02",
+      "chapter_name": "黎平定音",
+      "index_in_chapter": 0,
+      "thumb_label": "黎平商铺夜会",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep03_art_03_liping_shop_meeting.jpg",
+        "badge": "水墨总述 · 黎平会议",
+        "motion": {
+          "from_scale": 1.05,
+          "to_scale": 1.0,
+          "from_x": -0.012,
+          "to_x": 0.012
+        }
+      },
+      "lines": [
+        {
+          "id": "L08",
+          "text": "12月15日，红军攻占贵州东大门黎平。可围绕“到底还去不去湘西”的争论并没有结束，博古和李德还不死心，想等甩开追兵再折回湖南。",
+          "spoken_chars": 56
+        },
+        {
+          "id": "L09",
+          "text": "12月18日，中央政治局在黎平翘街一家老商铺的二楼召开了黎平会议。",
+          "spoken_chars": 31
+        },
+        {
+          "id": "L10",
+          "text": "凑巧的是，军事顾问李德当天发高烧没能参会。会议从早吵到晚，博古和毛泽东争得面红耳赤。关键时刻，主持会议的周恩来一锤定音，采纳了毛泽东的意见。",
+          "spoken_chars": 63
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "黎平定音 · P04",
+        "title": "12.18 黎平一锤定音",
+        "lines": [
+          {
+            "id": "p04_j1",
+            "line_id": "L09",
+            "before": "黎平翘街老商铺二楼：",
+            "mark": "黎平会议",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p04_j2",
+            "line_id": "L10",
+            "before": "李德发烧缺席，",
+            "mark": "周恩来一锤定音",
+            "after": "采纳毛主张。",
+            "mark_type": "circle"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L08",
+            "phrase": "黎平"
+          },
+          "card_type": "photo",
+          "asset": "assets/evidence/ev_site_liping_street.jpg",
+          "fallback_asset": "assets/evidence/ev_site_liping_street-fallback.svg",
+          "title": "贵州黎平翘街老街",
+          "subtitle": "1934年12月红军攻占贵州东大门",
+          "note": "黎平会议即在翘街“胡荣顺”商铺二楼召开，现为长征国家文化公园核心旧址。",
+          "credit": "Wikimedia Commons · 实景档案",
+          "id": "p04_ev1"
+        },
+        {
+          "trigger": {
+            "line_id": "L10",
+            "phrase": "李德"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_lide.jpg",
+          "fallback_asset": "assets/evidence/ev_person_lide-fallback.svg",
+          "title": "李德缺席黎平会议",
+          "subtitle": "当天发高烧未到场",
+          "note": "周恩来主持会议从白天激辩至深夜，博古的北上旧案在正式政治局表决中彻底落败。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p04_ev2"
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "chapter_id": "ch02",
+      "chapter_name": "黎平定音",
+      "index_in_chapter": 1,
+      "thumb_label": "焊死方向盘",
+      "visual": {
+        "type": "svg_route",
+        "asset": "assets/svg/ep03_svg_02_liping_lock.svg",
+        "badge": "动态走线 · 黎平决议",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L11",
+          "text": "会议正式通过了白纸黑字的《黎平会议决议》：彻底放弃去湘西找贺龙的原计划，改为向黔北进军，以遵义为中心建立新的川黔边根据地！",
+          "spoken_chars": 55
+        },
+        {
+          "id": "L12",
+          "text": "如果说通道会议是临时紧急刹车，那么黎平会议，就是把方向盘彻底焊死在了贵州方向。",
+          "spoken_chars": 36
+        }
+      ],
+      "svg_triggers": [
+        {
+          "line_id": "L11",
+          "phrase": "放弃",
+          "step": 1
+        },
+        {
+          "line_id": "L11",
+          "phrase": "决议",
+          "step": 2
+        },
+        {
+          "line_id": "L12",
+          "phrase": "贵州方向",
+          "step": 3
+        }
+      ],
+      "journal": {
+        "kicker": "黎平定音 · P05",
+        "title": "《黎平会议决议》",
+        "lines": [
+          {
+            "id": "p05_j1",
+            "line_id": "L11",
+            "before": "白纸黑字：",
+            "mark": "彻底放弃湘西",
+            "after": "，直指黔北遵义！",
+            "mark_type": "dunder"
+          },
+          {
+            "id": "p05_j2",
+            "line_id": "L12",
+            "before": "通道是急刹车，黎平是",
+            "mark": "焊死方向盘",
+            "after": "。",
+            "mark_type": "circle"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L11",
+            "phrase": "黎平会议决议"
+          },
+          "card_type": "doc_quote",
+          "stamp": "政治局决议",
+          "title": "《中央政治局关于战略方针之决定》（1934.12.18）",
+          "quote": "“政治局认为过去在湘西创立新的苏维埃根据地的决定在目前已经是不可能的……决定新的根据地区应该是川黔边地区，在最初应以遵义为中心之地区。”",
+          "highlight": "以遵义为中心之地区",
+          "credit": "中共中央档案馆 · 黎平会议文献",
+          "id": "p05_ev1"
+        },
+        {
+          "trigger": {
+            "line_id": "L12",
+            "phrase": "方向盘"
+          },
+          "card_type": "video_clip",
+          "asset": "assets/clips/clip_01_tongdao_liping.mp4",
+          "fallback_asset": "assets/clips/clip_01_tongdao_liping-fallback.svg",
+          "trim_start": 0.0,
+          "trim_end": 4.0,
+          "title": "黎平古城与会议旧址航拍",
+          "subtitle": "CCTV《伟大远征》02 · 资料影像 4s",
+          "credit": "资料影像来源：CCTV纪录《伟大远征》02",
+          "id": "p05_ev2"
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "chapter_id": "ch02",
+      "chapter_name": "黎平定音",
+      "index_in_chapter": 2,
+      "thumb_label": "轻装穿黔东南",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep03_art_04_qiandongnan_march.jpg",
+        "badge": "水墨总述 · 轻装西进",
+        "motion": {
+          "from_scale": 1.06,
+          "to_scale": 1.0,
+          "from_x": 0.015,
+          "to_x": -0.012
+        }
+      },
+      "lines": [
+        {
+          "id": "L13",
+          "text": "确定放弃湘西后，部队整编轻装，顺着黔东南崇山峻岭一路疾行，把湘西大口袋远远甩在了东北方向。",
+          "spoken_chars": 41
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "黎平定音 · P06",
+        "title": "甩开湘西大口袋",
+        "lines": [
+          {
+            "id": "p06_j1",
+            "line_id": "L13",
+            "before": "黎平整编轻装，把",
+            "mark": "湘西二十万口袋",
+            "after": "远远甩在身后。",
+            "mark_type": "hl"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L13",
+            "phrase": "整编"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_zhangwentian.jpg",
+          "fallback_asset": "assets/evidence/ev_person_zhangwentian-fallback.svg",
+          "title": "张闻天（洛甫）",
+          "subtitle": "中央政治局常委",
+          "note": "自黎平会议起与毛泽东、王稼祥紧密协作，筹备在遵义召开政治局扩大会议总结军事教训。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p06_ev1"
+        }
+      ]
+    },
+    {
+      "id": "P07",
+      "chapter_id": "ch03",
+      "chapter_name": "贵州双枪兵",
+      "index_in_chapter": 0,
+      "thumb_label": "黔军双枪兵",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep03_art_05_double_gun_soldiers.jpg",
+        "badge": "水墨总述 · 王家烈双枪兵",
+        "motion": {
+          "from_scale": 1.01,
+          "to_scale": 1.07,
+          "from_x": 0.0,
+          "to_x": -0.018
+        }
+      },
+      "lines": [
+        {
+          "id": "L14",
+          "text": "你可能会问：湖南不能走，广西不能留，为什么偏偏挑中了贵州？",
+          "spoken_chars": 25
+        },
+        {
+          "id": "L15",
+          "text": "绝对不是因为贵州风景好，而是因为当时统治贵州的军阀王家烈，是整个西南最软的一块柿子。",
+          "spoken_chars": 39
+        },
+        {
+          "id": "L16",
+          "text": "王家烈手底下的黔军，在民国军阀里出了名地被称为“双枪兵”——肩上扛着一支步枪，嘴里叼着一支大烟枪。",
+          "spoken_chars": 42
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "贵州双枪兵 · P07",
+        "title": "最软的柿子：王家烈",
+        "lines": [
+          {
+            "id": "p07_j1",
+            "line_id": "L15",
+            "before": "贵州军阀",
+            "mark": "王家烈",
+            "after": "，西南最软一块柿子。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p07_j2",
+            "line_id": "L16",
+            "before": "黔军外号",
+            "mark": "双枪兵",
+            "after": "：一支步枪 + 一支烟枪。",
+            "mark_type": "circle"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L15",
+            "phrase": "王家烈"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_wangjialie.jpg",
+          "fallback_asset": "assets/evidence/ev_person_wangjialie-fallback.svg",
+          "title": "王家烈（1893–1966）",
+          "subtitle": "贵州省主席 · 国民革命军第25军军长",
+          "note": "1932年《道路月刊》真实肖像。割据贵州但内部派系倾轧、军纪废弛。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p07_ev1"
+        },
+        {
+          "trigger": {
+            "line_id": "L16",
+            "phrase": "双枪兵"
+          },
+          "card_type": "doc_quote",
+          "stamp": "民国史料",
+          "title": "黔军“双枪兵”的真实战斗力",
+          "quote": "1930年代贵州军队官兵吸食鸦片成风，行军打仗离不了烟枪，烟瘾发作即毫无战意，在西南军阀中战斗力垫底。",
+          "highlight": "一支步枪 · 一支大烟枪",
+          "credit": "西南军阀史料汇编",
+          "id": "p07_ev2"
+        }
+      ]
+    },
+    {
+      "id": "P08",
+      "chapter_id": "ch03",
+      "chapter_name": "贵州双枪兵",
+      "index_in_chapter": 1,
+      "thumb_label": "避实击虚态势",
+      "visual": {
+        "type": "svg_route",
+        "asset": "assets/svg/ep03_svg_03_bishi_jixu.svg",
+        "badge": "动态拓扑 · 避实击虚",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L17",
+          "text": "当时贵州穷得叮当响，王家烈养兵全靠收“鸦片特税”，发不出饷就直接发烟土。这支军队官兵普遍吸毒，纪律涣散，而且内部派系天天火并，王家烈自己跟副军长侯之担都互相防备着。",
+          "spoken_chars": 73
+        },
+        {
+          "id": "L18",
+          "text": "更妙的是，王家烈跟陈济棠、白崇禧一样，打心底里防着蒋介石借道吞并贵州。他对红军的真实想法是：“只要你不占我贵阳，赶紧路过滚蛋最好！”",
+          "spoken_chars": 57
+        }
+      ],
+      "svg_triggers": [
+        {
+          "line_id": "L17",
+          "phrase": "贵州",
+          "step": 1
+        },
+        {
+          "line_id": "L18",
+          "phrase": "贵阳",
+          "step": 2
+        }
+      ],
+      "journal": {
+        "kicker": "贵州双枪兵 · P08",
+        "title": "烟土财政与内讧",
+        "lines": [
+          {
+            "id": "p08_j1",
+            "line_id": "L17",
+            "before": "养兵全靠",
+            "mark": "鸦片特税",
+            "after": "，王家烈与侯之担互相防备。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p08_j2",
+            "line_id": "L18",
+            "before": "防着蒋介石入黔，只盼红军",
+            "mark": "赶紧路过走人",
+            "after": "。",
+            "mark_type": "wave"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L17",
+            "phrase": "鸦片特税"
+          },
+          "card_type": "doc_quote",
+          "stamp": "军阀财政",
+          "title": "“发不出饷就发烟土”",
+          "quote": "民国贵州省财政七成以上依赖鸦片过境特税，各路师旅长占地为王、互不统属，防线形同虚设。",
+          "highlight": "七成财政靠烟税",
+          "credit": "贵州近代经济与军阀史档案",
+          "id": "p08_ev1"
+        },
+        {
+          "trigger": {
+            "line_id": "L18",
+            "phrase": "侯之担"
+          },
+          "card_type": "doc_quote",
+          "stamp": "内部火并",
+          "title": "副军长侯之担的乌江“豆腐防线”",
+          "quote": "侯之担盘踞遵义、桐梓一带，与省主席王家烈貌合神离，只顾保存实力，根本不愿为蒋介石死守乌江。",
+          "highlight": "王家烈与侯之担貌合神离",
+          "credit": "黔军内部派系档案",
+          "id": "p08_ev2"
+        }
+      ]
+    },
+    {
+      "id": "P09",
+      "chapter_id": "ch03",
+      "chapter_name": "贵州双枪兵",
+      "index_in_chapter": 2,
+      "thumb_label": "活下来最重要",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep03_art_06_guizhou_warlord_basin.jpg",
+        "badge": "水墨总述 · 黔境破局",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.06,
+          "from_x": -0.015,
+          "to_x": 0.015
+        }
+      },
+      "lines": [
+        {
+          "id": "L19",
+          "text": "所以，毛泽东选贵州，打的是兵法里最经典的一招——避实击虚。在全军覆没的边缘，活下来，比按原计划走重要得多。",
+          "spoken_chars": 45
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "贵州双枪兵 · P09",
+        "title": "避实击虚 · 活下来",
+        "lines": [
+          {
+            "id": "p09_j1",
+            "line_id": "L19",
+            "before": "长征第一次大转向：",
+            "mark": "避实击虚",
+            "after": "，",
+            "mark_type": "circle"
+          },
+          {
+            "id": "p09_j2",
+            "line_id": "L19",
+            "before": "绝境里，",
+            "mark": "活下来比按计划走重要得多",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L19",
+            "phrase": "避实击虚"
+          },
+          "card_type": "doc_quote",
+          "stamp": "战略铁律",
+          "title": "孙子兵法 · 避实击虚",
+          "quote": "避开湘西二十万重兵口袋，专挑军阀内讧、战力垫底的贵州切入——以最小代价换取喘息与重整空间。",
+          "highlight": "避实击虚 · 绝地求生",
+          "credit": "长征路线推演核心法则",
+          "id": "p09_ev1"
+        }
+      ]
+    },
+    {
+      "id": "P10",
+      "chapter_id": "ch04",
+      "chapter_name": "猴场跨年",
+      "index_in_chapter": 0,
+      "thumb_label": "猴场跨年灯火",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep03_art_07_houchang_new_year.jpg",
+        "badge": "水墨总述 · 猴场会议",
+        "motion": {
+          "from_scale": 1.06,
+          "to_scale": 1.0,
+          "from_x": 0.015,
+          "to_x": -0.012
+        }
+      },
+      "lines": [
+        {
+          "id": "L20",
+          "text": "确定西进贵州后，红军一路连克镇远、施秉、黄平，连日行军士气大振。1934年12月31日深夜，部队抵达贵州瓮安的猴场。",
+          "spoken_chars": 51
+        },
+        {
+          "id": "L21",
+          "text": "就在跨年这一夜到1935年1月1日凌晨，中央政治局召开了猴场会议。",
+          "spoken_chars": 31
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "猴场跨年 · P10",
+        "title": "1934.12.31 猴场跨年",
+        "lines": [
+          {
+            "id": "p10_j1",
+            "line_id": "L20",
+            "before": "连克镇远、施秉、黄平，",
+            "mark": "士气大振",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p10_j2",
+            "line_id": "L21",
+            "before": "跨年夜至1935元旦凌晨：",
+            "mark": "猴场会议",
+            "after": "。",
+            "mark_type": "circle"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L20",
+            "phrase": "猴场"
+          },
+          "card_type": "doc_quote",
+          "stamp": "伟大转折前夜",
+          "title": "贵州瓮安 · 猴场会议旧址（宋家大院）",
+          "quote": "1934年12月31日至1935年1月1日凌晨，中央政治局在此跨年开会，被称为“伟大转折的前夜”。",
+          "highlight": "伟大转折的前夜",
+          "credit": "贵州瓮安 · 党史旧址档案",
+          "id": "p10_ev1"
+        },
+        {
+          "trigger": {
+            "line_id": "L21",
+            "phrase": "政治局"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_zhude.jpg",
+          "fallback_asset": "assets/evidence/ev_person_zhude-fallback.svg",
+          "title": "朱德（1886–1976）",
+          "subtitle": "中国工农红军总司令",
+          "note": "在通道、黎平、猴场接连会议中坚决支持毛泽东的战略主张。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p10_ev2"
+        }
+      ]
+    },
+    {
+      "id": "P11",
+      "chapter_id": "ch04",
+      "chapter_name": "猴场跨年",
+      "index_in_chapter": 1,
+      "thumb_label": "收拢军事独断",
+      "visual": {
+        "type": "svg_route",
+        "asset": "assets/svg/ep03_svg_04_houchang_power.svg",
+        "badge": "动态拓扑 · 指挥权收拢",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L22",
+          "text": "别小看这次新年会议，它干了两件大事：第一，决定立刻强渡眼前的乌江天险，直取黔北重镇遵义；",
+          "spoken_chars": 39
+        },
+        {
+          "id": "L23",
+          "text": "第二，也是最具政治锋芒的一条——决议明确写下：“关于作战方针，以及作战时间与地点的选择，军委必须在政治局会议上做报告。”",
+          "spoken_chars": 51
+        },
+        {
+          "id": "L24",
+          "text": "翻译成大白话就是：从1935年第一天起，李德和博古再也不能背着大家关起门来独断专行了！",
+          "spoken_chars": 40
+        }
+      ],
+      "svg_triggers": [
+        {
+          "line_id": "L22",
+          "phrase": "乌江",
+          "step": 1
+        },
+        {
+          "line_id": "L23",
+          "phrase": "政治局会议",
+          "step": 2
+        },
+        {
+          "line_id": "L24",
+          "phrase": "独断专行",
+          "step": 3
+        }
+      ],
+      "journal": {
+        "kicker": "猴场跨年 · P11",
+        "title": "结束独断专行",
+        "lines": [
+          {
+            "id": "p11_j1",
+            "line_id": "L22",
+            "before": "① 决定立刻",
+            "mark": "强渡乌江",
+            "after": "，直取遵义；",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p11_j2",
+            "line_id": "L23",
+            "before": "② 作战方针与时空选择，必须向",
+            "mark": "政治局报告",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L23",
+            "phrase": "决议明确写下"
+          },
+          "card_type": "doc_quote",
+          "stamp": "1935.1.1 原文",
+          "title": "《猴场会议决定》核心条文",
+          "quote": "“关于作战方针，以及作战时间与地点的选择，军委必须在政治局会议上做报告。”——事实上剥夺了李德的军事独断权。",
+          "highlight": "必须在政治局会议上做报告",
+          "credit": "中共中央政治局 · 1935年1月1日",
+          "id": "p11_ev1"
+        },
+        {
+          "trigger": {
+            "line_id": "L24",
+            "phrase": "李德"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_bogu.jpg",
+          "fallback_asset": "assets/evidence/ev_person_bogu-fallback.svg",
+          "title": "“三人团”体制松动",
+          "subtitle": "博古与李德失去关门拍板权",
+          "note": "猴场会议从组织程序上给遵义会议的彻底洗牌铺平了最后一块台阶。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p11_ev2"
+        }
+      ]
+    },
+    {
+      "id": "P12",
+      "chapter_id": "ch04",
+      "chapter_name": "猴场跨年",
+      "index_in_chapter": 2,
+      "thumb_label": "剑指乌江天险",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep03_art_08_march_to_wujiang.jpg",
+        "badge": "水墨总述 · 挺进乌江",
+        "motion": {
+          "from_scale": 1.05,
+          "to_scale": 1.0,
+          "from_x": -0.012,
+          "to_x": 0.012
+        }
+      },
+      "lines": [
+        {
+          "id": "L25",
+          "text": "1935年元旦清晨，憋了一肚子气的红军先头部队精神抖擞，直扑乌江南岸！",
+          "spoken_chars": 32
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "猴场跨年 · P12",
+        "title": "直扑乌江南岸",
+        "lines": [
+          {
+            "id": "p12_j1",
+            "line_id": "L25",
+            "before": "1935元旦清晨，先头部队",
+            "mark": "直扑乌江天险",
+            "after": "。",
+            "mark_type": "hl"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L25",
+            "phrase": "先头部队"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_linbiao.jpg",
+          "fallback_asset": "assets/evidence/ev_person_linbiao-fallback.svg",
+          "title": "林彪（红一军团军团长）",
+          "subtitle": "率红一军团担纲强渡乌江先锋",
+          "note": "命红二师四团抢占江界河、红一师抢占回龙场，多路强渡乌江。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p12_ev1"
+        }
+      ]
+    },
+    {
+      "id": "P13",
+      "chapter_id": "ch05",
+      "chapter_name": "强渡乌江",
+      "index_in_chapter": 0,
+      "thumb_label": "乌江剖面强渡",
+      "visual": {
+        "type": "svg_route",
+        "asset": "assets/svg/ep03_svg_05_wujiang_profile.svg",
+        "badge": "动态剖面 · 250米天险",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L26",
+          "text": "横在红军与遵义之间的，是号称“天险”的乌江。",
+          "spoken_chars": 18
+        },
+        {
+          "id": "L27",
+          "text": "1935年1月1日，红一军团二师四团在团长耿飚、政委杨成武率领下，赶到了江界河渡口。",
+          "spoken_chars": 38
+        },
+        {
+          "id": "L28",
+          "text": "眼前的乌江宽达两百五十米，两岸全是刀削一样的悬崖峭壁，江水浑浊湍急，连一只船都找不到。对岸的山头上，正是黔军副军长侯之担吹嘘“插翅难飞”的防线。",
+          "spoken_chars": 64
+        }
+      ],
+      "svg_triggers": [
+        {
+          "line_id": "L26",
+          "phrase": "乌江",
+          "step": 1
+        },
+        {
+          "line_id": "L27",
+          "phrase": "江界河",
+          "step": 2
+        },
+        {
+          "line_id": "L28",
+          "phrase": "防线",
+          "step": 3
+        }
+      ],
+      "journal": {
+        "kicker": "强渡乌江 · P13",
+        "title": "乌江天险 · 江界河",
+        "lines": [
+          {
+            "id": "p13_j1",
+            "line_id": "L27",
+            "before": "红四团（耿飚、杨成武）抢抵",
+            "mark": "江界河渡口",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p13_j2",
+            "line_id": "L28",
+            "before": "宽250米、绝壁急流且",
+            "mark": "无一只船",
+            "after": "。",
+            "mark_type": "wave"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L26",
+            "phrase": "乌江"
+          },
+          "card_type": "video_clip",
+          "asset": "assets/clips/clip_02_wujiang_aerial.mp4",
+          "fallback_asset": "assets/clips/clip_02_wujiang_aerial-fallback.svg",
+          "trim_start": 0.0,
+          "trim_end": 5.0,
+          "title": "乌江峡谷实景航拍",
+          "subtitle": "CCTV《伟大远征》02 · 资料影像 5s",
+          "credit": "资料影像来源：CCTV纪录《伟大远征》02",
+          "id": "p13_ev1"
+        },
+        {
+          "trigger": {
+            "line_id": "L28",
+            "phrase": "悬崖峭壁"
+          },
+          "card_type": "photo",
+          "asset": "assets/evidence/ev_site_wujiang_river.jpg",
+          "fallback_asset": "assets/evidence/ev_site_wujiang_river-fallback.svg",
+          "title": "贵州余庆 · 乌江峡谷实拍",
+          "subtitle": "“自古乌江称天险”",
+          "note": "江面宽约250米，暗礁密布、漩涡极急，守军已将沿岸民船悉数烧毁或拉至北岸。",
+          "credit": "Wikimedia Commons · 实景档案",
+          "id": "p13_ev2"
+        }
+      ]
+    },
+    {
+      "id": "P14",
+      "chapter_id": "ch05",
+      "chapter_name": "强渡乌江",
+      "index_in_chapter": 1,
+      "thumb_label": "寒夜八勇士",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep03_art_09_wujiang_night_scouts.jpg",
+        "badge": "水墨总述 · 深夜泅渡",
+        "motion": {
+          "from_scale": 1.06,
+          "to_scale": 1.0,
+          "from_x": 0.015,
+          "to_x": -0.012
+        }
+      },
+      "lines": [
+        {
+          "id": "L29",
+          "text": "1月1日深夜，八名战士摸黑下水试渡，江流太急，只漂过几个人潜伏在对岸崖壁下。",
+          "spoken_chars": 34
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "强渡乌江 · P14",
+        "title": "1.1 深夜下水试渡",
+        "lines": [
+          {
+            "id": "p14_j1",
+            "line_id": "L29",
+            "before": "八名勇士寒夜下水，数人潜伏",
+            "mark": "对岸崖壁下",
+            "after": "。",
+            "mark_type": "circle"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L29",
+            "phrase": "八名战士"
+          },
+          "card_type": "doc_quote",
+          "stamp": "先锋奇迹",
+          "title": "寒夜泅渡 · 毛宪等勇士绝壁潜伏",
+          "quote": "严冬乌江水冷刺骨，红四团挑出八名懂水性的年轻战士捆扎驳壳枪与手榴弹摸黑泅渡，数人成功抵岸潜伏在敌碉堡正下方绝壁石缝中一整夜。",
+          "highlight": "潜伏敌碉堡正下方一整夜",
+          "credit": "杨成武回忆录 · 《突破乌江天险》",
+          "id": "p14_ev1"
+        }
+      ]
+    },
+    {
+      "id": "P15",
+      "chapter_id": "ch05",
+      "chapter_name": "强渡乌江",
+      "index_in_chapter": 2,
+      "thumb_label": "竹筏强渡夺阵",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep03_art_10_wujiang_bamboo_rafts.jpg",
+        "badge": "水墨总述 · 竹筏强渡",
+        "motion": {
+          "from_scale": 1.01,
+          "to_scale": 1.07,
+          "from_x": 0.0,
+          "to_x": -0.018
+        }
+      },
+      "lines": [
+        {
+          "id": "L30",
+          "text": "第二天，红军砍来毛竹扎成竹筏，在天亮后打响了强渡。",
+          "spoken_chars": 22
+        },
+        {
+          "id": "L31",
+          "text": "第一批撑筏渡江的战士冒着弹雨冲到对岸，与前一晚潜伏在悬崖下的战友里应外合，一举端掉了山头碉堡！",
+          "spoken_chars": 44
+        },
+        {
+          "id": "L32",
+          "text": "对岸守军本来就是烟瘾犯了就发抖的“双枪兵”，一见红军杀上山头，立刻望风溃逃。",
+          "spoken_chars": 33
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "强渡乌江 · P15",
+        "title": "里应外合撕碎防线",
+        "lines": [
+          {
+            "id": "p15_j1",
+            "line_id": "L30",
+            "before": "砍毛竹扎竹筏，",
+            "mark": "白天强渡",
+            "after": "乌江。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p15_j2",
+            "line_id": "L31",
+            "before": "与崖下战友",
+            "mark": "里应外合端掉碉堡",
+            "after": "！",
+            "mark_type": "circle"
+          },
+          {
+            "id": "p15_j3",
+            "line_id": "L32",
+            "before": "双枪兵见红军杀上山头，",
+            "mark": "望风溃逃",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L31",
+            "phrase": "里应外合"
+          },
+          "card_type": "doc_quote",
+          "stamp": "战地奇袭",
+          "title": "十八勇士与崖下伏兵前后夹击",
+          "quote": "当第一只满载突击队员的竹筏顶着子弹靠岸时，潜伏石缝一夜的战友突然从敌后甩出手榴弹，黔军守兵以为天降神兵，瞬间崩盘。",
+          "highlight": "前后夹击 · 瞬间崩盘",
+          "credit": "红一军团战史档案",
+          "id": "p15_ev1"
+        },
+        {
+          "trigger": {
+            "line_id": "L32",
+            "phrase": "双枪兵"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_wangjialie.jpg",
+          "fallback_asset": "assets/evidence/ev_person_wangjialie-fallback.svg",
+          "title": "侯之担“插翅难飞”防线崩盘",
+          "subtitle": "王家烈黔军望风而逃",
+          "note": "蒋介石事后震怒，将失守乌江的黔军副军长侯之担押解武汉审讯。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p15_ev2"
+        }
+      ]
+    },
+    {
+      "id": "P16",
+      "chapter_id": "ch05",
+      "chapter_name": "强渡乌江",
+      "index_in_chapter": 3,
+      "thumb_label": "竹排架浮桥",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep03_art_11_wujiang_pontoon_bridge.jpg",
+        "badge": "水墨总述 · 乌江浮桥",
+        "motion": {
+          "from_scale": 1.05,
+          "to_scale": 1.0,
+          "from_x": -0.012,
+          "to_x": 0.012
+        }
+      },
+      "lines": [
+        {
+          "id": "L33",
+          "text": "红军工兵紧接着在奔腾的乌江上，硬是用竹排和门板架起了浮桥。1月6日，三万多中央红军全部跨过乌江，把身后尾随的蒋介石中央军，远远甩在了乌江南岸。",
+          "spoken_chars": 65
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "强渡乌江 · P16",
+        "title": "甩开追兵在南岸",
+        "lines": [
+          {
+            "id": "p16_j1",
+            "line_id": "L33",
+            "before": "1月6日三万红军全部跨过乌江，把中央军",
+            "mark": "甩在南岸",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L33",
+            "phrase": "竹排和门板"
+          },
+          "card_type": "doc_quote",
+          "stamp": "工兵奇迹",
+          "title": "无船无锚 · 36小时门板竹排浮桥",
+          "quote": "江水湍急传统铁锚抓不住江底，红军工兵就地取材编竹篓装满大石沉江作锚，在250米急流上硬生生架起一座能过骡马的浮桥。",
+          "highlight": "竹篓装石作锚 · 36小时通桥",
+          "credit": "长征工兵战史资料",
+          "id": "p16_ev1"
+        }
+      ]
+    },
+    {
+      "id": "P17",
+      "chapter_id": "ch06",
+      "chapter_name": "智取遵义",
+      "index_in_chapter": 0,
+      "thumb_label": "化装叫开城门",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep03_art_12_zunyi_gate_disguise.jpg",
+        "badge": "水墨总述 · 智取遵义",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.06,
+          "from_x": -0.015,
+          "to_x": 0.015
+        }
+      },
+      "lines": [
+        {
+          "id": "L34",
+          "text": "过了乌江，黔北最富庶的城市——遵义，就敞开在眼前。",
+          "spoken_chars": 20
+        },
+        {
+          "id": "L35",
+          "text": "1月6日深夜，红军先遣队在刘伯承指挥下，抓获了几个从前线逃回遵义的黔军溃兵，不仅问出了城门口令，还缴获了一批黔军军服。",
+          "spoken_chars": 54
+        },
+        {
+          "id": "L36",
+          "text": "红二师六团的侦察兵干脆换上黔军衣服，大摇大摆走到遵义城门下，大喊着“前线败了，快开门放兄弟们进城！”糊里糊涂的守城伪兵刚把城门拉开一条缝，红军一拥而上，几乎没费一枪一弹，就拿下了遵义城。",
+          "spoken_chars": 83
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "智取遵义 · P17",
+        "title": "1.6 深夜智取遵义",
+        "lines": [
+          {
+            "id": "p17_j1",
+            "line_id": "L35",
+            "before": "总参谋长",
+            "mark": "刘伯承",
+            "after": "指挥审出口令、缴获黔军衣帽。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p17_j2",
+            "line_id": "L36",
+            "before": "化装喊开门，",
+            "mark": "几乎未费一枪一弹",
+            "after": "拿下遵义！",
+            "mark_type": "circle"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L35",
+            "phrase": "刘伯承"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_liubocheng.jpg",
+          "fallback_asset": "assets/evidence/ev_person_liubocheng-fallback.svg",
+          "title": "刘伯承（1892–1986）",
+          "subtitle": "红军总参谋长 · 智取遵义指挥者",
+          "note": "雨夜率红六团先遣队审明口令，演出长征史上最潇洒的一次化装奇袭。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p17_ev1"
+        },
+        {
+          "trigger": {
+            "line_id": "L36",
+            "phrase": "遵义城"
+          },
+          "card_type": "photo",
+          "asset": "assets/evidence/ev_site_zunyi_gate.jpg",
+          "fallback_asset": "assets/evidence/ev_site_zunyi_gate-fallback.svg",
+          "title": "贵州遵义老城",
+          "subtitle": "黔北商业重镇 · 1935.1.7 进驻",
+          "note": "拿下遵义不仅赢得战略落脚点，更缴获大批盐巴、布匹与粮食。",
+          "credit": "Wikimedia Commons · 实景档案",
+          "id": "p17_ev2"
+        }
+      ]
+    },
+    {
+      "id": "P18",
+      "chapter_id": "ch06",
+      "chapter_name": "智取遵义",
+      "index_in_chapter": 1,
+      "thumb_label": "遵义大休整",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep03_art_13_zunyi_winter_rest.jpg",
+        "badge": "水墨总述 · 换棉衣吃饱饭",
+        "motion": {
+          "from_scale": 1.06,
+          "to_scale": 1.0,
+          "from_x": 0.015,
+          "to_x": -0.012
+        }
+      },
+      "lines": [
+        {
+          "id": "L37",
+          "text": "1935年1月7日，红军进驻遵义。这里盐多、粮足、布匹充裕。",
+          "spoken_chars": 25
+        },
+        {
+          "id": "L38",
+          "text": "从瑞金出发一路挨打、连穿了两个多月烂草鞋的红军战士，终于吃上了饱饭、换上了新棉衣，迎来了一场救命的十二天大休整。",
+          "spoken_chars": 51
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "智取遵义 · P18",
+        "title": "救命的十二天",
+        "lines": [
+          {
+            "id": "p18_j1",
+            "line_id": "L37",
+            "before": "遵义盐多、粮足、",
+            "mark": "布匹充裕",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p18_j2",
+            "line_id": "L38",
+            "before": "告别两个多月烂草鞋，迎来救命的",
+            "mark": "十二天大休整",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L37",
+            "phrase": "盐多、粮足"
+          },
+          "card_type": "doc_quote",
+          "stamp": "后勤补给",
+          "title": "遵义休整：从“断盐赤脚”到焕然一新",
+          "quote": "出发近三个月来，红军首次占领黔北第二大城市。部队没收官僚军阀仓库，给战士缝制新棉衣、发足食盐，连伤病员都得到了系统救治。",
+          "highlight": "缝制新棉衣 · 发足食盐",
+          "credit": "红军总政治部遵义工作记录",
+          "id": "p18_ev1"
+        }
+      ]
+    },
+    {
+      "id": "P19",
+      "chapter_id": "ch06",
+      "chapter_name": "智取遵义",
+      "index_in_chapter": 2,
+      "thumb_label": "精气神回来了",
+      "visual": {
+        "type": "svg_route",
+        "asset": "assets/svg/ep03_svg_06_zunyi_rest_boost.svg",
+        "badge": "动态曲线 · 十二天恢复",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L39",
+          "text": "短短十二天里，全军一边休整扩红，一边把压在心底一整年的疑问彻底摊上了桌面。",
+          "spoken_chars": 34
+        }
+      ],
+      "svg_triggers": [
+        {
+          "line_id": "L39",
+          "phrase": "十二天",
+          "step": 1
+        },
+        {
+          "line_id": "L39",
+          "phrase": "休整",
+          "step": 2
+        },
+        {
+          "line_id": "L39",
+          "phrase": "桌面",
+          "step": 3
+        }
+      ],
+      "journal": {
+        "kicker": "智取遵义 · P19",
+        "title": "休整与酝酿巨变",
+        "lines": [
+          {
+            "id": "p19_j1",
+            "line_id": "L39",
+            "before": "休整十二天，压在心底的血账",
+            "mark": "终于要算清了",
+            "after": "。",
+            "mark_type": "circle"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L39",
+            "phrase": "扩红"
+          },
+          "card_type": "doc_quote",
+          "stamp": "军心大振",
+          "title": "遵义扩红四千余人",
+          "quote": "红军纪律严明、买卖公平，遵义当地贫苦青年与手工业工人踊跃参军，十二天扩红数千人，大幅弥补了湘江减员。",
+          "highlight": "十二天扩红数千人",
+          "credit": "遵义市党史资料",
+          "id": "p19_ev1"
+        }
+      ]
+    },
+    {
+      "id": "P20",
+      "chapter_id": "ch07",
+      "chapter_name": "遵义大辩论",
+      "index_in_chapter": 0,
+      "thumb_label": "柏辉章公馆",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep03_art_14_zunyi_conference_debate.jpg",
+        "badge": "水墨总述 · 二十人激辩",
+        "motion": {
+          "from_scale": 1.05,
+          "to_scale": 1.0,
+          "from_x": -0.012,
+          "to_x": 0.012
+        }
+      },
+      "lines": [
+        {
+          "id": "L40",
+          "text": "仗暂时不打了，可过去一年多憋在所有人胸口的那笔血账，必须算清楚了！",
+          "spoken_chars": 30
+        },
+        {
+          "id": "L41",
+          "text": "1935年1月15日到17日，在遵义老城琵琶桥一栋中西合璧的二层小楼——原黔军师长柏辉章的公馆二楼客厅里，二十个人围着一张长条木桌坐了下来。",
+          "spoken_chars": 65
+        },
+        {
+          "id": "L42",
+          "text": "这就是扭转中国近代史命运的遵义会议。",
+          "spoken_chars": 17
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "遵义大辩论 · P20",
+        "title": "1.15–17 遵义会议",
+        "lines": [
+          {
+            "id": "p20_j1",
+            "line_id": "L41",
+            "before": "原黔军师长柏辉章公馆二楼，",
+            "mark": "二十人围坐长桌",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p20_j2",
+            "line_id": "L42",
+            "before": "扭转中国近代史命运：",
+            "mark": "遵义会议",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L41",
+            "phrase": "柏辉章"
+          },
+          "card_type": "video_clip",
+          "asset": "assets/clips/clip_03_zunyi_house.mp4",
+          "fallback_asset": "assets/clips/clip_03_zunyi_house-fallback.svg",
+          "trim_start": 0.0,
+          "trim_end": 4.0,
+          "title": "遵义会议会址（柏辉章公馆）实景",
+          "subtitle": "CCTV《伟大远征》02 · 资料影像 4s",
+          "credit": "资料影像来源：CCTV纪录《伟大远征》02",
+          "id": "p20_ev1"
+        },
+        {
+          "trigger": {
+            "line_id": "L41",
+            "phrase": "中西合璧"
+          },
+          "card_type": "photo",
+          "asset": "assets/evidence/ev_site_zunyi_exterior.jpg",
+          "fallback_asset": "assets/evidence/ev_site_zunyi_exterior-fallback.svg",
+          "title": "柏辉章公馆外观实拍",
+          "subtitle": "遵义老城琵琶桥（今子尹路96号）",
+          "note": "原为黔军第25军第2师师长柏辉章私宅，红军进城后成为总司令部驻地。",
+          "credit": "Wikimedia Commons · 实景档案",
+          "id": "p20_ev2"
+        },
+        {
+          "trigger": {
+            "line_id": "L42",
+            "phrase": "遵义会议"
+          },
+          "card_type": "photo",
+          "asset": "assets/evidence/ev_site_zunyi_room.jpg",
+          "fallback_asset": "assets/evidence/ev_site_zunyi_room-fallback.svg",
+          "title": "二楼会议室原状陈列",
+          "subtitle": "27平方米客厅 · 一张长桌二十人",
+          "note": "二十位参会者含政治局委员、候补委员、各军团负责人及顾问李德、翻译伍修权。",
+          "credit": "Wikimedia Commons · 实景档案",
+          "id": "p20_ev3"
+        }
+      ]
+    },
+    {
+      "id": "P21",
+      "chapter_id": "ch07",
+      "chapter_name": "遵义大辩论",
+      "index_in_chapter": 1,
+      "thumb_label": "主副反三报告",
+      "visual": {
+        "type": "svg_route",
+        "asset": "assets/svg/ep03_svg_07_zunyi_20_seats.svg",
+        "badge": "动态阵营 · 三份报告交锋",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L43",
+          "text": "会议一开始就火药味十足。总负责博古先作主报告，他把第五次反“围剿”失败和湘江惨败，全都甩锅给了“敌强我弱”的客观原因。",
+          "spoken_chars": 51
+        },
+        {
+          "id": "L44",
+          "text": "紧接着，周恩来作副报告，态度截然不同——他主动揽责，承认军事指挥犯了严重错误。",
+          "spoken_chars": 33
+        },
+        {
+          "id": "L45",
+          "text": "真正引爆全场的，是张闻天拿出的一份由他、毛泽东和王稼祥在行军途中反复商讨写就的“反报告”，把博古的客观借口撕得粉碎。",
+          "spoken_chars": 52
+        }
+      ],
+      "svg_triggers": [
+        {
+          "line_id": "L43",
+          "phrase": "博古",
+          "step": 1
+        },
+        {
+          "line_id": "L45",
+          "phrase": "反报告",
+          "step": 2
+        },
+        {
+          "line_id": "L45",
+          "phrase": "粉碎",
+          "step": 3
+        }
+      ],
+      "journal": {
+        "kicker": "遵义大辩论 · P21",
+        "title": "三份报告正面交锋",
+        "lines": [
+          {
+            "id": "p21_j1",
+            "line_id": "L43",
+            "before": "博古主报告：全甩锅给",
+            "mark": "敌强我弱",
+            "after": "。",
+            "mark_type": "wave"
+          },
+          {
+            "id": "p21_j2",
+            "line_id": "L44",
+            "before": "周恩来副报告：",
+            "mark": "主动揽责",
+            "after": "承认指挥错误。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p21_j3",
+            "line_id": "L45",
+            "before": "张闻天抛出",
+            "mark": "“反报告”",
+            "after": "撕碎客观借口！",
+            "mark_type": "circle"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L43",
+            "phrase": "博古"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_bogu.jpg",
+          "fallback_asset": "assets/evidence/ev_person_bogu-fallback.svg",
+          "title": "博古作主报告",
+          "subtitle": "强调敌强我弱等客观困难",
+          "note": "极力为第五次反“围剿”的“短促突击”与突围转移辩护，引发与会者强烈不满。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p21_ev1"
+        },
+        {
+          "trigger": {
+            "line_id": "L44",
+            "phrase": "周恩来"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_zhou.jpg",
+          "fallback_asset": "assets/evidence/ev_person_zhou-fallback.svg",
+          "title": "周恩来作副报告",
+          "subtitle": "坦诚检讨，主动承担军事责任",
+          "note": "明确指出第五次反“围剿”失利主要原因是军事领导上的战略战术错误。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p21_ev2"
+        },
+        {
+          "trigger": {
+            "line_id": "L45",
+            "phrase": "张闻天"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_zhangwentian.jpg",
+          "fallback_asset": "assets/evidence/ev_person_zhangwentian-fallback.svg",
+          "title": "张闻天抛出“反报告”",
+          "subtitle": "与毛泽东、王稼祥行军途中合议起草",
+          "note": "逐条驳斥博古的客观借口，成为遵义会议正式决议的蓝本。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p21_ev3"
+        }
+      ]
+    },
+    {
+      "id": "P22",
+      "chapter_id": "ch07",
+      "chapter_name": "遵义大辩论",
+      "index_in_chapter": 2,
+      "thumb_label": "清算四笔血账",
+      "visual": {
+        "type": "svg_route",
+        "asset": "assets/svg/ep03_svg_08_four_accounts.svg",
+        "badge": "动态走线 · 逐笔算细账",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L46",
+          "text": "随后，毛泽东站起来做了长达一个多小时的系统发言。他不谈空洞理论，直接摆事实、算细账：",
+          "spoken_chars": 37
+        },
+        {
+          "id": "L47",
+          "text": "从广昌死守到瑞金“大搬家”，从湘江错失四天窗口到盲目硬钻湘西口袋，句句戳中要害。",
+          "spoken_chars": 35
+        }
+      ],
+      "svg_triggers": [
+        {
+          "line_id": "L46",
+          "phrase": "摆事实",
+          "step": 1
+        },
+        {
+          "line_id": "L47",
+          "phrase": "湘江",
+          "step": 2
+        },
+        {
+          "line_id": "L47",
+          "phrase": "湘西口袋",
+          "step": 3
+        }
+      ],
+      "journal": {
+        "kicker": "遵义大辩论 · P22",
+        "title": "一小时系统发言",
+        "lines": [
+          {
+            "id": "p22_j1",
+            "line_id": "L46",
+            "before": "毛泽东发言一个多小时：",
+            "mark": "摆事实、算细账",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p22_j2",
+            "line_id": "L47",
+            "before": "广昌、瑞金、湘江、湘西，",
+            "mark": "句句戳中要害",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L46",
+            "phrase": "毛泽东"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_mao.jpg",
+          "fallback_asset": "assets/evidence/ev_person_mao-fallback.svg",
+          "title": "毛泽东：只谈军事，直击痛点",
+          "subtitle": "巧妙聚焦最能凝聚共识的军事路线",
+          "note": "暂不争论抽象政治路线，直指人人亲历的战场血训，迅速赢得全场绝大多数将领共鸣。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p22_ev1"
+        },
+        {
+          "trigger": {
+            "line_id": "L47",
+            "phrase": "算细账"
+          },
+          "card_type": "doc_quote",
+          "stamp": "会议实录",
+          "title": "四笔人命账，无人能辩驳",
+          "quote": "① 广昌阵地死守（拼消耗）→ ② 瑞金大搬家（逃跑主义）→ ③ 湘江错失4天窗口 → ④ 险些钻进湘西20万口袋。",
+          "highlight": "四笔血账 · 铁证如山",
+          "credit": "《遵义会议决议》历史要点",
+          "id": "p22_ev2"
+        }
+      ]
+    },
+    {
+      "id": "P23",
+      "chapter_id": "ch07",
+      "chapter_name": "遵义大辩论",
+      "index_in_chapter": 3,
+      "thumb_label": "门边抽烟的李德",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep03_art_15_otto_braun_doorway.jpg",
+        "badge": "水墨总述 · 众将炮轰李德",
+        "motion": {
+          "from_scale": 1.01,
+          "to_scale": 1.07,
+          "from_x": 0.0,
+          "to_x": -0.018
+        }
+      },
+      "lines": [
+        {
+          "id": "L48",
+          "text": "重伤躺在担架上的王稼祥，挣扎着第一个旗帜鲜明地支持毛泽东；朱德、彭德怀、刘伯承、聂荣臻等前线将领接连炮轰李德的瞎指挥。",
+          "spoken_chars": 53
+        },
+        {
+          "id": "L49",
+          "text": "而坐在一角门边上的李德，自始至终一根接一根抽着烟，彻底失去了往日的傲慢。",
+          "spoken_chars": 33
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "遵义大辩论 · P23",
+        "title": "众将炮轰 · 李德失势",
+        "lines": [
+          {
+            "id": "p23_j1",
+            "line_id": "L48",
+            "before": "王稼祥投出",
+            "mark": "关键第一票",
+            "after": "，朱、彭、刘、聂接连炮轰。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p23_j2",
+            "line_id": "L49",
+            "before": "李德独坐门边",
+            "mark": "一根接一根抽烟",
+            "after": "，傲慢荡然无存。",
+            "mark_type": "wave"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L48",
+            "phrase": "王稼祥"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_wangjiaxiang.jpg",
+          "fallback_asset": "assets/evidence/ev_person_wangjiaxiang-fallback.svg",
+          "title": "王稼祥投出“关键一票”",
+          "subtitle": "第一个旗帜鲜明支持毛泽东",
+          "note": "毛泽东后来多次称赞：“遵义会议上，王稼祥投了关键的一票！”",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p23_ev1"
+        },
+        {
+          "trigger": {
+            "line_id": "L48",
+            "phrase": "彭德怀"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_pengdehuai.jpg",
+          "fallback_asset": "assets/evidence/ev_person_pengdehuai-fallback.svg",
+          "title": "彭德怀痛批“崽卖爷田心不疼”",
+          "subtitle": "红三军团军团长",
+          "note": "与朱德、刘伯承、聂荣臻一道，以血淋淋的前线战例痛斥李德瞎指挥。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p23_ev2"
+        },
+        {
+          "trigger": {
+            "line_id": "L48",
+            "phrase": "聂荣臻"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_nierongzhen.jpg",
+          "fallback_asset": "assets/evidence/ev_person_nierongzhen-fallback.svg",
+          "title": "聂荣臻（1899–1992）",
+          "subtitle": "红一军团政委",
+          "note": "与林彪等红一军团领导一同支持改组军事指挥核心。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p23_ev3"
+        },
+        {
+          "trigger": {
+            "line_id": "L49",
+            "phrase": "门边上"
+          },
+          "card_type": "doc_quote",
+          "stamp": "翻译目击",
+          "title": "翻译伍修权回忆录中的李德",
+          "quote": "“李德没有发言权，只能坐在靠近门口的一张椅子上，听我低声翻译大家的批评，一支接一支地猛抽烟，脸色十分难看。”",
+          "highlight": "一支接一支猛抽烟",
+          "credit": "伍修权《我的历程》回忆录",
+          "id": "p23_ev4"
+        }
+      ]
+    },
+    {
+      "id": "P24",
+      "chapter_id": "ch08",
+      "chapter_name": "洗牌交棒",
+      "index_in_chapter": 0,
+      "thumb_label": "微妙的权力洗牌",
+      "visual": {
+        "type": "svg_route",
+        "asset": "assets/svg/ep03_svg_09_power_reshuffle.svg",
+        "badge": "动态时间线 · 三步交棒",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L50",
+          "text": "很多人以为遵义会议上毛泽东立刻就当了最高领袖，其实真实历史要微妙得多。",
+          "spoken_chars": 33
+        },
+        {
+          "id": "L51",
+          "text": "1月17日会议闭幕，作出了四项极其克制、却改变全局的决定：第一，增选毛泽东为政治局常委；第二，委托张闻天起草《遵义会议决议》；",
+          "spoken_chars": 54
+        },
+        {
+          "id": "L52",
+          "text": "第三，取消博古、李德的最高军事指挥权；第四，军事上仍由周恩来负最后决定之责，毛泽东作为周恩来的核心协助者，重新回到最高军事指挥层。",
+          "spoken_chars": 58
+        },
+        {
+          "id": "L53",
+          "text": "直到两个月后的苟坝会议，才真正成立由毛泽东、周恩来、王稼祥组成的新“三人团”。",
+          "spoken_chars": 33
+        }
+      ],
+      "svg_triggers": [
+        {
+          "line_id": "L51",
+          "phrase": "四项",
+          "step": 1
+        },
+        {
+          "line_id": "L52",
+          "phrase": "核心协助者",
+          "step": 2
+        },
+        {
+          "line_id": "L53",
+          "phrase": "苟坝会议",
+          "step": 3
+        }
+      ],
+      "journal": {
+        "kicker": "洗牌交棒 · P24",
+        "title": "克制而致命的四项决定",
+        "lines": [
+          {
+            "id": "p24_j1",
+            "line_id": "L51",
+            "before": "① 毛泽东入",
+            "mark": "政治局常委",
+            "after": "；② 张闻天起草决议；",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p24_j2",
+            "line_id": "L52",
+            "before": "③ 取消博古、李德兵权；④ 毛协助",
+            "mark": "周恩来指挥军事",
+            "after": "。",
+            "mark_type": "dunder"
+          },
+          {
+            "id": "p24_j3",
+            "line_id": "L53",
+            "before": "两个月后",
+            "mark": "苟坝会议",
+            "after": "才成立新“三人团”。",
+            "mark_type": "circle"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L51",
+            "phrase": "四项"
+          },
+          "card_type": "video_clip",
+          "asset": "assets/clips/clip_04_chenyun_manuscript.mp4",
+          "fallback_asset": "assets/clips/clip_04_chenyun_manuscript-fallback.svg",
+          "trim_start": 0.0,
+          "trim_end": 5.0,
+          "title": "陈云《遵义会议传达提纲》手稿特写",
+          "subtitle": "CCTV《万水千山》03 · 资料影像 5s",
+          "credit": "资料影像来源：CCTV纪录《万水千山》03",
+          "id": "p24_ev1"
+        },
+        {
+          "trigger": {
+            "line_id": "L51",
+            "phrase": "决定"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_chenyun.jpg",
+          "fallback_asset": "assets/evidence/ev_person_chenyun-fallback.svg",
+          "title": "陈云（1905–1995）",
+          "subtitle": "用亲笔手稿留下最权威历史铁证",
+          "note": "会后秘密撰写的传达提纲1980年代从莫斯科档案馆回归，精准还原了遵义会议四项原始决定。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p24_ev2"
+        },
+        {
+          "trigger": {
+            "line_id": "L52",
+            "phrase": "核心协助者"
+          },
+          "card_type": "doc_quote",
+          "stamp": "四项决定",
+          "title": "遵义会议四项核心决议",
+          "quote": "① 增选毛泽东为常委；② 张闻天起草决议；③ 取消博古、李德三人团；④ 仍由最高军事首长朱德、周恩来负责，毛泽东为周恩来军事指挥上的帮助者。",
+          "highlight": "毛泽东为周恩来军事帮助者",
+          "credit": "陈云手稿《遵义政治局扩大会议传达提纲》",
+          "id": "p24_ev3"
+        }
+      ]
+    },
+    {
+      "id": "P25",
+      "chapter_id": "ch08",
+      "chapter_name": "洗牌交棒",
+      "index_in_chapter": 1,
+      "thumb_label": "北渡长江遇土城",
+      "visual": {
+        "type": "svg_route",
+        "asset": "assets/svg/ep03_svg_10_north_tucheng_x.svg",
+        "badge": "动态走线 · 土城遇阻",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L54",
+          "text": "但仅仅是这一步洗牌，就让整支红军脱胎换骨。在遵义休整十二天，部队一口气扩红数千人，重新攒起了精气神。",
+          "spoken_chars": 45
+        },
+        {
+          "id": "L55",
+          "text": "有了新大脑，红军定下了新目标：向北渡过长江，去四川找张国焘的红四方面军会师！",
+          "spoken_chars": 34
+        },
+        {
+          "id": "L56",
+          "text": "1935年1月19日，重整旗鼓的红军撤离遵义，挥师北上。",
+          "spoken_chars": 25
+        },
+        {
+          "id": "L57",
+          "text": "可计划永远赶不上变化。四川军阀刘湘早把长江防线守得像铁桶一样，红军刚走到川黔边界的土城，一仗竟然没打赢，硬闯根本过不去。",
+          "spoken_chars": 55
+        }
+      ],
+      "svg_triggers": [
+        {
+          "line_id": "L55",
+          "phrase": "张国焘",
+          "step": 1
+        },
+        {
+          "line_id": "L57",
+          "phrase": "土城",
+          "step": 2
+        },
+        {
+          "line_id": "L57",
+          "phrase": "过不去",
+          "step": 3
+        }
+      ],
+      "journal": {
+        "kicker": "洗牌交棒 · P25",
+        "title": "新目标与土城遇阻",
+        "lines": [
+          {
+            "id": "p25_j1",
+            "line_id": "L55",
+            "before": "新目标：北渡长江，找",
+            "mark": "张国焘",
+            "after": "红四方面军会师。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p25_j2",
+            "line_id": "L57",
+            "before": "川军",
+            "mark": "刘湘",
+            "after": "铁桶守江，",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p25_j3",
+            "line_id": "L57",
+            "before": "川黔边界",
+            "mark": "土城一仗没打赢",
+            "after": "，硬闯过不去！",
+            "mark_type": "wave"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L55",
+            "phrase": "张国焘"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_zhangguotao.jpg",
+          "fallback_asset": "assets/evidence/ev_person_zhangguotao-fallback.svg",
+          "title": "张国焘（红四方面军）",
+          "subtitle": "川陕根据地拥有约8万主力",
+          "note": "红军拟北渡长江入川与兵力雄厚的红四方面军会师，创建川西新根据地。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p25_ev1"
+        },
+        {
+          "trigger": {
+            "line_id": "L57",
+            "phrase": "刘湘"
+          },
+          "card_type": "portrait",
+          "asset": "assets/evidence/ev_person_liuxiang.jpg",
+          "fallback_asset": "assets/evidence/ev_person_liuxiang-fallback.svg",
+          "title": "刘湘（1890–1938）",
+          "subtitle": "四川王 · 死守长江防线",
+          "note": "与王家烈截然不同，川军装备精良、地形熟稔，全力拦截红军入川。",
+          "credit": "Wikimedia Commons · 历史档案",
+          "id": "p25_ev2"
+        },
+        {
+          "trigger": {
+            "line_id": "L57",
+            "phrase": "土城"
+          },
+          "card_type": "doc_quote",
+          "stamp": "青杠坡血战",
+          "title": "1935年1月28日 · 土城（青杠坡）之战",
+          "quote": "因情报低估川军郭勋祺部兵力与战力，红军在土城激战一天未能吃掉对手，毛泽东当机立断下令撤出战斗、西渡赤水河！",
+          "highlight": "当机立断撤出 · 西渡赤水",
+          "credit": "四渡赤水战史序幕",
+          "id": "p25_ev3"
+        }
+      ]
+    },
+    {
+      "id": "P26",
+      "chapter_id": "ch08",
+      "chapter_name": "洗牌交棒",
+      "index_in_chapter": 2,
+      "thumb_label": "下站四渡赤水",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/existing/scene3-chishui.png",
+        "badge": "下集预告 · 四渡赤水",
+        "motion": {
+          "from_scale": 1.06,
+          "to_scale": 1.0,
+          "from_x": 0.015,
+          "to_x": -0.012
+        }
+      },
+      "lines": [
+        {
+          "id": "L58",
+          "text": "就在前有川军铁壁、后有四十万追兵再度合围的绝境里，世界军事史上最魔幻的一段路线，即将拉开大幕——",
+          "spoken_chars": 43
+        },
+        {
+          "id": "L59",
+          "text": "下一站，咱们看毛泽东如何用三万红军，在云贵川的山沟里画出惊世骇俗的“毛线团”：四渡赤水与巧渡金沙江。",
+          "spoken_chars": 44
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "洗牌交棒 · P26",
+        "title": "下一站：四渡赤水",
+        "lines": [
+          {
+            "id": "p26_j1",
+            "line_id": "L58",
+            "before": "前有川军铁壁，后有",
+            "mark": "四十万追兵",
+            "after": "合围。",
+            "mark_type": "wave"
+          },
+          {
+            "id": "p26_j2",
+            "line_id": "L59",
+            "before": "云贵川山沟画出“毛线团”：",
+            "mark": "四渡赤水与巧渡金沙江",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "trigger": {
+            "line_id": "L59",
+            "phrase": "四渡赤水"
+          },
+          "card_type": "video_clip",
+          "asset": "assets/clips/clip_05_chishui_teaser.mp4",
+          "fallback_asset": "assets/clips/clip_05_chishui_teaser-fallback.svg",
+          "trim_start": 0.0,
+          "trim_end": 4.0,
+          "title": "下集预告：赤水河谷与四渡赤水",
+          "subtitle": "CCTV《万水千山》04 · 资料影像 4s",
+          "credit": "资料影像来源：CCTV纪录《万水千山》04",
+          "id": "p26_ev1"
+        },
+        {
+          "trigger": {
+            "line_id": "L59",
+            "phrase": "巧渡金沙江"
+          },
+          "card_type": "doc_quote",
+          "stamp": "EP04 预告",
+          "title": "3万人 vs 40万人的顶级运动战",
+          "quote": "土城撤出后，红军四次跨越赤水河、佯攻贵阳吓坏亲自督战的蒋介石、调空云南龙云兵力，最终不费吹灰之力巧渡金沙江！",
+          "highlight": "毛主席一生得意之笔",
+          "credit": "《地图里的长征》EP04 预告",
+          "id": "p26_ev2"
+        }
+      ]
+    }
+  ]
+}

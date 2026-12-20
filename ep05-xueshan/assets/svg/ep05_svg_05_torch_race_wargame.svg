@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" class="v8-svg">
+  <title>兵棋推演②：暴雨夜隔河火把240里双龙竞速</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <marker id="arr-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#4b6b4d"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .place { font-size: 18px; fill: #2c261f; font-weight: 700; }
+      .place-r { font-size: 20px; fill: #c31b1b; font-weight: 700; }
+      .place-b { font-size: 18px; fill: #2b4c7e; font-weight: 700; }
+      .place-g { font-size: 18px; fill: #8a6017; font-weight: 700; }
+      .tag { font-size: 13.5px; fill: #6e675c; font-weight: 600; }
+      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }
+      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.42; }
+      .river-accent { fill: none; stroke: #4a6b7c; stroke-width: 2; stroke-dasharray: 7 5; opacity: 0.55; }
+      .past-track { fill: none; stroke: #9e9382; stroke-width: 4.2; stroke-dasharray: 6 5; opacity: 0.56; stroke-linecap: round; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f6f1e6"/>
+  <path class="contour" d="M-20,96 C180,62 320,140 520,100 C720,60 830,122 980,88"/>
+  <path class="contour" d="M-20,462 C200,425 350,498 570,452 C755,418 865,482 980,446"/>
+  <!-- Vertical-diagonal Dadu Gorge -->
+  <path d="M510,540 C480,400 500,260 462,130 C452,95 446,55 442,0" fill="none" stroke="#5f7f91" stroke-width="82" opacity="0.38"/>
+  <path d="M510,540 C480,400 500,260 462,130 C452,95 446,55 442,0" fill="none" stroke="#4a6b7c" stroke-width="2.2" stroke-dasharray="10 7" opacity="0.55"/>
+  <text x="480" y="310" text-anchor="middle" class="serif place-b" transform="rotate(-78 480 310)">大渡河暴雨峡谷</text>
+
+  <!-- Left Bank Track (Red 4th Regt 240 li) -->
+  <path id="wg-race-red" d="M265,485 C235,380 280,295 258,205 C242,145 292,102 392,76" fill="none" stroke="#c31b1b" stroke-width="5.5" stroke-dasharray="10 7" opacity="0.72"/>
+  <text x="132" y="458" class="serif place-r">西岸 · 红四团</text>
+  <text x="132" y="482" class="sans tag">一昼夜强行军 240 里</text>
+
+  <!-- Right Bank Track (Sichuan Army stops halfway) -->
+  <path id="wg-race-blue" d="M705,485 C692,395 660,318 652,258" fill="none" stroke="#2b4c7e" stroke-width="5" stroke-dasharray="10 7" opacity="0.65"/>
+  <text x="720" y="458" class="serif place-b">东岸 · 川军援兵</text>
+  <text x="720" y="482" class="sans tag">半夜遇暴雨停下宿营</text>
+
+  <!-- Target Luding Bridge at Top -->
+  <rect x="372" y="34" width="166" height="44" rx="8" fill="#fbf7ef" stroke="#c31b1b" stroke-width="2.4"/>
+  <text x="455" y="63" text-anchor="middle" class="serif place-r" font-size="21">终点 · 泸定桥</text>
+
+</svg>

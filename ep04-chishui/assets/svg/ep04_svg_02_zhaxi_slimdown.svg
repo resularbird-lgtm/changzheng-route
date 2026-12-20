@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" class="v7-svg">
+  <title>扎西整编：彻底甩掉坛坛罐罐</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .place { font-size: 19px; fill: #2c261f; font-weight: 700; }
+      .place-r { font-size: 21px; fill: #c31b1b; font-weight: 700; }
+      .place-b { font-size: 18px; fill: #2b4c7e; font-weight: 700; }
+      .place-g { font-size: 18px; fill: #8a6017; font-weight: 700; }
+      .tag { font-size: 14px; fill: #6e675c; font-weight: 600; }
+      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }
+      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.42; }
+      .river-accent { fill: none; stroke: #4a6b7c; stroke-width: 2; stroke-dasharray: 7 5; opacity: 0.55; }
+      .past-track { fill: none; stroke: #9e9382; stroke-width: 4; stroke-dasharray: 6 5; opacity: 0.58; stroke-linecap: round; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f6f1e6"/>
+  <path class="contour" d="M-20,92 C175,58 310,138 500,98 C705,58 825,120 980,86"/>
+  <path class="contour" d="M-20,458 C195,420 345,494 565,448 C750,414 860,480 980,444"/>
+
+  <!-- Left: Heavy Ruijin Sedan Column -->
+  <g data-step="1" data-anim="fade">
+    <rect x="84" y="138" width="320" height="264" rx="10" fill="#ece6da" stroke="#6e675c" stroke-width="2" stroke-dasharray="7 4"/>
+    <text x="244" y="198" text-anchor="middle" class="serif place" font-size="24">瑞金“抬轿子”旧编</text>
+    <text x="244" y="254" text-anchor="middle" class="sans tag">X光机 · 重箱 · 臃肿纵队</text>
+    <line x1="128" y1="292" x2="360" y2="292" stroke="#c8bc9f" stroke-width="2"/>
+    <text x="244" y="348" text-anchor="middle" class="serif place-b" font-size="26">日行 15 公里</text>
+  </g>
+
+  <!-- Center transformation arrow -->
+  <path data-step="2" data-anim="draw" d="M424,270 L536,270" fill="none" stroke="#c31b1b" stroke-width="8" stroke-linecap="round" pathLength="1" marker-end="url(#arr-red)"/>
+  <text x="480" y="242" text-anchor="middle" class="serif place-r" data-step="2" data-anim="fade">扎西缩编</text>
+
+  <!-- Right: Light-footed Iron Soles -->
+  <g data-step="3" data-anim="fade">
+    <rect x="556" y="138" width="320" height="264" rx="10" fill="#f2dfd9" stroke="#c31b1b" stroke-width="2.8"/>
+    <text x="716" y="198" text-anchor="middle" class="serif place-r" font-size="25">轻装铁脚板</text>
+    <text x="716" y="254" text-anchor="middle" class="sans place">掩埋X光机 · 缩编师为团</text>
+    <line x1="600" y1="292" x2="832" y2="292" stroke="#c31b1b" stroke-width="1.5" opacity="0.45"/>
+    <text x="716" y="348" text-anchor="middle" class="serif place-r" font-size="28">日行百里</text>
+  </g>
+
+</svg>

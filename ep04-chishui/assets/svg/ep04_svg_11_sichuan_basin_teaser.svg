@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" class="v7-svg">
+  <title>下集悬念：避开四川盆地紧贴川西边缘北上</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .place { font-size: 19px; fill: #2c261f; font-weight: 700; }
+      .place-r { font-size: 21px; fill: #c31b1b; font-weight: 700; }
+      .place-b { font-size: 18px; fill: #2b4c7e; font-weight: 700; }
+      .place-g { font-size: 18px; fill: #8a6017; font-weight: 700; }
+      .tag { font-size: 14px; fill: #6e675c; font-weight: 600; }
+      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }
+      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.42; }
+      .river-accent { fill: none; stroke: #4a6b7c; stroke-width: 2; stroke-dasharray: 7 5; opacity: 0.55; }
+      .past-track { fill: none; stroke: #9e9382; stroke-width: 4; stroke-dasharray: 6 5; opacity: 0.58; stroke-linecap: round; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f6f1e6"/>
+  <path class="contour" d="M-20,92 C175,58 310,138 500,98 C705,58 825,120 980,86"/>
+  <path class="contour" d="M-20,458 C195,420 345,494 565,448 C750,414 860,480 980,444"/>
+
+  <!-- Rich Sichuan Basin (East/Center) filled with KMT/Sichuan heavy troops -->
+  <g data-step="1" data-anim="fade">
+    <ellipse cx="640" cy="272" rx="205" ry="138" fill="rgba(43,76,126,0.13)" stroke="#2b4c7e" stroke-width="3.2" stroke-dasharray="9 6"/>
+    <text x="640" y="256" text-anchor="middle" class="serif place-b" font-size="26">富饶四川盆地</text>
+    <text x="640" y="294" text-anchor="middle" class="sans tag">重兵密布 · 瓮中捉鳖</text>
+  </g>
+  <g data-step="2" data-anim="fade" transform="translate(640,272)">
+    <path d="M-38,-38 L38,38 M38,-38 L-38,38" stroke="#c31b1b" stroke-width="8" stroke-linecap="round" opacity="0.82"/>
+  </g>
+
+  <!-- Extreme Western Edge: Liangshan -> Dadu River -> Snow Mountains -> Grasslands -->
+  <circle cx="290" cy="462" r="10" fill="#c31b1b"/><text x="308" y="468" class="serif place">渡过金沙江</text>
+  <path data-step="3" data-anim="draw" d="M286,450 C252,368 232,272 248,162 C258,108 278,74 302,48" fill="none" stroke="#c31b1b" stroke-width="8" stroke-linecap="round" pathLength="1" marker-end="url(#arr-red)"/>
+  <g data-step="3" data-anim="fade">
+    <text x="215" y="372" text-anchor="end" class="serif place-r">大凉山</text>
+    <text x="205" y="275" text-anchor="end" class="serif place-r">大渡河 · 泸定桥</text>
+    <text x="218" y="168" text-anchor="end" class="serif place-r">雪山 · 草地</text>
+  </g>
+
+</svg>
