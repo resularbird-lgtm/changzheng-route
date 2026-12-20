@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" class="v6-svg">
+  <title>南北铁门急速合拢</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .place { font-size: 20px; fill: #2c261f; font-weight: 700; }
+      .place-r { font-size: 22px; fill: #c31b1b; font-weight: 700; }
+      .place-b { font-size: 19px; fill: #2b4c7e; font-weight: 700; }
+      .place-g { font-size: 19px; fill: #8a6017; font-weight: 700; }
+      .tag { font-size: 15px; fill: #6e675c; font-weight: 600; }
+      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }
+      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.38; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f6f1e6"/>
+  <!-- Subtle topographic contour lines -->
+  <path class="contour" d="M-20,90 C160,60 280,140 480,100 C690,60 810,120 980,85"/>
+  <path class="contour" d="M-20,455 C190,415 340,490 560,445 C740,410 850,475 980,440"/>
+  <path class="contour" d="M120,-10 C150,150 90,340 160,550" opacity="0.5"/>
+  <path class="contour" d="M780,-10 C750,160 830,360 760,550" opacity="0.5"/>
+
+  <!-- Xiangjiang River -->
+  <path class="river" d="M485,32 C475,180 460,350 445,510" stroke-width="34"/>
+  <!-- North Iron Door: Xiang Army slamming down from Quanzhou -->
+  <path data-step="1" data-anim="draw" d="M495,55 L478,218" fill="none" stroke="#2b4c7e" stroke-width="14" stroke-linecap="round" pathLength="1" marker-end="url(#arr-blue)"/>
+  <text x="530" y="108" class="serif place-b">北 · 湘军占全州猛扑</text>
+
+  <!-- South Iron Door: Guangxi Army snapping back north -->
+  <path data-step="2" data-anim="draw" d="M450,492 L462,332" fill="none" stroke="#b0893e" stroke-width="14" stroke-linecap="round" pathLength="1" marker-end="url(#arr-gold)"/>
+  <text x="504" y="456" class="serif place-g">南 · 桂军掉头北扑</text>
+
+  <!-- Narrowing crossing gap in center -->
+  <g data-step="3" data-anim="fade">
+    <line x1="400" y1="242" x2="535" y2="242" stroke="#c31b1b" stroke-width="2" stroke-dasharray="5 4"/>
+    <line x1="400" y1="312" x2="535" y2="312" stroke="#c31b1b" stroke-width="2" stroke-dasharray="5 4"/>
+  </g>
+  <path data-step="3" data-anim="draw" d="M770,276 L210,276" fill="none" stroke="#c31b1b" stroke-width="7" pathLength="1" marker-end="url(#arr-red)"/>
+  <text x="278" y="250" text-anchor="middle" class="serif place-r" data-step="3" data-anim="fade">拼死撑住门缝</text>
+
+</svg>

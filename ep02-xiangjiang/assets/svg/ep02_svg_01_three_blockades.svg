@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" class="v6-svg">
+  <title>连破三道封锁线动态走线</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .place { font-size: 20px; fill: #2c261f; font-weight: 700; }
+      .place-r { font-size: 22px; fill: #c31b1b; font-weight: 700; }
+      .place-b { font-size: 19px; fill: #2b4c7e; font-weight: 700; }
+      .place-g { font-size: 19px; fill: #8a6017; font-weight: 700; }
+      .tag { font-size: 15px; fill: #6e675c; font-weight: 600; }
+      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }
+      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.38; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f6f1e6"/>
+  <!-- Subtle topographic contour lines -->
+  <path class="contour" d="M-20,90 C160,60 280,140 480,100 C690,60 810,120 980,85"/>
+  <path class="contour" d="M-20,455 C190,415 340,490 560,445 C740,410 850,475 980,440"/>
+  <path class="contour" d="M120,-10 C150,150 90,340 160,550" opacity="0.5"/>
+  <path class="contour" d="M780,-10 C750,160 830,360 760,550" opacity="0.5"/>
+
+  <!-- Three blockade lines (East to West) -->
+  <g data-step="1" data-anim="fade">
+    <line x1="690" y1="88" x2="660" y2="452" stroke="#b0893e" stroke-width="3.5" stroke-dasharray="10 7"/>
+    <text x="675" y="72" text-anchor="middle" class="sans place-g">一 · 信丰</text>
+    <line x1="470" y1="88" x2="445" y2="452" stroke="#b0893e" stroke-width="3.5" stroke-dasharray="10 7"/>
+    <text x="458" y="72" text-anchor="middle" class="sans place-g">二 · 城口</text>
+    <line x1="255" y1="88" x2="235" y2="452" stroke="#2b4c7e" stroke-width="3.5" stroke-dasharray="10 7"/>
+    <text x="245" y="72" text-anchor="middle" class="sans place-b">三 · 粤汉路</text>
+  </g>
+  <!-- Yue Army retreating south -->
+  <g data-step="2" data-anim="draw">
+    <path d="M676,320 L692,430" fill="none" stroke="#b0893e" stroke-width="3" stroke-dasharray="6 4" pathLength="1" marker-end="url(#arr-gold)"/>
+    <path d="M458,325 L472,430" fill="none" stroke="#b0893e" stroke-width="3" stroke-dasharray="6 4" pathLength="1" marker-end="url(#arr-gold)"/>
+  </g>
+  <text x="580" y="472" text-anchor="middle" class="serif place-g" data-step="2" data-anim="fade">粤军南撤让路</text>
+  <!-- Red Army straight thrust piercing all 3 -->
+  <circle cx="855" cy="272" r="9" fill="#c31b1b" stroke="#fbf7ef" stroke-width="2.5"/>
+  <text x="855" y="246" text-anchor="middle" class="serif place">于都</text>
+  <path data-step="1" data-anim="draw" d="M846,272 C790,270 735,274 662,276" fill="none" stroke="#c31b1b" stroke-width="6" stroke-linecap="round" pathLength="1"/>
+  <path data-step="2" data-anim="draw" d="M662,276 C590,278 525,268 446,270" fill="none" stroke="#c31b1b" stroke-width="6" stroke-linecap="round" pathLength="1"/>
+  <path data-step="3" data-anim="draw" d="M446,270 C360,272 250,264 118,256" fill="none" stroke="#c31b1b" stroke-width="6.5" stroke-linecap="round" pathLength="1" marker-end="url(#arr-red)"/>
+  <text x="108" y="226" text-anchor="middle" class="serif place-r" data-step="3" data-anim="fade">湘西</text>
+
+</svg>

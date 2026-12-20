@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" class="v6-svg">
+  <title>湘江三大阻击战三角锁位</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .place { font-size: 20px; fill: #2c261f; font-weight: 700; }
+      .place-r { font-size: 22px; fill: #c31b1b; font-weight: 700; }
+      .place-b { font-size: 19px; fill: #2b4c7e; font-weight: 700; }
+      .place-g { font-size: 19px; fill: #8a6017; font-weight: 700; }
+      .tag { font-size: 15px; fill: #6e675c; font-weight: 600; }
+      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }
+      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.38; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f6f1e6"/>
+  <!-- Subtle topographic contour lines -->
+  <path class="contour" d="M-20,90 C160,60 280,140 480,100 C690,60 810,120 980,85"/>
+  <path class="contour" d="M-20,455 C190,415 340,490 560,445 C740,410 850,475 980,440"/>
+  <path class="contour" d="M120,-10 C150,150 90,340 160,550" opacity="0.5"/>
+  <path class="contour" d="M780,-10 C750,160 830,360 760,550" opacity="0.5"/>
+
+  <!-- Xiangjiang River -->
+  <path class="river" d="M475,35 C460,185 445,350 425,508" stroke-width="34"/>
+  <!-- Central crossing corridor -->
+  <path data-step="1" data-anim="draw" d="M760,266 L215,266" fill="none" stroke="#c31b1b" stroke-width="6" stroke-dasharray="10 6" pathLength="1" marker-end="url(#arr-red)"/>
+  <text x="340" y="246" text-anchor="middle" class="sans place-r">界首—屏山渡口</text>
+
+  <!-- 1. North: Jiaoshanpu -->
+  <g data-step="1" data-anim="fade">
+    <path d="M412,135 Q475,105 538,135" fill="none" stroke="#c31b1b" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="475" cy="122" r="9" fill="#c31b1b"/>
+    <text x="556" y="132" class="serif place-r">脚山铺（红一军团）</text>
+  </g>
+  <path data-step="1" data-anim="draw" d="M475,45 L475,104" fill="none" stroke="#2b4c7e" stroke-width="4.5" pathLength="1" marker-end="url(#arr-blue)"/>
+
+  <!-- 2. South-West: Guanghuapu -->
+  <g data-step="2" data-anim="fade">
+    <path d="M365,375 Q418,402 472,375" fill="none" stroke="#c31b1b" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="418" cy="388" r="9" fill="#c31b1b"/>
+    <text x="346" y="395" text-anchor="end" class="serif place-r">光华铺（红三军团）</text>
+  </g>
+  <path data-step="2" data-anim="draw" d="M418,478 L418,408" fill="none" stroke="#b0893e" stroke-width="4.5" pathLength="1" marker-end="url(#arr-gold)"/>
+
+  <!-- 3. South-East: Xinwei -->
+  <g data-step="3" data-anim="fade">
+    <path d="M585,392 Q645,420 705,392" fill="none" stroke="#c31b1b" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="645" cy="405" r="9" fill="#c31b1b"/>
+    <text x="720" y="412" class="serif place-r">新圩（红五师）</text>
+  </g>
+  <path data-step="3" data-anim="draw" d="M645,495 L645,424" fill="none" stroke="#b0893e" stroke-width="4.5" pathLength="1" marker-end="url(#arr-gold)"/>
+
+</svg>

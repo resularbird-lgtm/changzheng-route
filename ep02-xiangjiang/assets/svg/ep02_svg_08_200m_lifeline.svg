@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" class="v6-svg">
+  <title>光华铺距浮桥仅数百米生死线</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .place { font-size: 20px; fill: #2c261f; font-weight: 700; }
+      .place-r { font-size: 22px; fill: #c31b1b; font-weight: 700; }
+      .place-b { font-size: 19px; fill: #2b4c7e; font-weight: 700; }
+      .place-g { font-size: 19px; fill: #8a6017; font-weight: 700; }
+      .tag { font-size: 15px; fill: #6e675c; font-weight: 600; }
+      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }
+      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.38; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f6f1e6"/>
+  <!-- Subtle topographic contour lines -->
+  <path class="contour" d="M-20,90 C160,60 280,140 480,100 C690,60 810,120 980,85"/>
+  <path class="contour" d="M-20,455 C190,415 340,490 560,445 C740,410 850,475 980,440"/>
+  <path class="contour" d="M120,-10 C150,150 90,340 160,550" opacity="0.5"/>
+  <path class="contour" d="M780,-10 C750,160 830,360 760,550" opacity="0.5"/>
+
+  <!-- River & Pontoon bridge on right -->
+  <path class="river" d="M735,45 L710,495" stroke-width="46"/>
+  <rect x="678" y="254" width="90" height="32" rx="3" fill="#c8bc9f" stroke="#2c261f" stroke-width="2"/>
+  <text x="723" y="238" text-anchor="middle" class="serif place">界首浮桥</text>
+
+  <!-- Danger distance ruler -->
+  <line x1="210" y1="270" x2="670" y2="270" stroke="#c31b1b" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <!-- Guangxi raid arrow pushing right -->
+  <path data-step="1" data-anim="draw" d="M135,270 L535,270" fill="none" stroke="#b0893e" stroke-width="9" stroke-linecap="round" pathLength="1" marker-end="url(#arr-gold)"/>
+  <text x="150" y="236" class="serif place-g" data-step="1" data-anim="fade">桂军夜袭光华铺</text>
+
+  <!-- Red remaining gap callout -->
+  <g data-step="2" data-anim="fade">
+    <rect x="548" y="248" width="120" height="44" rx="22" fill="#c31b1b"/>
+    <text x="608" y="277" text-anchor="middle" class="serif" font-size="20" font-weight="700" fill="#fff">仅数百米</text>
+  </g>
+
+  <!-- Red 10th Regt bayonet counterattack pushing left -->
+  <path data-step="3" data-anim="draw" d="M655,345 L265,345" fill="none" stroke="#c31b1b" stroke-width="8" stroke-linecap="round" pathLength="1" marker-end="url(#arr-red)"/>
+  <text x="460" y="388" text-anchor="middle" class="serif place-r" data-step="3" data-anim="fade">红十团黎明刺刀反夺渡口</text>
+
+</svg>

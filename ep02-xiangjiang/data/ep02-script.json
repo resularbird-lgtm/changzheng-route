@@ -1,0 +1,2182 @@
+{
+  "schema_version": "v6.0-dual-clock",
+  "meta": {
+    "project": "地图里的长征",
+    "episode": "EP02_血战湘江",
+    "title": "第二站：突破四道封锁线与血战湘江",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "plate_count": 35,
+    "chapter_count": 9,
+    "line_count": 73,
+    "spoken_chars_total": 2714
+  },
+  "timing_config": {
+    "mode": "estimate",
+    "speech_rate": 4.3,
+    "line_base_sec": 0.65,
+    "line_gap_sec": 0.3,
+    "chapter_extra_gap_sec": 0.45,
+    "outro_hold_sec": 2.0,
+    "align_file": null
+  },
+  "style_tokens": {
+    "paper": "#f6f1e6",
+    "cream": "#fbf7ef",
+    "ink": "#2c261f",
+    "red": "#c31b1b",
+    "gold": "#b0893e",
+    "kmt_blue": "#2b4c7e",
+    "photo_grade_css": "saturate(0.78) sepia(0.14) contrast(0.96)"
+  },
+  "chapters": [
+    {
+      "id": "ch01",
+      "name": "演戏过关",
+      "plate_count": 4,
+      "plate_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04"
+      ]
+    },
+    {
+      "id": "ch02",
+      "name": "蒋介石醒了",
+      "plate_count": 4,
+      "plate_ids": [
+        "P05",
+        "P06",
+        "P07",
+        "P08"
+      ]
+    },
+    {
+      "id": "ch03",
+      "name": "白崇禧空城计",
+      "plate_count": 4,
+      "plate_ids": [
+        "P09",
+        "P10",
+        "P11",
+        "P12"
+      ]
+    },
+    {
+      "id": "ch04",
+      "name": "铁钳合拢",
+      "plate_count": 3,
+      "plate_ids": [
+        "P13",
+        "P14",
+        "P15"
+      ]
+    },
+    {
+      "id": "ch05",
+      "name": "新圩光华铺",
+      "plate_count": 4,
+      "plate_ids": [
+        "P16",
+        "P17",
+        "P18",
+        "P19"
+      ]
+    },
+    {
+      "id": "ch06",
+      "name": "脚山铺血战",
+      "plate_count": 5,
+      "plate_ids": [
+        "P20",
+        "P21",
+        "P22",
+        "P23",
+        "P24"
+      ]
+    },
+    {
+      "id": "ch07",
+      "name": "34师殿后",
+      "plate_count": 4,
+      "plate_ids": [
+        "P25",
+        "P26",
+        "P27",
+        "P28"
+      ]
+    },
+    {
+      "id": "ch08",
+      "name": "湘江水赤",
+      "plate_count": 4,
+      "plate_ids": [
+        "P29",
+        "P30",
+        "P31",
+        "P32"
+      ]
+    },
+    {
+      "id": "ch09",
+      "name": "绝境转向",
+      "plate_count": 3,
+      "plate_ids": [
+        "P33",
+        "P34",
+        "P35"
+      ]
+    }
+  ],
+  "plates": [
+    {
+      "id": "P01",
+      "chapter_id": "ch01",
+      "chapter_name": "演戏过关",
+      "index_in_chapter": 0,
+      "thumb_label": "三道封锁线",
+      "visual": {
+        "type": "svg_route",
+        "asset": "assets/svg/ep02_svg_01_three_blockades.svg",
+        "badge": "动态走线 · 连破三线",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L01",
+          "text": "上一集咱们讲到，1934年10月21日拂晓，八万六千多中央红军跨过于都河，一头扎进了赣南群山。",
+          "spoken_chars": 43
+        },
+        {
+          "id": "L02",
+          "text": "当时咱们留了个悬念：广东“南天王”陈济棠，到底有没有遵守罗塘密约，放红军过境？",
+          "spoken_chars": 33
+        },
+        {
+          "id": "L03",
+          "text": "答案是：不仅放了，而且演得极其逼真。",
+          "spoken_chars": 15
+        }
+      ],
+      "svg_triggers": [
+        {
+          "line_id": "L01",
+          "phrase": "于都河",
+          "step": 1
+        },
+        {
+          "line_id": "L02",
+          "phrase": "陈济棠",
+          "step": 2
+        },
+        {
+          "line_id": "L03",
+          "phrase": "演得极其逼真",
+          "step": 3
+        }
+      ],
+      "journal": {
+        "kicker": "演戏过关 · P01",
+        "title": "陈济棠放水过关",
+        "lines": [
+          {
+            "id": "p01_j1",
+            "line_id": "L01",
+            "before": "10月21日拂晓，八万六千红军跨过",
+            "mark": "于都河",
+            "after": "西进。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p01_j2",
+            "line_id": "L02",
+            "before": "悬念：陈济棠是否遵守",
+            "mark": "罗塘密约",
+            "after": "？",
+            "mark_type": "circle"
+          },
+          {
+            "id": "p01_j3",
+            "line_id": "L03",
+            "before": "答案：不仅放了，而且",
+            "mark": "演得极其逼真",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ],
+        "footnote": "1934年10月21日起，中央红军沿赣南—粤北—湘南一线西进，仅用25天连破三道封锁线。"
+      }
+    },
+    {
+      "id": "P02",
+      "chapter_id": "ch01",
+      "chapter_name": "演戏过关",
+      "index_in_chapter": 1,
+      "thumb_label": "粤军放空枪",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep02_art_01_yue_army_feint.jpg",
+        "badge": "水墨复原 · 粤军让道",
+        "motion": {
+          "from_scale": 1.06,
+          "to_scale": 1.0,
+          "from_x": 0.015,
+          "to_x": -0.012
+        }
+      },
+      "lines": [
+        {
+          "id": "L04",
+          "text": "长征一开始，红军的战略意图其实非常直白——一路向西，去湖南西部找贺龙、任弼时的红二、红六军团会师，重建根据地。",
+          "spoken_chars": 47
+        },
+        {
+          "id": "L05",
+          "text": "10月21日当晚，红军迎面撞上了国民党军的第一道封锁线，横在江西赣县王母渡和信丰新田之间。",
+          "spoken_chars": 42
+        },
+        {
+          "id": "L06",
+          "text": "可第二天军委发回的电报里，竟然写着一句让人哭笑不得的话：“粤军余汉谋部已总退却”。",
+          "spoken_chars": 36
+        },
+        {
+          "id": "L07",
+          "text": "原来陈济棠早给前线下了死命令：红军过境，把防线让开，只放空枪，或者等大部队走过去再对着尾巴象征性追两步，千万别真拼命。",
+          "spoken_chars": 53
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "演戏过关 · P02",
+        "title": "第一道线：总退却",
+        "lines": [
+          {
+            "id": "p02_j1",
+            "line_id": "L04",
+            "before": "原定目标：去湘西找",
+            "mark": "贺龙、任弼时",
+            "after": "会师。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p02_j2",
+            "line_id": "L06",
+            "before": "电报记录：“粤军余汉谋部",
+            "mark": "已总退却",
+            "after": "”。",
+            "mark_type": "circle"
+          },
+          {
+            "id": "p02_j3",
+            "line_id": "L07",
+            "before": "陈济棠密令：让开防线、",
+            "mark": "只放空枪",
+            "after": "。",
+            "mark_type": "wave"
+          }
+        ],
+        "footnote": "10月21日—25日，红军在赣县王母渡至信丰新田间突破第一道封锁线，几乎毫发无损跨过信丰河。"
+      }
+    },
+    {
+      "id": "P03",
+      "chapter_id": "ch01",
+      "chapter_name": "演戏过关",
+      "index_in_chapter": 2,
+      "thumb_label": "破粤汉铁路",
+      "visual": {
+        "type": "svg_route",
+        "asset": "assets/svg/ep02_svg_02_railway_breach.svg",
+        "badge": "动态走线 · 越粤汉路",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L08",
+          "text": "10月25日，红军几乎毫发无损地跨过信丰河。",
+          "spoken_chars": 20
+        },
+        {
+          "id": "L09",
+          "text": "紧接着11月5日到8日，红军在湖南汝城与广东仁化城口之间，穿过第二道封锁线。",
+          "spoken_chars": 35
+        },
+        {
+          "id": "L10",
+          "text": "到了11月13日到15日，又在湖南宜章、良田一带越过粤汉铁路，一口气连破第三道封锁线。",
+          "spoken_chars": 39
+        }
+      ],
+      "svg_triggers": [
+        {
+          "line_id": "L08",
+          "phrase": "信丰河",
+          "step": 1
+        },
+        {
+          "line_id": "L10",
+          "phrase": "粤汉铁路",
+          "step": 2
+        }
+      ],
+      "journal": {
+        "kicker": "演戏过关 · P03",
+        "title": "连破二、三道封锁线",
+        "lines": [
+          {
+            "id": "p03_j1",
+            "line_id": "L08",
+            "before": "10月25日：顺利跨过",
+            "mark": "信丰河",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p03_j2",
+            "line_id": "L09",
+            "before": "11月5–8日：汝城—仁化",
+            "mark": "城口",
+            "after": "破第二道线。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p03_j3",
+            "line_id": "L10",
+            "before": "11月13–15日：宜章良田越过",
+            "mark": "粤汉铁路",
+            "after": "。",
+            "mark_type": "circle"
+          }
+        ],
+        "footnote": "第二道封锁线位于湘粤边界城口一线；第三道封锁线依托郴州—宜章段粤汉铁路修筑。"
+      }
+    },
+    {
+      "id": "P04",
+      "chapter_id": "ch01",
+      "chapter_name": "演戏过关",
+      "index_in_chapter": 3,
+      "thumb_label": "夜越铁道",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep02_art_02_cross_railway_night.jpg",
+        "badge": "水墨复原 · 跨越铁轨",
+        "motion": {
+          "from_scale": 1.05,
+          "to_scale": 1.0,
+          "from_x": -0.012,
+          "to_x": 0.012
+        }
+      },
+      "lines": [
+        {
+          "id": "L11",
+          "text": "短短二十多天，号称固若金汤的三道铁壁，红军就像切豆腐一样全捅穿了。",
+          "spoken_chars": 30
+        },
+        {
+          "id": "L12",
+          "text": "可顺风局，只维持了不到一个月。",
+          "spoken_chars": 13
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "演戏过关 · P04",
+        "title": "顺风局不过一月",
+        "lines": [
+          {
+            "id": "p04_j1",
+            "line_id": "L11",
+            "before": "二十多天，三道封锁线像",
+            "mark": "切豆腐一样捅穿",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p04_j2",
+            "line_id": "L12",
+            "before": "然而顺风局只维持了",
+            "mark": "不到一个月",
+            "after": "。",
+            "mark_type": "wave"
+          }
+        ],
+        "footnote": "11月中旬起，红军脱离粤军陈济棠防区进入湘南，即将直面湖南湘军与中央军嫡系的全面拦截。"
+      }
+    },
+    {
+      "id": "P05",
+      "chapter_id": "ch02",
+      "chapter_name": "蒋介石醒了",
+      "index_in_chapter": 0,
+      "thumb_label": "追剿司令何键",
+      "visual": {
+        "type": "photo_wiki",
+        "asset": "assets/existing/photo_01_hejian.jpg",
+        "badge": "史料档案 · 何键",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.06,
+          "from_x": -0.015,
+          "to_x": 0.015
+        },
+        "fallback_asset": "assets/existing/photo_01_hejian-fallback.svg"
+      },
+      "lines": [
+        {
+          "id": "L13",
+          "text": "突破第三道封锁线之后，蒋介石彻底回过味来了——他不仅看穿了陈济棠在放水，更一眼看穿了红军的真实去向：去湘西找贺龙！",
+          "spoken_chars": 51
+        },
+        {
+          "id": "L14",
+          "text": "蒋介石暴跳如雷，立刻电令湖南军阀何键出任“追剿军”总司令。",
+          "spoken_chars": 25
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "蒋介石醒了 · P05",
+        "title": "意图彻底暴露",
+        "lines": [
+          {
+            "id": "p05_j1",
+            "line_id": "L13",
+            "before": "蒋介石看穿粤军放水，更看穿红军",
+            "mark": "去湘西找贺龙",
+            "after": "。",
+            "mark_type": "circle"
+          },
+          {
+            "id": "p05_j2",
+            "line_id": "L14",
+            "before": "急电湖南军阀",
+            "mark": "何键",
+            "after": "出任追剿军总司令。",
+            "mark_type": "hl"
+          }
+        ],
+        "footnote": "档案照：何键（Wikimedia Commons File:He_Jian.jpg，公有领域）。1934年11月12日蒋介石任命何键统筹追剿。"
+      }
+    },
+    {
+      "id": "P06",
+      "chapter_id": "ch02",
+      "chapter_name": "蒋介石醒了",
+      "index_in_chapter": 1,
+      "thumb_label": "湘西大口袋",
+      "visual": {
+        "type": "svg_route",
+        "asset": "assets/svg/ep02_svg_03_xiangxi_pocket.svg",
+        "badge": "动态沙盘 · 湘江拉链",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L15",
+          "text": "他调集湘军、桂军和中央军嫡系共计二十多万人马，抢先在湘西张开了一个巨大的口袋，",
+          "spoken_chars": 36
+        },
+        {
+          "id": "L16",
+          "text": "并把口袋最致命的一道拉链，死死锁在了第四道封锁线——湘江。",
+          "spoken_chars": 25
+        },
+        {
+          "id": "L17",
+          "text": "这时候，一场决定生死的“赛跑”开始了。谁先抢过湘江，谁就活；晚一步被摁在湘江东岸，就是全军覆没。",
+          "spoken_chars": 40
+        }
+      ],
+      "svg_triggers": [
+        {
+          "line_id": "L15",
+          "phrase": "二十多万人马",
+          "step": 1
+        },
+        {
+          "line_id": "L16",
+          "phrase": "湘江",
+          "step": 2
+        },
+        {
+          "line_id": "L17",
+          "phrase": "赛跑",
+          "step": 3
+        }
+      ],
+      "journal": {
+        "kicker": "蒋介石醒了 · P06",
+        "title": "第四道线：湘江拉链",
+        "lines": [
+          {
+            "id": "p06_j1",
+            "line_id": "L15",
+            "before": "湘、桂、中央军合计",
+            "mark": "二十多万人",
+            "after": "张开口袋。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p06_j2",
+            "line_id": "L16",
+            "before": "最致命拉链锁在第四道线：",
+            "mark": "湘江",
+            "after": "。",
+            "mark_type": "circle"
+          },
+          {
+            "id": "p06_j3",
+            "line_id": "L17",
+            "before": "晚一步被摁在东岸，就是",
+            "mark": "全军覆没",
+            "after": "。",
+            "mark_type": "wave"
+          }
+        ],
+        "footnote": "蒋介石企图依托湘江天险与全州—兴安公路，将中央红军消灭于湘江以东地区。"
+      }
+    },
+    {
+      "id": "P07",
+      "chapter_id": "ch02",
+      "chapter_name": "蒋介石醒了",
+      "index_in_chapter": 2,
+      "thumb_label": "泥路大搬家",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep02_art_03_muddy_slow_march.jpg",
+        "badge": "水墨复原 · 湘南泥道",
+        "motion": {
+          "from_scale": 1.01,
+          "to_scale": 1.07,
+          "from_x": 0.0,
+          "to_x": -0.018
+        }
+      },
+      "lines": [
+        {
+          "id": "L18",
+          "text": "可偏偏在这场拿命换时间的赛跑里，上一集咱们埋下的那颗定时炸弹，爆了。",
+          "spoken_chars": 31
+        },
+        {
+          "id": "L19",
+          "text": "还记得博古和李德那场“史无前例的大搬家”吗？五个主力军团不能轻装狂奔，必须摆成“甬道式”阵型，像抬花轿一样护着中间两个极其臃肿的军委纵队。",
+          "spoken_chars": 61
+        },
+        {
+          "id": "L20",
+          "text": "几千名挑夫抬着印钞机、石印机、X光机和成箱的档案，遇到湘南泥泞狭窄的山路，走走停停，每天只能挪动一二十公里。",
+          "spoken_chars": 48
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "蒋介石醒了 · P07",
+        "title": "定时炸弹引爆",
+        "lines": [
+          {
+            "id": "p07_j1",
+            "line_id": "L19",
+            "before": "五个主力军团被迫摆成",
+            "mark": "甬道式抬花轿",
+            "after": "。",
+            "mark_type": "circle"
+          },
+          {
+            "id": "p07_j2",
+            "line_id": "L20",
+            "before": "抬着机器遇泥泞山路，日行仅",
+            "mark": "一二十公里",
+            "after": "。",
+            "mark_type": "wave"
+          }
+        ],
+        "footnote": "湘南秋雨连绵，狭小山道一堵即停，庞大的后勤坛坛罐罐将整支野战军拖成了慢速靶子。"
+      }
+    },
+    {
+      "id": "P08",
+      "chapter_id": "ch02",
+      "chapter_name": "蒋介石醒了",
+      "index_in_chapter": 3,
+      "thumb_label": "生死赛跑",
+      "visual": {
+        "type": "svg_route",
+        "asset": "assets/svg/ep02_svg_04_speed_race.svg",
+        "badge": "动态图解 · 速度落差",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L21",
+          "text": "连红军自己后来都痛心疾首：前三道封锁线省出来的宝贵时间差，全被这堆坛坛罐罐活生生拖光了。",
+          "spoken_chars": 41
+        }
+      ],
+      "svg_triggers": [
+        {
+          "line_id": "L21",
+          "phrase": "时间差",
+          "step": 1
+        },
+        {
+          "line_id": "L21",
+          "phrase": "拖光了",
+          "step": 2
+        }
+      ],
+      "journal": {
+        "kicker": "蒋介石醒了 · P08",
+        "title": "耗光时间差",
+        "lines": [
+          {
+            "id": "p08_j1",
+            "line_id": "L21",
+            "before": "前三道线省出的宝贵时间差，全被",
+            "mark": "坛坛罐罐拖光",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ],
+        "footnote": "敌军依托公路机动日行百里，红军主力受军委纵队拖累，彻底丧失先机。"
+      }
+    },
+    {
+      "id": "P09",
+      "chapter_id": "ch03",
+      "chapter_name": "白崇禧空城计",
+      "index_in_chapter": 0,
+      "thumb_label": "小诸葛白崇禧",
+      "visual": {
+        "type": "photo_wiki",
+        "asset": "assets/existing/photo_02_baichongxi.jpg",
+        "badge": "史料档案 · 白崇禧",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.06,
+          "from_x": -0.015,
+          "to_x": 0.015
+        },
+        "fallback_asset": "assets/existing/photo_02_baichongxi-fallback.svg"
+      },
+      "lines": [
+        {
+          "id": "L22",
+          "text": "就在这千钧一发之际，地图上突然出现了第二个意想不到的变量——广西的“小诸葛”白崇禧。",
+          "spoken_chars": 36
+        },
+        {
+          "id": "L23",
+          "text": "蒋介石的算盘打得很精：让湘军从北边压，中央军从东边追，桂军从南边顶，三面把红军包饺子摁死在湘江边。",
+          "spoken_chars": 44
+        },
+        {
+          "id": "L24",
+          "text": "可白崇禧跟陈济棠一样，是个把算盘珠子打到骨子里的地方实力派。他心里清清楚楚：如果桂军在湘江边跟红军死磕，哪怕赢了也是两败俱伤，到时候尾随而来的蒋介石中央军顺势开进广西，广西就姓蒋不姓李、白了。",
+          "spoken_chars": 88
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "白崇禧空城计 · P09",
+        "title": "桂系的自保算盘",
+        "lines": [
+          {
+            "id": "p09_j1",
+            "line_id": "L22",
+            "before": "意外变量：广西“小诸葛”",
+            "mark": "白崇禧",
+            "after": "。",
+            "mark_type": "circle"
+          },
+          {
+            "id": "p09_j2",
+            "line_id": "L24",
+            "before": "怕桂军拼残后中央军入桂，",
+            "mark": "广西改姓蒋",
+            "after": "。",
+            "mark_type": "hl"
+          }
+        ],
+        "footnote": "档案照：白崇禧（Wikimedia Commons File:Bai_Chongxi.jpg，公有领域）。桂系李宗仁、白崇禧长期警惕蒋介石借剿共吞并广西。"
+      }
+    },
+    {
+      "id": "P10",
+      "chapter_id": "ch03",
+      "chapter_name": "白崇禧空城计",
+      "index_in_chapter": 1,
+      "thumb_label": "桂军南撤空门",
+      "visual": {
+        "type": "svg_route",
+        "asset": "assets/svg/ep02_svg_05_bai_withdrawal.svg",
+        "badge": "动态走线 · 空出60里",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L25",
+          "text": "于是11月21日，白崇禧干了一件把蒋介石气得半死的事：他居然下令把原本死守全州、灌阳一线的桂军主力，整体向南撤了出去，把湘江渡口彻底空了出来！",
+          "spoken_chars": 65
+        },
+        {
+          "id": "L26",
+          "text": "他的算盘很简单：红军你赶紧过江，往湖南、贵州走，把蒋介石的中央军从我广西引走！",
+          "spoken_chars": 34
+        }
+      ],
+      "svg_triggers": [
+        {
+          "line_id": "L25",
+          "phrase": "南撤",
+          "step": 1
+        },
+        {
+          "line_id": "L25",
+          "phrase": "空了出来",
+          "step": 2
+        },
+        {
+          "line_id": "L26",
+          "phrase": "过江",
+          "step": 3
+        }
+      ],
+      "journal": {
+        "kicker": "白崇禧空城计 · P10",
+        "title": "11.21 主动撤兵",
+        "lines": [
+          {
+            "id": "p10_j1",
+            "line_id": "L25",
+            "before": "11月21日，桂军从全州、灌阳",
+            "mark": "整体向南撤出",
+            "after": "。",
+            "mark_type": "circle"
+          },
+          {
+            "id": "p10_j2",
+            "line_id": "L26",
+            "before": "意图：放红军过江，把",
+            "mark": "中央军引出广西",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ],
+        "footnote": "白崇禧将桂军廖磊第7军、夏威第15军撤至恭城、龙虎关一线，客观上敞开了湘江界首至屏山渡防线。"
+      }
+    },
+    {
+      "id": "P11",
+      "chapter_id": "ch03",
+      "chapter_name": "白崇禧空城计",
+      "index_in_chapter": 2,
+      "thumb_label": "红军手绘原图",
+      "visual": {
+        "type": "photo_wiki",
+        "asset": "assets/existing/photo_03_redstar_map.jpg",
+        "badge": "馆藏文物 · 1934手绘地图",
+        "motion": {
+          "from_scale": 1.01,
+          "to_scale": 1.07,
+          "from_x": 0.0,
+          "to_x": -0.018
+        },
+        "fallback_asset": "assets/existing/photo_03_redstar_map-fallback.svg"
+      },
+      "lines": [
+        {
+          "id": "L27",
+          "text": "11月27日，红一军团的先头部队顺顺当当抢占了从界首到屏山渡长达六十华里的湘江两岸渡口。",
+          "spoken_chars": 42
+        },
+        {
+          "id": "L28",
+          "text": "这时候，军委纵队离湘江已经不到八十公里。",
+          "spoken_chars": 18
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "白崇禧空城计 · P11",
+        "title": "六十里渡口在握",
+        "lines": [
+          {
+            "id": "p11_j1",
+            "line_id": "L27",
+            "before": "11月27日先头部队抢占界首—屏山渡",
+            "mark": "六十华里渡口",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p11_j2",
+            "line_id": "L28",
+            "before": "军委纵队距湘江已",
+            "mark": "不到八十公里",
+            "after": "。",
+            "mark_type": "circle"
+          }
+        ],
+        "footnote": "真实文物：1934年红星司令部抢渡湘江前手绘地图（Wikimedia Commons）。"
+      }
+    },
+    {
+      "id": "P12",
+      "chapter_id": "ch03",
+      "chapter_name": "白崇禧空城计",
+      "index_in_chapter": 3,
+      "thumb_label": "渡口干等四天",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep02_art_04_waiting_at_jieshou.jpg",
+        "badge": "水墨复原 · 空等四天",
+        "motion": {
+          "from_scale": 1.05,
+          "to_scale": 1.0,
+          "from_x": -0.012,
+          "to_x": 0.012
+        }
+      },
+      "lines": [
+        {
+          "id": "L29",
+          "text": "如果立刻甩掉所有机器、急行军一天一夜，八万大军完全可以从容过江，湘江血战根本不会发生。",
+          "spoken_chars": 39
+        },
+        {
+          "id": "L30",
+          "text": "可李德和博古舍不得扔掉那些坛坛罐罐。整整四天！先头部队站在敞开的渡口边干等，硬生生等着中间那条长蛇一步一挪地爬过来。",
+          "spoken_chars": 54
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "白崇禧空城计 · P12",
+        "title": "错失最后生机",
+        "lines": [
+          {
+            "id": "p12_j1",
+            "line_id": "L29",
+            "before": "若甩掉机器急行一天一夜，",
+            "mark": "血战根本不会发生",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p12_j2",
+            "line_id": "L30",
+            "before": "舍不得坛坛罐罐，渡口边白白",
+            "mark": "干等整整四天",
+            "after": "！",
+            "mark_type": "wave"
+          }
+        ],
+        "footnote": "11月27日至30日，本可轻装从容渡江的四天黄金窗口，因军委纵队行动迟缓被彻底贻误。"
+      }
+    },
+    {
+      "id": "P13",
+      "chapter_id": "ch04",
+      "chapter_name": "铁钳合拢",
+      "index_in_chapter": 0,
+      "thumb_label": "两扇铁门闭合",
+      "visual": {
+        "type": "svg_route",
+        "asset": "assets/svg/ep02_svg_06_iron_doors.svg",
+        "badge": "动态沙盘 · 铁钳合拢",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L31",
+          "text": "四天时间，足以让对手把所有破绽补齐。",
+          "spoken_chars": 16
+        },
+        {
+          "id": "L32",
+          "text": "北面，湖南军阀何键手下的湘军刘建绪部，抢先一步占领了全州县城，顺着桂黄公路猛扑下来；",
+          "spoken_chars": 38
+        },
+        {
+          "id": "L33",
+          "text": "南面，白崇禧一看红军行动慢得离谱、蒋介石又连发电报严厉催逼，立刻变脸，命令桂军掉头向北反扑，直插红军侧翼和渡口。",
+          "spoken_chars": 50
+        },
+        {
+          "id": "L34",
+          "text": "敞开的大门，瞬间变成了两扇正在急速合拢的铁门。",
+          "spoken_chars": 21
+        }
+      ],
+      "svg_triggers": [
+        {
+          "line_id": "L32",
+          "phrase": "全州",
+          "step": 1
+        },
+        {
+          "line_id": "L33",
+          "phrase": "向北反扑",
+          "step": 2
+        },
+        {
+          "line_id": "L34",
+          "phrase": "合拢的铁门",
+          "step": 3
+        }
+      ],
+      "journal": {
+        "kicker": "铁钳合拢 · P13",
+        "title": "铁门急速合拢",
+        "lines": [
+          {
+            "id": "p13_j1",
+            "line_id": "L32",
+            "before": "北面：湘军刘建绪占",
+            "mark": "全州",
+            "after": "沿公路猛扑。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p13_j2",
+            "line_id": "L33",
+            "before": "南面：白崇禧变脸，桂军",
+            "mark": "掉头向北反扑",
+            "after": "。",
+            "mark_type": "circle"
+          },
+          {
+            "id": "p13_j3",
+            "line_id": "L34",
+            "before": "敞开的大门瞬间变成",
+            "mark": "合拢的铁门",
+            "after": "。",
+            "mark_type": "wave"
+          }
+        ],
+        "footnote": "11月27日晚湘军抢占全州，次日桂军主力自灌阳北进，南北两翼夹击态势形成。"
+      }
+    },
+    {
+      "id": "P14",
+      "chapter_id": "ch04",
+      "chapter_name": "铁钳合拢",
+      "index_in_chapter": 1,
+      "thumb_label": "东岸抢渡",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep02_art_05_rush_east_bank.jpg",
+        "badge": "水墨复原 · 大军抢渡",
+        "motion": {
+          "from_scale": 1.06,
+          "to_scale": 1.0,
+          "from_x": 0.015,
+          "to_x": -0.012
+        }
+      },
+      "lines": [
+        {
+          "id": "L35",
+          "text": "为了把门缝硬生生撑住、给中间的军委纵队争取过江时间，",
+          "spoken_chars": 24
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "铁钳合拢 · P14",
+        "title": "抢时间撑住门缝",
+        "lines": [
+          {
+            "id": "p14_j1",
+            "line_id": "L35",
+            "before": "必须硬生生撑住门缝，掩护",
+            "mark": "军委纵队过江",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ],
+        "footnote": "此时东岸仍有中央机关与大批主力尚未过河，头顶敌机不断轰炸扫射。"
+      }
+    },
+    {
+      "id": "P15",
+      "chapter_id": "ch04",
+      "chapter_name": "铁钳合拢",
+      "index_in_chapter": 2,
+      "thumb_label": "三大阻击点",
+      "visual": {
+        "type": "svg_route",
+        "asset": "assets/svg/ep02_svg_07_three_blocks_triangle.svg",
+        "badge": "动态沙盘 · 三角血防",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L36",
+          "text": "红军把最精锐的野战主力全部押了上去，在湘江两岸同时打响了三场惨烈到极点的阻击战。",
+          "spoken_chars": 38
+        }
+      ],
+      "svg_triggers": [
+        {
+          "line_id": "L36",
+          "phrase": "主力",
+          "step": 1
+        },
+        {
+          "line_id": "L36",
+          "phrase": "两岸",
+          "step": 2
+        },
+        {
+          "line_id": "L36",
+          "phrase": "阻击战",
+          "step": 3
+        }
+      ],
+      "journal": {
+        "kicker": "铁钳合拢 · P15",
+        "title": "三大血色阻击战",
+        "lines": [
+          {
+            "id": "p15_j1",
+            "line_id": "L36",
+            "before": "北守脚山铺、南堵新圩、核心保",
+            "mark": "光华铺",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ],
+        "footnote": "红一军团北阻湘军于脚山铺，红三军团五师南阻桂军于新圩、四师十团急守光华铺护卫界首渡口。"
+      }
+    },
+    {
+      "id": "P16",
+      "chapter_id": "ch05",
+      "chapter_name": "新圩光华铺",
+      "index_in_chapter": 0,
+      "thumb_label": "新圩血战",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep02_art_06_xinwei_defense.jpg",
+        "badge": "水墨复原 · 新圩丘陵",
+        "motion": {
+          "from_scale": 1.05,
+          "to_scale": 1.0,
+          "from_x": -0.012,
+          "to_x": 0.012
+        }
+      },
+      "lines": [
+        {
+          "id": "L37",
+          "text": "最先炸响的是南面的新圩阻击战。",
+          "spoken_chars": 14
+        },
+        {
+          "id": "L38",
+          "text": "11月28日，红三军团第五师三千九百多人赶到灌阳新圩，一头撞上了气势汹汹北上的桂军主力。",
+          "spoken_chars": 41
+        },
+        {
+          "id": "L39",
+          "text": "桂军是民国出了名的钢军，装备精良、极其凶悍。红五师在毫无险要可守的丘陵间死扛了整整两天两夜，连师参谋长胡震都在阵地上牺牲，全师伤亡过半，硬是把桂军死死钉在了新圩以南。",
+          "spoken_chars": 76
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "新圩光华铺 · P16",
+        "title": "新圩：两天两夜",
+        "lines": [
+          {
+            "id": "p16_j1",
+            "line_id": "L38",
+            "before": "11月28日，红五师",
+            "mark": "3,900余人",
+            "after": "迎战钢军桂军。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p16_j2",
+            "line_id": "L39",
+            "before": "师参谋长胡震牺牲，全师",
+            "mark": "伤亡过半",
+            "after": "钉死南敌。",
+            "mark_type": "wave"
+          }
+        ],
+        "footnote": "新圩阻击战（11.28–30），红五师以不到四千之众硬抗桂军两个师猛攻，战后缩编仅余两千余人。"
+      }
+    },
+    {
+      "id": "P17",
+      "chapter_id": "ch05",
+      "chapter_name": "新圩光华铺",
+      "index_in_chapter": 1,
+      "thumb_label": "光华铺夜袭",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep02_art_07_guanghuapu_night_raid.jpg",
+        "badge": "水墨复原 · 深夜突袭",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.06,
+          "from_x": -0.015,
+          "to_x": 0.015
+        }
+      },
+      "lines": [
+        {
+          "id": "L40",
+          "text": "几乎同时，离界首主渡口只有几公里的光华铺，战火烧到了眼皮底下。",
+          "spoken_chars": 28
+        },
+        {
+          "id": "L41",
+          "text": "11月29日深夜，桂军一部借着夜色偷袭光华铺，竟然直接捅穿阵地，一度冲到了界首渡口西岸，距离中央纵队要过的浮桥只剩几百米！",
+          "spoken_chars": 56
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "新圩光华铺 · P17",
+        "title": "火烧眼皮底下",
+        "lines": [
+          {
+            "id": "p17_j1",
+            "line_id": "L40",
+            "before": "光华铺距界首主渡口仅",
+            "mark": "几公里",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p17_j2",
+            "line_id": "L41",
+            "before": "桂军夜袭捅穿阵地，距浮桥",
+            "mark": "只剩几百米",
+            "after": "！",
+            "mark_type": "circle"
+          }
+        ],
+        "footnote": "11月29日夜，桂军夏威部第15军奇袭光华铺，危及中央红军唯一核心渡江点界首。"
+      }
+    },
+    {
+      "id": "P18",
+      "chapter_id": "ch05",
+      "chapter_name": "新圩光华铺",
+      "index_in_chapter": 2,
+      "thumb_label": "刺刀夺渡口",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep02_art_08_jieshou_counterattack.jpg",
+        "badge": "水墨复原 · 黎明反冲锋",
+        "motion": {
+          "from_scale": 1.06,
+          "to_scale": 1.0,
+          "from_x": 0.015,
+          "to_x": -0.012
+        }
+      },
+      "lines": [
+        {
+          "id": "L42",
+          "text": "如果渡口丢了，全军立刻就是灭顶之灾。",
+          "spoken_chars": 16
+        },
+        {
+          "id": "L43",
+          "text": "天还没亮，红三军团第十团团长沈述清拎着驳壳枪，带着两个营发起决死反冲锋，硬是用刺刀一寸一寸把渡口抢了回来。",
+          "spoken_chars": 49
+        },
+        {
+          "id": "L44",
+          "text": "仅仅几个小时后，沈述清在阵地上中弹牺牲；接替他的新团长杜中美，也很快倒在了同一片山坡上。",
+          "spoken_chars": 40
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "新圩光华铺 · P18",
+        "title": "两位团长接连牺牲",
+        "lines": [
+          {
+            "id": "p18_j1",
+            "line_id": "L43",
+            "before": "团长",
+            "mark": "沈述清",
+            "after": "率两营用刺刀夺回渡口。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p18_j2",
+            "line_id": "L44",
+            "before": "沈述清牺牲，接任团长",
+            "mark": "杜中美",
+            "after": "亦倒在同一山坡。",
+            "mark_type": "wave"
+          }
+        ],
+        "footnote": "光华铺之战，红十团两任团长沈述清、杜中美同日先后殉国，换来界首渡口化险为夷。"
+      }
+    },
+    {
+      "id": "P19",
+      "chapter_id": "ch05",
+      "chapter_name": "新圩光华铺",
+      "index_in_chapter": 3,
+      "thumb_label": "数百米生死线",
+      "visual": {
+        "type": "svg_route",
+        "asset": "assets/svg/ep02_svg_08_200m_lifeline.svg",
+        "badge": "动态标尺 · 浮桥生死线",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L45",
+          "text": "界首浮桥就在这几百米的生死拉锯间，硬生生被血肉保住了。",
+          "spoken_chars": 25
+        }
+      ],
+      "svg_triggers": [
+        {
+          "line_id": "L45",
+          "phrase": "几百米",
+          "step": 1
+        },
+        {
+          "line_id": "L45",
+          "phrase": "生死",
+          "step": 2
+        },
+        {
+          "line_id": "L45",
+          "phrase": "保住了",
+          "step": 3
+        }
+      ],
+      "journal": {
+        "kicker": "新圩光华铺 · P19",
+        "title": "守住核心浮桥",
+        "lines": [
+          {
+            "id": "p19_j1",
+            "line_id": "L45",
+            "before": "几百米生死线，用血肉保住",
+            "mark": "界首浮桥",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ],
+        "footnote": "光华铺距界首仅约7公里，敌尖兵最远曾抵渡口附近高地，被红十团死战击退。"
+      }
+    },
+    {
+      "id": "P20",
+      "chapter_id": "ch06",
+      "chapter_name": "脚山铺血战",
+      "index_in_chapter": 0,
+      "thumb_label": "一万抵三万",
+      "visual": {
+        "type": "svg_route",
+        "asset": "assets/svg/ep02_svg_09_jiaoshanpu_ratio.svg",
+        "badge": "动态沙盘 · 兵力悬殊",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L46",
+          "text": "比南面更惨烈的，是北面全州的脚山铺阻击战。",
+          "spoken_chars": 19
+        },
+        {
+          "id": "L47",
+          "text": "11月29日凌晨，湘军刘建绪三个师三万多人在飞机和大炮掩护下，像潮水一样扑向林彪指挥的红一军团。",
+          "spoken_chars": 45
+        },
+        {
+          "id": "L48",
+          "text": "红一军团满打满算不到一万人，面对三倍于己的强敌，没有退路，背后就是正在过江的中央机关。",
+          "spoken_chars": 39
+        }
+      ],
+      "svg_triggers": [
+        {
+          "line_id": "L47",
+          "phrase": "三万多人",
+          "step": 1
+        },
+        {
+          "line_id": "L48",
+          "phrase": "不到一万人",
+          "step": 2
+        },
+        {
+          "line_id": "L48",
+          "phrase": "中央机关",
+          "step": 3
+        }
+      ],
+      "journal": {
+        "kicker": "脚山铺血战 · P20",
+        "title": "脚山铺：北门生死线",
+        "lines": [
+          {
+            "id": "p20_j1",
+            "line_id": "L47",
+            "before": "湘军三个师",
+            "mark": "三万多人",
+            "after": "在机炮掩护下猛扑。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p20_j2",
+            "line_id": "L48",
+            "before": "红一军团",
+            "mark": "不到一万人",
+            "after": "，背后即中央机关。",
+            "mark_type": "circle"
+          }
+        ],
+        "footnote": "脚山铺位于全州西南约15公里桂黄公路咽喉，红一军团第1、第2师在此抗击湘军第15、16、19、62师轮番进攻。"
+      }
+    },
+    {
+      "id": "P21",
+      "chapter_id": "ch06",
+      "chapter_name": "脚山铺血战",
+      "index_in_chapter": 1,
+      "thumb_label": "焦土肉搏",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep02_art_09_jiaoshanpu_melee.jpg",
+        "badge": "水墨复原 · 脚山铺山头",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.06,
+          "from_x": -0.015,
+          "to_x": 0.015
+        }
+      },
+      "lines": [
+        {
+          "id": "L49",
+          "text": "山头上连战壕都被炮弹犁平了。",
+          "spoken_chars": 13
+        },
+        {
+          "id": "L50",
+          "text": "红二师、红一师的战士打光了子弹就拼刺刀，拼断了刺刀就拿枪托砸、拿石头砸。林彪和聂荣臻把警卫连、炊事班全都拉上了山头。",
+          "spoken_chars": 52
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "脚山铺血战 · P21",
+        "title": "枪托石头死守山头",
+        "lines": [
+          {
+            "id": "p21_j1",
+            "line_id": "L49",
+            "before": "战壕被炮弹彻底",
+            "mark": "犁平",
+            "after": "。",
+            "mark_type": "wave"
+          },
+          {
+            "id": "p21_j2",
+            "line_id": "L50",
+            "before": "拼刺刀、拿石头砸，",
+            "mark": "警卫连、炊事班",
+            "after": "全拉上山头。",
+            "mark_type": "hl"
+          }
+        ],
+        "footnote": "11月30日至12月1日，脚山铺怀中抱月、米花山、尖峰岭等阵地反复易手，伤亡极其惨重。"
+      }
+    },
+    {
+      "id": "P22",
+      "chapter_id": "ch06",
+      "chapter_name": "脚山铺血战",
+      "index_in_chapter": 2,
+      "thumb_label": "凌晨绝望急电",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep02_art_10_urgent_telegram.jpg",
+        "badge": "水墨复原 · 12.1 急电",
+        "motion": {
+          "from_scale": 1.06,
+          "to_scale": 1.0,
+          "from_x": 0.015,
+          "to_x": -0.012
+        }
+      },
+      "lines": [
+        {
+          "id": "L51",
+          "text": "12月1日凌晨一点半，中革军委发出了长征史上最绝望的一封电报：红军还有三分之二没过江，命令红一军团“不惜一切代价，死守阵地”。",
+          "spoken_chars": 56
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "脚山铺血战 · P22",
+        "title": "12月1日凌晨1:30",
+        "lines": [
+          {
+            "id": "p22_j1",
+            "line_id": "L51",
+            "before": "凌晨一点半急电：还有",
+            "mark": "三分之二没过江",
+            "after": "，",
+            "mark_type": "circle"
+          },
+          {
+            "id": "p22_j2",
+            "line_id": "L51",
+            "before": "命令红一军团",
+            "mark": "不惜一切代价死守",
+            "after": "！",
+            "mark_type": "dunder"
+          }
+        ],
+        "footnote": "1934年12月1日1时30分中革军委联名急电：要求红一、三军团无论如何将敌阻于12月1日12时以后。"
+      }
+    },
+    {
+      "id": "P23",
+      "chapter_id": "ch06",
+      "chapter_name": "脚山铺血战",
+      "index_in_chapter": 3,
+      "thumb_label": "砸毁机器沉江",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep02_art_11_sink_machines.jpg",
+        "badge": "水墨复原 · 沉江卸负",
+        "motion": {
+          "from_scale": 1.01,
+          "to_scale": 1.07,
+          "from_x": 0.0,
+          "to_x": -0.018
+        }
+      },
+      "lines": [
+        {
+          "id": "L52",
+          "text": "这一刻，李德和博古终于扛不住了——军委下令，把那些一路抬了一个多月的笨重印刷机、造币机和文件箱，统统就地砸毁、沉入湘江。",
+          "spoken_chars": 52
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "脚山铺血战 · P23",
+        "title": "坛坛罐罐沉入湘江",
+        "lines": [
+          {
+            "id": "p23_j1",
+            "line_id": "L52",
+            "before": "终于扛不住，下令将",
+            "mark": "印刷机、造币机",
+            "after": "统统砸毁沉江。",
+            "mark_type": "dunder"
+          }
+        ],
+        "footnote": "呼应 EP01：从瑞金费尽心血抬出来的大批重型机器与档案箱，最终在湘江边被迫销毁丢弃。"
+      }
+    },
+    {
+      "id": "P24",
+      "chapter_id": "ch06",
+      "chapter_name": "脚山铺血战",
+      "index_in_chapter": 4,
+      "thumb_label": "涉滩强渡",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep02_art_12_wade_xiangjiang.jpg",
+        "badge": "水墨复原 · 强渡湘江",
+        "motion": {
+          "from_scale": 1.05,
+          "to_scale": 1.0,
+          "from_x": -0.012,
+          "to_x": 0.012
+        }
+      },
+      "lines": [
+        {
+          "id": "L53",
+          "text": "12月1日中午，军委纵队踩着临时架起的浮桥和冰冷刺骨的浅滩，终于磕磕绊绊挤过了湘江。",
+          "spoken_chars": 39
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "脚山铺血战 · P24",
+        "title": "主力终于挤过湘江",
+        "lines": [
+          {
+            "id": "p24_j1",
+            "line_id": "L53",
+            "before": "12月1日中午，踩浮桥与冰冷浅滩",
+            "mark": "挤过湘江",
+            "after": "。",
+            "mark_type": "hl"
+          }
+        ],
+        "footnote": "12月1日中午前后，中共中央与军委纵队在敌机轰炸下经界首、屏山渡等处渡过湘江。"
+      }
+    },
+    {
+      "id": "P25",
+      "chapter_id": "ch07",
+      "chapter_name": "34师殿后",
+      "index_in_chapter": 0,
+      "thumb_label": "含泪炸浮桥",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep02_art_13_blow_pontoon_bridge.jpg",
+        "badge": "水墨复原 · 15:00 炸桥",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.06,
+          "from_x": -0.015,
+          "to_x": 0.015
+        }
+      },
+      "lines": [
+        {
+          "id": "L54",
+          "text": "下午三点，为了阻挡紧咬在屁股后面的追兵，工兵含泪炸毁了界首浮桥。",
+          "spoken_chars": 29
+        },
+        {
+          "id": "L55",
+          "text": "主力过江了。可有一支部队，被永远留在了湘江以东——红五军团第三十四师。",
+          "spoken_chars": 30
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "34师殿后 · P25",
+        "title": "永远留在湘江以东",
+        "lines": [
+          {
+            "id": "p25_j1",
+            "line_id": "L54",
+            "before": "下午三点，工兵含泪",
+            "mark": "炸毁界首浮桥",
+            "after": "。",
+            "mark_type": "wave"
+          },
+          {
+            "id": "p25_j2",
+            "line_id": "L55",
+            "before": "被永远留在东岸的部队：",
+            "mark": "红三十四师",
+            "after": "。",
+            "mark_type": "circle"
+          }
+        ],
+        "footnote": "12月1日下午，追兵迫近东岸渡口，中央主力已过江，界首浮桥奉命炸毁。"
+      }
+    },
+    {
+      "id": "P26",
+      "chapter_id": "ch07",
+      "chapter_name": "34师殿后",
+      "index_in_chapter": 1,
+      "thumb_label": "退路斩断",
+      "visual": {
+        "type": "svg_route",
+        "asset": "assets/svg/ep02_svg_10_34div_cutoff.svg",
+        "badge": "动态沙盘 · 孤军断后",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L56",
+          "text": "这支大约六千人的闽西子弟兵，承担了全军最绝望的任务：断后。",
+          "spoken_chars": 26
+        },
+        {
+          "id": "L57",
+          "text": "他们挡在湘江东岸，用血肉之躯死死拖住背后扑上来的十几万追兵，直到主力全部过江，自己却彻底被切断了退路。",
+          "spoken_chars": 47
+        }
+      ],
+      "svg_triggers": [
+        {
+          "line_id": "L56",
+          "phrase": "断后",
+          "step": 1
+        },
+        {
+          "line_id": "L57",
+          "phrase": "湘江东岸",
+          "step": 2
+        },
+        {
+          "line_id": "L57",
+          "phrase": "切断了退路",
+          "step": 3
+        }
+      ],
+      "journal": {
+        "kicker": "34师殿后 · P26",
+        "title": "六千闽西子弟兵",
+        "lines": [
+          {
+            "id": "p26_j1",
+            "line_id": "L56",
+            "before": "约六千名闽西子弟兵，承担最绝望的",
+            "mark": "断后任务",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p26_j2",
+            "line_id": "L57",
+            "before": "拖住十几万追兵，自己",
+            "mark": "彻底断了退路",
+            "after": "。",
+            "mark_type": "wave"
+          }
+        ],
+        "footnote": "红34师辖第100、101、102团，主要由福建闽西子弟组成，为掩护中央纵队耗尽最后生机。"
+      }
+    },
+    {
+      "id": "P27",
+      "chapter_id": "ch07",
+      "chapter_name": "34师殿后",
+      "index_in_chapter": 2,
+      "thumb_label": "孤丘血战",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep02_art_14_34div_last_stand.jpg",
+        "badge": "水墨复原 · 东岸死战",
+        "motion": {
+          "from_scale": 1.01,
+          "to_scale": 1.07,
+          "from_x": 0.0,
+          "to_x": -0.018
+        }
+      },
+      "lines": [
+        {
+          "id": "L58",
+          "text": "突围无望，全师绝大部分战士战死在湘江东岸。",
+          "spoken_chars": 19
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "34师殿后 · P27",
+        "title": "绝命血战湘江东",
+        "lines": [
+          {
+            "id": "p27_j1",
+            "line_id": "L58",
+            "before": "突围无望，绝大部分将士",
+            "mark": "战死湘江东岸",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ],
+        "footnote": "红34师转战灌阳、道县、江华一带反复突围未果，政委程翠林、政治部主任蔡中及绝大多数指战员壮烈牺牲。"
+      }
+    },
+    {
+      "id": "P28",
+      "chapter_id": "ch07",
+      "chapter_name": "34师殿后",
+      "index_in_chapter": 3,
+      "thumb_label": "师长陈树湘",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep02_art_15_chen_shuxiang_spirit.jpg",
+        "badge": "水墨写意 · 铁血气节",
+        "motion": {
+          "from_scale": 1.05,
+          "to_scale": 1.0,
+          "from_x": -0.012,
+          "to_x": 0.012
+        }
+      },
+      "lines": [
+        {
+          "id": "L59",
+          "text": "年仅二十九岁的师长陈树湘，在腹部中弹、肠子流出的情况下被俘。",
+          "spoken_chars": 27
+        },
+        {
+          "id": "L60",
+          "text": "敌人把他抬在担架上准备去长沙领赏，半路上，陈树湘趁敌不备，把手伸进伤口，生生扯断了自己的肠子，壮烈牺牲。",
+          "spoken_chars": 46
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "34师殿后 · P28",
+        "title": "断肠明志 · 29岁",
+        "lines": [
+          {
+            "id": "p28_j1",
+            "line_id": "L59",
+            "before": "年仅29岁的师长",
+            "mark": "陈树湘",
+            "after": "重伤被俘。",
+            "mark_type": "circle"
+          },
+          {
+            "id": "p28_j2",
+            "line_id": "L60",
+            "before": "半路生生扯断肠子，",
+            "mark": "断肠明志",
+            "after": "壮烈牺牲。",
+            "mark_type": "dunder"
+          }
+        ],
+        "footnote": "1934年12月18日，陈树湘在湖南道县石马神村担架上自断肠子殉国，践行“为苏维埃新中国流尽最后一滴血”。"
+      }
+    },
+    {
+      "id": "P29",
+      "chapter_id": "ch08",
+      "chapter_name": "湘江水赤",
+      "index_in_chapter": 0,
+      "thumb_label": "湘江水赤",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep02_art_16_silent_river_sandals.jpg",
+        "badge": "水墨复原 · 战后渡口",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.06,
+          "from_x": -0.015,
+          "to_x": 0.015
+        }
+      },
+      "lines": [
+        {
+          "id": "L61",
+          "text": "12月1日傍晚，枪声渐渐沉寂下来。",
+          "spoken_chars": 15
+        },
+        {
+          "id": "L62",
+          "text": "桂北民间后来流传着一句让人听完脊背发凉的话：“三年不饮湘江水，十年不食湘江鱼。”",
+          "spoken_chars": 35
+        },
+        {
+          "id": "L63",
+          "text": "清点人数时，所有人都沉默了。",
+          "spoken_chars": 12
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "湘江水赤 · P29",
+        "title": "枪声沉寂之后",
+        "lines": [
+          {
+            "id": "p29_j1",
+            "line_id": "L62",
+            "before": "“三年不饮湘江水，",
+            "mark": "十年不食湘江鱼",
+            "after": "。”",
+            "mark_type": "wave"
+          },
+          {
+            "id": "p29_j2",
+            "line_id": "L63",
+            "before": "清点人数时，全军",
+            "mark": "陷入沉默",
+            "after": "。",
+            "mark_type": "hl"
+          }
+        ],
+        "footnote": "1934年11月27日至12月1日，湘江战役历时五昼夜，是中央红军长征途中最惨烈的一战。"
+      }
+    },
+    {
+      "id": "P30",
+      "chapter_id": "ch08",
+      "chapter_name": "湘江水赤",
+      "index_in_chapter": 1,
+      "thumb_label": "锐减至三万",
+      "visual": {
+        "type": "svg_route",
+        "asset": "assets/svg/ep02_svg_11_casualty_dotmatrix.svg",
+        "badge": "动态点阵 · 折损过半",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L64",
+          "text": "一个多月前从于都河出发时的八万六千八百多人，经过湘江一战，锐减到了只剩三万多。",
+          "spoken_chars": 36
+        },
+        {
+          "id": "L65",
+          "text": "红八军团被打残撤销编制，红三十四师几乎全军覆没，一半以上的年轻生命，永远留在了湘江两岸的荒草和泥水里。",
+          "spoken_chars": 47
+        }
+      ],
+      "svg_triggers": [
+        {
+          "line_id": "L64",
+          "phrase": "八万六千八百多人",
+          "step": 1
+        },
+        {
+          "line_id": "L64",
+          "phrase": "只剩三万多",
+          "step": 2
+        }
+      ],
+      "journal": {
+        "kicker": "湘江水赤 · P30",
+        "title": "86,859 → 三万余",
+        "lines": [
+          {
+            "id": "p30_j1",
+            "line_id": "L64",
+            "before": "从86,859人出发，锐减至",
+            "mark": "只剩三万多",
+            "after": "。",
+            "mark_type": "dunder"
+          },
+          {
+            "id": "p30_j2",
+            "line_id": "L65",
+            "before": "红八军团撤销、34师几乎覆没，",
+            "mark": "过半生命长眠湘江",
+            "after": "。",
+            "mark_type": "wave"
+          }
+        ],
+        "footnote": "湘江战后中央红军实剩约3万余人，折损（含牺牲、失散、被俘）超过出发兵力的一半。"
+      }
+    },
+    {
+      "id": "P31",
+      "chapter_id": "ch08",
+      "chapter_name": "湘江水赤",
+      "index_in_chapter": 2,
+      "thumb_label": "湘江纪念馆",
+      "visual": {
+        "type": "photo_wiki",
+        "asset": "assets/existing/photo_04_xiangjiang_memorial.jpg",
+        "badge": "实景 · 全州纪念馆",
+        "motion": {
+          "from_scale": 1.01,
+          "to_scale": 1.07,
+          "from_x": 0.0,
+          "to_x": -0.018
+        },
+        "fallback_asset": "assets/existing/photo_04_xiangjiang_memorial-fallback.svg"
+      },
+      "lines": [
+        {
+          "id": "L66",
+          "text": "惨痛的血债，让全军上下彻底看清了教条主义瞎指挥的代价。",
+          "spoken_chars": 25
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "湘江水赤 · P31",
+        "title": "血色觉醒",
+        "lines": [
+          {
+            "id": "p31_j1",
+            "line_id": "L66",
+            "before": "血债让全军看清了",
+            "mark": "瞎指挥的代价",
+            "after": "。",
+            "mark_type": "circle"
+          }
+        ],
+        "footnote": "实景：广西全州红军长征湘江战役纪念馆（Wikimedia Commons，2025年实拍）。"
+      }
+    },
+    {
+      "id": "P32",
+      "chapter_id": "ch08",
+      "chapter_name": "湘江水赤",
+      "index_in_chapter": 3,
+      "thumb_label": "夜攀老山界",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep02_art_17_laoshanjie_night.jpg",
+        "badge": "水墨复原 · 翻越老山界",
+        "motion": {
+          "from_scale": 1.05,
+          "to_scale": 1.0,
+          "from_x": -0.012,
+          "to_x": 0.012
+        }
+      },
+      "lines": [
+        {
+          "id": "L67",
+          "text": "12月3日到6日，精疲力竭的红军拖着残破的队伍，翻过了长征路上的第一座高山——老山界。",
+          "spoken_chars": 38
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "湘江水赤 · P32",
+        "title": "翻越第一座高山",
+        "lines": [
+          {
+            "id": "p32_j1",
+            "line_id": "L67",
+            "before": "12月3–6日，残部翻越第一座高山：",
+            "mark": "老山界",
+            "after": "。",
+            "mark_type": "hl"
+          }
+        ],
+        "footnote": "越城岭主峰支脉老山界（雷公岩）海拔陡升，陆定一名篇《老山界》即记录此次寒夜火把攀登。"
+      }
+    },
+    {
+      "id": "P33",
+      "chapter_id": "ch09",
+      "chapter_name": "绝境转向",
+      "index_in_chapter": 0,
+      "thumb_label": "北钻还是西转",
+      "visual": {
+        "type": "svg_route",
+        "asset": "assets/svg/ep02_svg_12_turn_west_fork.svg",
+        "badge": "动态走线 · 生死分叉",
+        "motion": {
+          "from_scale": 1.0,
+          "to_scale": 1.0,
+          "from_x": 0.0,
+          "to_x": 0.0
+        }
+      },
+      "lines": [
+        {
+          "id": "L68",
+          "text": "按理说，打了这么惨的一仗，所有人都该清醒了吧？",
+          "spoken_chars": 20
+        },
+        {
+          "id": "L69",
+          "text": "并没有。过江之后，李德和博古竟然还死抱着原计划不放——命令残存的三万红军继续往北走，去湘西找贺龙会师！",
+          "spoken_chars": 45
+        },
+        {
+          "id": "L70",
+          "text": "可蒋介石早就把二十万大军布成了口袋阵，张着血盆大口就在湘西等着。按照原计划继续往北钻，剩下的这三万人，十有八九全军覆没。",
+          "spoken_chars": 55
+        }
+      ],
+      "svg_triggers": [
+        {
+          "line_id": "L69",
+          "phrase": "继续往北走",
+          "step": 1
+        },
+        {
+          "line_id": "L70",
+          "phrase": "全军覆没",
+          "step": 2
+        },
+        {
+          "line_id": "L70",
+          "phrase": "剩下",
+          "step": 3
+        }
+      ],
+      "journal": {
+        "kicker": "绝境转向 · P33",
+        "title": "一道送命题",
+        "lines": [
+          {
+            "id": "p33_j1",
+            "line_id": "L69",
+            "before": "李德、博古竟仍死抱原计划：",
+            "mark": "继续北上湘西",
+            "after": "！",
+            "mark_type": "wave"
+          },
+          {
+            "id": "p33_j2",
+            "line_id": "L70",
+            "before": "湘西二十万口袋等着，北钻十有八九",
+            "mark": "全军覆没",
+            "after": "。",
+            "mark_type": "circle"
+          }
+        ],
+        "footnote": "此时蒋介石已在城步、绥宁、靖县、通道以北构筑四重堵截阵地，专候红军北上入瓮。"
+      }
+    },
+    {
+      "id": "P34",
+      "chapter_id": "ch09",
+      "chapter_name": "绝境转向",
+      "index_in_chapter": 1,
+      "thumb_label": "力主转兵贵州",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/art/ep02_art_18_stretcher_debate.jpg",
+        "badge": "水墨复原 · 通道前夕",
+        "motion": {
+          "from_scale": 1.06,
+          "to_scale": 1.0,
+          "from_x": 0.015,
+          "to_x": -0.012
+        }
+      },
+      "lines": [
+        {
+          "id": "L71",
+          "text": "部队里积压了一整年的怒火和质疑，终于在湘桂边境彻底爆发了。",
+          "spoken_chars": 27
+        },
+        {
+          "id": "L72",
+          "text": "一直在担架上沉默观察的毛泽东，站了出来，提出了一个足以挽救整个红军命运的大胆建议：不去湘西了，调头向西，杀进贵州！",
+          "spoken_chars": 51
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "绝境转向 · P34",
+        "title": "不去湘西，杀进贵州",
+        "lines": [
+          {
+            "id": "p34_j1",
+            "line_id": "L71",
+            "before": "积压一年的质疑在湘桂边境",
+            "mark": "彻底爆发",
+            "after": "。",
+            "mark_type": "hl"
+          },
+          {
+            "id": "p34_j2",
+            "line_id": "L72",
+            "before": "毛泽东力主：",
+            "mark": "不去湘西，调头杀进贵州",
+            "after": "！",
+            "mark_type": "dunder"
+          }
+        ],
+        "footnote": "1934年12月12日通道会议，毛泽东力陈放弃北进湘西、改向敌力薄弱的贵州进军，获多数将领赞同。"
+      }
+    },
+    {
+      "id": "P35",
+      "chapter_id": "ch09",
+      "chapter_name": "绝境转向",
+      "index_in_chapter": 2,
+      "thumb_label": "下站转兵贵州",
+      "visual": {
+        "type": "art_local",
+        "asset": "assets/existing/scene2-guizhou-turn.png",
+        "badge": "下集预告 · 转兵贵州",
+        "motion": {
+          "from_scale": 1.01,
+          "to_scale": 1.07,
+          "from_x": 0.0,
+          "to_x": -0.018
+        }
+      },
+      "lines": [
+        {
+          "id": "L73",
+          "text": "下一站，咱们看红军如何在全军覆没前的最后关头，完成长征史上的第一次生死大转向——通道转兵、遵义会议与避实击虚杀进贵州。",
+          "spoken_chars": 53
+        }
+      ],
+      "svg_triggers": [],
+      "journal": {
+        "kicker": "绝境转向 · P35",
+        "title": "下一站：转兵贵州",
+        "lines": [
+          {
+            "id": "p35_j1",
+            "line_id": "L73",
+            "before": "通道转兵、遵义会议与",
+            "mark": "避实击虚杀进贵州",
+            "after": "。",
+            "mark_type": "dunder"
+          }
+        ],
+        "footnote": "复用宣纸水墨图 scene2-guizhou-turn.png，无缝衔接 EP03《转向贵州与遵义会议》。"
+      }
+    }
+  ]
+}

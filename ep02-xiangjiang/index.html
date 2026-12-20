@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>地图里的长征 EP02：血战湘江 · v6 双时钟水墨引擎样板</title>
+<style>
+:root{
+  --ink:#2c261f;
+  --paper:#f6f1e6;
+  --cream:#fbf7ef;
+  --red:#c31b1b;
+  --gold:#b0893e;
+  --blue:#2b4c7e;
+  --muted:#6e675c;
+  --border:#dfd4be;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:100%;height:100%;background:var(--paper);overflow:hidden;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;color:var(--ink);}
+#viewport{width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;background:var(--paper);}
+#stage{width:min(100vw,calc(100vh * 16 / 9));height:min(100vh,calc(100vw * 9 / 16));position:relative;overflow:hidden;container-type:size;container-name:stage;background:var(--paper);color:var(--ink);user-select:none;}
+
+/* Top Bar */
+#topbar{position:absolute;left:1.5%;right:1.5%;top:1.3%;z-index:12;display:flex;justify-content:space-between;align-items:center;pointer-events:none;}
+#badge{background:rgba(255,252,245,.92);border:1px solid rgba(176,137,62,.5);padding:.26em .95em;border-radius:999px;font-size:1.05cqw;letter-spacing:.08em;color:#3a332c;font-weight:600;}
+#clock-pill{background:rgba(255,252,245,.88);border:1px solid rgba(44,38,31,.16);padding:.22em .8em;border-radius:999px;font-size:.88cqw;color:var(--muted);font-variant-numeric:tabular-nums;}
+
+/* Main v6 Grid: Left 68.5% Pure Visual | Right 30.5% Dual-Pane Journal */
+#explain{position:absolute;z-index:6;left:1.4%;right:1.4%;top:6.2%;bottom:13.2%;display:grid;grid-template-columns:minmax(0,1fr) 30.5%;grid-template-rows:13.8% minmax(0,1fr);gap:1.15% 1.25%;}
+
+/* Top Chapter Filmstrip */
+#strip{grid-column:1;grid-row:1;min-width:0;min-height:0;display:flex;gap:1.15%;}
+.thumb{position:relative;flex:1;min-width:0;overflow:hidden;border-radius:.45cqw;background:#e7e0d0;box-shadow:0 .3cqw .9cqw rgba(60,45,20,.10);cursor:pointer;transition:box-shadow .25s ease;}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:center;animation:drift 9s ease-in-out infinite alternate;}
+.thumb.is-photo img{filter:saturate(0.78) sepia(0.14) contrast(0.96);}
+.thumb.held{box-shadow:0 0 0 2.2px var(--red), 0 .35cqw 1cqw rgba(60,45,20,.14);}
+.thumb.held img{animation-play-state:paused;}
+.thumb figcaption{position:absolute;left:.38cqw;bottom:.3cqw;font-size:.74cqw;letter-spacing:.05em;color:#fffdf8;background:rgba(28,22,16,.62);padding:.08em .45em;border-radius:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:92%;}
+.thumb.held figcaption{background:var(--red);}
+@keyframes drift{from{transform:scale(1.04) translate3d(-1.2%,0.8%,0)}to{transform:scale(1.10) translate3d(1.2%,-0.8%,0)}}
+
+/* Left Lighttable: 100% FULL-BLEED PURE VISUAL CANVAS (No .lt-copy text clutter!) */
+#lighttable{grid-column:1;grid-row:2;min-width:0;min-height:0;background:#e6eaee;border-radius:.55cqw;padding:.65cqw;box-shadow:inset 0 0 0 1px #c5cad1, 0 .5cqw 1.4cqw rgba(40,40,40,.08);}
+.lt-glass{position:relative;width:100%;height:100%;background:var(--paper);border-radius:.38cqw;overflow:hidden;box-shadow:inset 0 0 1.8cqw rgba(150,140,120,.25);perspective:1500px;}
+.corner{position:absolute;width:1.15cqw;height:1.15cqw;border:1.6px solid var(--red);z-index:6;pointer-events:none;}
+.c1{left:1.3%;top:2.1%;border-right:0;border-bottom:0;}
+.c2{right:1.3%;top:2.1%;border-left:0;border-bottom:0;}
+.c3{left:1.3%;bottom:2.1%;border-right:0;border-top:0;}
+.c4{right:1.3%;bottom:2.1%;border-left:0;border-top:0;}
+
+.lt-slot{position:absolute;inset:0;opacity:0;transform:rotateY(-66deg);transform-origin:left center;transform-style:preserve-3d;backface-visibility:hidden;transition:transform .68s cubic-bezier(.22,.7,.25,1), opacity .38s ease;overflow:hidden;background:var(--paper);}
+.lt-slot.instant{transition:none !important;}
+.lt-slot.on{opacity:1;transform:rotateY(0deg);z-index:3;}
+.lt-slot.leaving{opacity:0;transform:rotateY(72deg);z-index:2;}
+
+.lt-media{position:relative;width:100%;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--paper);}
+.lt-media img.lt-img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform;}
+.lt-media img.lt-img.wiki-photo{filter:saturate(0.78) sepia(0.14) contrast(0.96);object-fit:contain;background:#ebe4d6;}
+.lt-media .svg-host{width:100%;height:100%;display:flex;align-items:center;justify-content:center;}
+.lt-media .svg-host svg{width:100%;height:100%;display:block;}
+.lt-badge{position:absolute;left:1.8%;bottom:3%;z-index:5;font-size:.82cqw;letter-spacing:.06em;color:#fffdf8;background:rgba(28,22,16,.68);padding:.18em .65em;border-radius:3px;backdrop-filter:blur(2px);}
+
+/* Right Journal: Dual-Pane Sole Text Authority (generous right padding prevents circle clip!) */
+#journal{grid-column:2;grid-row:1 / span 2;min-width:0;min-height:0;height:100%;background:#f7f1e4;color:var(--ink);border-radius:.55cqw;border:1px solid #e4d8c0;box-shadow:0 .5cqw 1.4cqw rgba(60,45,20,.10);display:flex;flex-direction:column;padding:1.45cqw 1.85cqw 1.2cqw 1.4cqw;overflow:hidden;}
+#j-top{flex:1 1 68%;min-height:0;overflow:hidden;display:flex;flex-direction:column;}
+.j-kicker{font-size:.92cqw;letter-spacing:.14em;color:#8a2a22;margin-bottom:.42cqw;font-weight:600;}
+.j-title{font-family:"Kaiti SC","STKaiti","KaiTi","Songti SC",serif;font-size:1.78cqw;font-weight:700;line-height:1.28;position:relative;display:inline-block;align-self:flex-start;margin-bottom:.9cqw;}
+.j-title .ule{position:absolute;left:0;right:0;bottom:-.18em;height:.24em;width:100%;}
+.j-title .ule path{fill:none;stroke:#b42318;stroke-width:3.2;stroke-linecap:round;}
+.j-body{font-family:"Kaiti SC","STKaiti","KaiTi","Songti SC",serif;display:flex;flex-direction:column;gap:.62cqw;padding-right:.45cqw;}
+.j-line{font-size:1.12cqw;line-height:1.74;color:#2c261f;will-change:opacity,transform;}
+
+.mark{position:relative;display:inline-block;padding:0 .12em;}
+.hl-bar{position:absolute;left:-.1em;right:-.1em;top:.14em;bottom:.08em;background:rgba(255,214,70,.58);transform:scaleX(0);transform-origin:left center;z-index:0;border-radius:2px;}
+.mark-txt{position:relative;z-index:1;}
+.mark.is-circle .mark-txt,.mark.is-dunder .mark-txt{font-weight:700;color:#9d1717;}
+.circle-svg,.wave-svg,.dunder-svg{position:absolute;pointer-events:none;overflow:visible;z-index:2;}
+.circle-svg{left:-10%;top:-26%;width:120%;height:152%;}
+.circle-svg ellipse{fill:none;stroke:var(--red);stroke-width:2.3;}
+.wave-svg{left:0;top:88%;width:100%;height:.48em;}
+.wave-svg path{fill:none;stroke:var(--red);stroke-width:2.3;stroke-linecap:round;}
+.dunder-svg{left:0;top:90%;width:100%;height:.45em;}
+.dunder-svg path{fill:none;stroke:var(--red);stroke-width:1.8;stroke-linecap:round;}
+
+/* Right Journal Bottom Pane: Static Archival Footnote */
+#j-bottom{flex:0 0 auto;border-top:1px dashed #cfc2a7;padding-top:.85cqw;margin-top:.75cqw;}
+.j-fn-label{font-size:.78cqw;letter-spacing:.14em;color:#8a2a22;font-weight:700;margin-bottom:.32cqw;}
+#j-footnote{font-size:.9cqw;line-height:1.62;color:#5d554a;}
+
+/* Subtitles */
+#subtitles{position:absolute;left:9%;right:9%;bottom:5.8%;z-index:14;text-align:center;pointer-events:none;min-height:2.2em;}
+#subtitles span{display:inline-block;max-width:100%;background:rgba(255,252,245,.94);color:var(--ink);font-size:1.32cqw;line-height:1.48;padding:.3em .88em;border-radius:.3em;border-bottom:2px solid var(--red);box-shadow:0 .25cqw .8cqw rgba(40,30,15,.08);}
+#subtitles.off,#subtitles:empty{display:none;}
+
+/* Controls Bar with Dual-Clock Speech Rate Slider + Alignment Import */
+#controls{position:absolute;left:0;right:0;bottom:0;z-index:16;display:flex;align-items:center;gap:.55cqw;padding:.55cqw 1cqw .65cqw;background:linear-gradient(transparent,rgba(243,238,228,.96) 28%);font-size:.92cqw;color:#3a332c;}
+#controls button,#controls label.file-btn{appearance:none;border:1px solid rgba(60,48,30,.24);background:rgba(255,252,245,.9);color:#3a332c;border-radius:999px;padding:.24em .72em;cursor:pointer;font-size:.88cqw;white-space:nowrap;}
+#controls button:hover,#controls label.file-btn:hover{border-color:var(--gold);background:#fff;}
+#controls input[type="file"]{display:none;}
+#seek{flex:1;cursor:pointer;accent-color:var(--red);min-width:12cqw;}
+.rate-wrap{display:flex;align-items:center;gap:.35cqw;background:rgba(255,252,245,.86);border:1px solid rgba(60,48,30,.18);padding:.16em .6em;border-radius:999px;}
+#rate-slider{width:6.2cqw;accent-color:var(--gold);cursor:pointer;}
+#rate-val{min-width:4.4cqw;font-weight:700;color:#8a2a22;font-variant-numeric:tabular-nums;}
+#time-lab{min-width:8.5cqw;text-align:right;opacity:.85;font-variant-numeric:tabular-nums;}
+#ch-select{border:1px solid rgba(60,48,30,.22);background:rgba(255,252,245,.9);color:#3a332c;border-radius:999px;padding:.2em .6em;font-size:.86cqw;cursor:pointer;}
+
+/* Start Gate */
+#start-gate{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(246,241,230,.68);backdrop-filter:blur(2px);cursor:pointer;}
+#start-gate h1{font-family:"Songti SC","Noto Serif SC",serif;font-size:2.8cqw;margin-bottom:.5cqw;color:var(--ink);}
+#start-gate .sub{font-size:1.15cqw;color:#5c5348;margin-bottom:1.4cqw;}
+#start-gate .go{font-size:1.45cqw;padding:.65em 1.5em;background:var(--red);color:#fff;border:none;border-radius:999px;letter-spacing:.08em;cursor:pointer;box-shadow:0 .4cqw 1.2cqw rgba(195,27,27,.28);}
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <div id="topbar">
+      <div id="badge">血战湘江 · 演戏过关 (1/4)</div>
+      <div id="clock-pill">时钟：语速推演 4.3 字/秒</div>
+    </div>
+
+    <div id="explain">
+      <div id="strip"></div>
+      <div id="lighttable">
+        <div class="lt-glass">
+          <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+          <div class="lt-slot" id="lt-slot-a"></div>
+          <div class="lt-slot" id="lt-slot-b"></div>
+        </div>
+      </div>
+      <div id="journal">
+        <div id="j-top">
+          <div class="j-kicker" id="j-kicker">演戏过关 · P01</div>
+          <h2 class="j-title" id="j-title">
+            <span id="j-title-txt">陈济棠放水过关</span>
+            <svg class="ule" viewBox="0 0 260 8" preserveAspectRatio="none"><path id="j-title-ule" d="M2,5 C50,2 120,7 180,4 220,2 245,6 258,4" pathLength="1"/></svg>
+          </h2>
+          <div class="j-body" id="j-body"></div>
+        </div>
+        <div id="j-bottom">
+          <div class="j-fn-label">史料角注 · ARCHIVAL NOTE</div>
+          <p id="j-footnote"></p>
+        </div>
+      </div>
+    </div>
+
+    <div id="subtitles"></div>
+
+    <div id="controls">
+      <button type="button" id="btn-play">播放</button>
+      <button type="button" id="btn-replay">重播</button>
+      <select id="ch-select" title="快速跳转章节"></select>
+      <input id="seek" type="range" min="0" max="1000" value="0" step="1"/>
+      <span id="time-lab">00:00 / 00:00</span>
+      <div class="rate-wrap" title="预演模式语速（自动重算全片翻页与走线节奏）">
+        <span>语速</span>
+        <input id="rate-slider" type="range" min="3.5" max="5.2" step="0.1" value="4.3"/>
+        <span id="rate-val">4.3字/s</span>
+      </div>
+      <label class="file-btn" title="导入 Whisper 生成的 align.json 切换至精确对齐时钟">
+        导入align<input id="inp-align" type="file" accept=".json"/>
+      </label>
+      <label class="file-btn" title="加载本地录制的配音 mp3/wav">
+        加载配音<input id="inp-audio" type="file" accept="audio/*"/>
+      </label>
+      <button type="button" id="btn-sub">字幕开</button>
+      <button type="button" id="btn-export" title="调用本机程序导出 mp4，不需要大模型">导出MP4</button>
+    </div>
+
+    <div id="start-gate">
+      <h1>《地图里的长征》EP02 · 血战湘江</h1>
+      <div class="sub">v6 双时钟样板｜左满幅纯视觉 · 右双栏手帐 · 12张动态SVG走线 · 语速实时重算</div>
+      <button type="button" class="go">点击开始（湘江篇）</button>
+    </div>
+  </div>
+</div>
+<audio id="vo" preload="auto" playsinline></audio>
+
+<script>
+const EP02_SCRIPT = {"schema_version": "v6.0-dual-clock", "meta": {"project": "地图里的长征", "episode": "EP02_血战湘江", "title": "第二站：突破四道封锁线与血战湘江", "resolution": [1920, 1080], "plate_count": 35, "chapter_count": 9, "line_count": 73, "spoken_chars_total": 2714}, "timing_config": {"mode": "estimate", "speech_rate": 4.3, "line_base_sec": 0.65, "line_gap_sec": 0.3, "chapter_extra_gap_sec": 0.45, "outro_hold_sec": 2.0, "align_file": null}, "style_tokens": {"paper": "#f6f1e6", "cream": "#fbf7ef", "ink": "#2c261f", "red": "#c31b1b", "gold": "#b0893e", "kmt_blue": "#2b4c7e", "photo_grade_css": "saturate(0.78) sepia(0.14) contrast(0.96)"}, "chapters": [{"id": "ch01", "name": "演戏过关", "plate_count": 4, "plate_ids": ["P01", "P02", "P03", "P04"]}, {"id": "ch02", "name": "蒋介石醒了", "plate_count": 4, "plate_ids": ["P05", "P06", "P07", "P08"]}, {"id": "ch03", "name": "白崇禧空城计", "plate_count": 4, "plate_ids": ["P09", "P10", "P11", "P12"]}, {"id": "ch04", "name": "铁钳合拢", "plate_count": 3, "plate_ids": ["P13", "P14", "P15"]}, {"id": "ch05", "name": "新圩光华铺", "plate_count": 4, "plate_ids": ["P16", "P17", "P18", "P19"]}, {"id": "ch06", "name": "脚山铺血战", "plate_count": 5, "plate_ids": ["P20", "P21", "P22", "P23", "P24"]}, {"id": "ch07", "name": "34师殿后", "plate_count": 4, "plate_ids": ["P25", "P26", "P27", "P28"]}, {"id": "ch08", "name": "湘江水赤", "plate_count": 4, "plate_ids": ["P29", "P30", "P31", "P32"]}, {"id": "ch09", "name": "绝境转向", "plate_count": 3, "plate_ids": ["P33", "P34", "P35"]}], "plates": [{"id": "P01", "chapter_id": "ch01", "chapter_name": "演戏过关", "index_in_chapter": 0, "thumb_label": "三道封锁线", "visual": {"type": "svg_route", "asset": "assets/svg/ep02_svg_01_three_blockades.svg", "badge": "动态走线 · 连破三线", "motion": {"from_scale": 1.0, "to_scale": 1.0, "from_x": 0.0, "to_x": 0.0}}, "lines": [{"id": "L01", "text": "上一集咱们讲到，1934年10月21日拂晓，八万六千多中央红军跨过于都河，一头扎进了赣南群山。", "spoken_chars": 43}, {"id": "L02", "text": "当时咱们留了个悬念：广东“南天王”陈济棠，到底有没有遵守罗塘密约，放红军过境？", "spoken_chars": 33}, {"id": "L03", "text": "答案是：不仅放了，而且演得极其逼真。", "spoken_chars": 15}], "svg_triggers": [{"line_id": "L01", "phrase": "于都河", "step": 1}, {"line_id": "L02", "phrase": "陈济棠", "step": 2}, {"line_id": "L03", "phrase": "演得极其逼真", "step": 3}], "journal": {"kicker": "演戏过关 · P01", "title": "陈济棠放水过关", "lines": [{"id": "p01_j1", "line_id": "L01", "before": "10月21日拂晓，八万六千红军跨过", "mark": "于都河", "after": "西进。", "mark_type": "hl"}, {"id": "p01_j2", "line_id": "L02", "before": "悬念：陈济棠是否遵守", "mark": "罗塘密约", "after": "？", "mark_type": "circle"}, {"id": "p01_j3", "line_id": "L03", "before": "答案：不仅放了，而且", "mark": "演得极其逼真", "after": "。", "mark_type": "dunder"}], "footnote": "1934年10月21日起，中央红军沿赣南—粤北—湘南一线西进，仅用25天连破三道封锁线。"}}, {"id": "P02", "chapter_id": "ch01", "chapter_name": "演戏过关", "index_in_chapter": 1, "thumb_label": "粤军放空枪", "visual": {"type": "art_local", "asset": "assets/art/ep02_art_01_yue_army_feint.jpg", "badge": "水墨复原 · 粤军让道", "motion": {"from_scale": 1.06, "to_scale": 1.0, "from_x": 0.015, "to_x": -0.012}}, "lines": [{"id": "L04", "text": "长征一开始，红军的战略意图其实非常直白——一路向西，去湖南西部找贺龙、任弼时的红二、红六军团会师，重建根据地。", "spoken_chars": 47}, {"id": "L05", "text": "10月21日当晚，红军迎面撞上了国民党军的第一道封锁线，横在江西赣县王母渡和信丰新田之间。", "spoken_chars": 42}, {"id": "L06", "text": "可第二天军委发回的电报里，竟然写着一句让人哭笑不得的话：“粤军余汉谋部已总退却”。", "spoken_chars": 36}, {"id": "L07", "text": "原来陈济棠早给前线下了死命令：红军过境，把防线让开，只放空枪，或者等大部队走过去再对着尾巴象征性追两步，千万别真拼命。", "spoken_chars": 53}], "svg_triggers": [], "journal": {"kicker": "演戏过关 · P02", "title": "第一道线：总退却", "lines": [{"id": "p02_j1", "line_id": "L04", "before": "原定目标：去湘西找", "mark": "贺龙、任弼时", "after": "会师。", "mark_type": "hl"}, {"id": "p02_j2", "line_id": "L06", "before": "电报记录：“粤军余汉谋部", "mark": "已总退却", "after": "”。", "mark_type": "circle"}, {"id": "p02_j3", "line_id": "L07", "before": "陈济棠密令：让开防线、", "mark": "只放空枪", "after": "。", "mark_type": "wave"}], "footnote": "10月21日—25日，红军在赣县王母渡至信丰新田间突破第一道封锁线，几乎毫发无损跨过信丰河。"}}, {"id": "P03", "chapter_id": "ch01", "chapter_name": "演戏过关", "index_in_chapter": 2, "thumb_label": "破粤汉铁路", "visual": {"type": "svg_route", "asset": "assets/svg/ep02_svg_02_railway_breach.svg", "badge": "动态走线 · 越粤汉路", "motion": {"from_scale": 1.0, "to_scale": 1.0, "from_x": 0.0, "to_x": 0.0}}, "lines": [{"id": "L08", "text": "10月25日，红军几乎毫发无损地跨过信丰河。", "spoken_chars": 20}, {"id": "L09", "text": "紧接着11月5日到8日，红军在湖南汝城与广东仁化城口之间，穿过第二道封锁线。", "spoken_chars": 35}, {"id": "L10", "text": "到了11月13日到15日，又在湖南宜章、良田一带越过粤汉铁路，一口气连破第三道封锁线。", "spoken_chars": 39}], "svg_triggers": [{"line_id": "L08", "phrase": "信丰河", "step": 1}, {"line_id": "L10", "phrase": "粤汉铁路", "step": 2}], "journal": {"kicker": "演戏过关 · P03", "title": "连破二、三道封锁线", "lines": [{"id": "p03_j1", "line_id": "L08", "before": "10月25日：顺利跨过", "mark": "信丰河", "after": "。", "mark_type": "hl"}, {"id": "p03_j2", "line_id": "L09", "before": "11月5–8日：汝城—仁化", "mark": "城口", "after": "破第二道线。", "mark_type": "hl"}, {"id": "p03_j3", "line_id": "L10", "before": "11月13–15日：宜章良田越过", "mark": "粤汉铁路", "after": "。", "mark_type": "circle"}], "footnote": "第二道封锁线位于湘粤边界城口一线；第三道封锁线依托郴州—宜章段粤汉铁路修筑。"}}, {"id": "P04", "chapter_id": "ch01", "chapter_name": "演戏过关", "index_in_chapter": 3, "thumb_label": "夜越铁道", "visual": {"type": "art_local", "asset": "assets/art/ep02_art_02_cross_railway_night.jpg", "badge": "水墨复原 · 跨越铁轨", "motion": {"from_scale": 1.05, "to_scale": 1.0, "from_x": -0.012, "to_x": 0.012}}, "lines": [{"id": "L11", "text": "短短二十多天，号称固若金汤的三道铁壁，红军就像切豆腐一样全捅穿了。", "spoken_chars": 30}, {"id": "L12", "text": "可顺风局，只维持了不到一个月。", "spoken_chars": 13}], "svg_triggers": [], "journal": {"kicker": "演戏过关 · P04", "title": "顺风局不过一月", "lines": [{"id": "p04_j1", "line_id": "L11", "before": "二十多天，三道封锁线像", "mark": "切豆腐一样捅穿", "after": "。", "mark_type": "hl"}, {"id": "p04_j2", "line_id": "L12", "before": "然而顺风局只维持了", "mark": "不到一个月", "after": "。", "mark_type": "wave"}], "footnote": "11月中旬起，红军脱离粤军陈济棠防区进入湘南，即将直面湖南湘军与中央军嫡系的全面拦截。"}}, {"id": "P05", "chapter_id": "ch02", "chapter_name": "蒋介石醒了", "index_in_chapter": 0, "thumb_label": "追剿司令何键", "visual": {"type": "photo_wiki", "asset": "assets/existing/photo_01_hejian.jpg", "badge": "史料档案 · 何键", "motion": {"from_scale": 1.0, "to_scale": 1.06, "from_x": -0.015, "to_x": 0.015}, "fallback_asset": "assets/existing/photo_01_hejian-fallback.svg"}, "lines": [{"id": "L13", "text": "突破第三道封锁线之后，蒋介石彻底回过味来了——他不仅看穿了陈济棠在放水，更一眼看穿了红军的真实去向：去湘西找贺龙！", "spoken_chars": 51}, {"id": "L14", "text": "蒋介石暴跳如雷，立刻电令湖南军阀何键出任“追剿军”总司令。", "spoken_chars": 25}], "svg_triggers": [], "journal": {"kicker": "蒋介石醒了 · P05", "title": "意图彻底暴露", "lines": [{"id": "p05_j1", "line_id": "L13", "before": "蒋介石看穿粤军放水，更看穿红军", "mark": "去湘西找贺龙", "after": "。", "mark_type": "circle"}, {"id": "p05_j2", "line_id": "L14", "before": "急电湖南军阀", "mark": "何键", "after": "出任追剿军总司令。", "mark_type": "hl"}], "footnote": "档案照：何键（Wikimedia Commons File:He_Jian.jpg，公有领域）。1934年11月12日蒋介石任命何键统筹追剿。"}}, {"id": "P06", "chapter_id": "ch02", "chapter_name": "蒋介石醒了", "index_in_chapter": 1, "thumb_label": "湘西大口袋", "visual": {"type": "svg_route", "asset": "assets/svg/ep02_svg_03_xiangxi_pocket.svg", "badge": "动态沙盘 · 湘江拉链", "motion": {"from_scale": 1.0, "to_scale": 1.0, "from_x": 0.0, "to_x": 0.0}}, "lines": [{"id": "L15", "text": "他调集湘军、桂军和中央军嫡系共计二十多万人马，抢先在湘西张开了一个巨大的口袋，", "spoken_chars": 36}, {"id": "L16", "text": "并把口袋最致命的一道拉链，死死锁在了第四道封锁线——湘江。", "spoken_chars": 25}, {"id": "L17", "text": "这时候，一场决定生死的“赛跑”开始了。谁先抢过湘江，谁就活；晚一步被摁在湘江东岸，就是全军覆没。", "spoken_chars": 40}], "svg_triggers": [{"line_id": "L15", "phrase": "二十多万人马", "step": 1}, {"line_id": "L16", "phrase": "湘江", "step": 2}, {"line_id": "L17", "phrase": "赛跑", "step": 3}], "journal": {"kicker": "蒋介石醒了 · P06", "title": "第四道线：湘江拉链", "lines": [{"id": "p06_j1", "line_id": "L15", "before": "湘、桂、中央军合计", "mark": "二十多万人", "after": "张开口袋。", "mark_type": "hl"}, {"id": "p06_j2", "line_id": "L16", "before": "最致命拉链锁在第四道线：", "mark": "湘江", "after": "。", "mark_type": "circle"}, {"id": "p06_j3", "line_id": "L17", "before": "晚一步被摁在东岸，就是", "mark": "全军覆没", "after": "。", "mark_type": "wave"}], "footnote": "蒋介石企图依托湘江天险与全州—兴安公路，将中央红军消灭于湘江以东地区。"}}, {"id": "P07", "chapter_id": "ch02", "chapter_name": "蒋介石醒了", "index_in_chapter": 2, "thumb_label": "泥路大搬家", "visual": {"type": "art_local", "asset": "assets/art/ep02_art_03_muddy_slow_march.jpg", "badge": "水墨复原 · 湘南泥道", "motion": {"from_scale": 1.01, "to_scale": 1.07, "from_x": 0.0, "to_x": -0.018}}, "lines": [{"id": "L18", "text": "可偏偏在这场拿命换时间的赛跑里，上一集咱们埋下的那颗定时炸弹，爆了。", "spoken_chars": 31}, {"id": "L19", "text": "还记得博古和李德那场“史无前例的大搬家”吗？五个主力军团不能轻装狂奔，必须摆成“甬道式”阵型，像抬花轿一样护着中间两个极其臃肿的军委纵队。", "spoken_chars": 61}, {"id": "L20", "text": "几千名挑夫抬着印钞机、石印机、X光机和成箱的档案，遇到湘南泥泞狭窄的山路，走走停停，每天只能挪动一二十公里。", "spoken_chars": 48}], "svg_triggers": [], "journal": {"kicker": "蒋介石醒了 · P07", "title": "定时炸弹引爆", "lines": [{"id": "p07_j1", "line_id": "L19", "before": "五个主力军团被迫摆成", "mark": "甬道式抬花轿", "after": "。", "mark_type": "circle"}, {"id": "p07_j2", "line_id": "L20", "before": "抬着机器遇泥泞山路，日行仅", "mark": "一二十公里", "after": "。", "mark_type": "wave"}], "footnote": "湘南秋雨连绵，狭小山道一堵即停，庞大的后勤坛坛罐罐将整支野战军拖成了慢速靶子。"}}, {"id": "P08", "chapter_id": "ch02", "chapter_name": "蒋介石醒了", "index_in_chapter": 3, "thumb_label": "生死赛跑", "visual": {"type": "svg_route", "asset": "assets/svg/ep02_svg_04_speed_race.svg", "badge": "动态图解 · 速度落差", "motion": {"from_scale": 1.0, "to_scale": 1.0, "from_x": 0.0, "to_x": 0.0}}, "lines": [{"id": "L21", "text": "连红军自己后来都痛心疾首：前三道封锁线省出来的宝贵时间差，全被这堆坛坛罐罐活生生拖光了。", "spoken_chars": 41}], "svg_triggers": [{"line_id": "L21", "phrase": "时间差", "step": 1}, {"line_id": "L21", "phrase": "拖光了", "step": 2}], "journal": {"kicker": "蒋介石醒了 · P08", "title": "耗光时间差", "lines": [{"id": "p08_j1", "line_id": "L21", "before": "前三道线省出的宝贵时间差，全被", "mark": "坛坛罐罐拖光", "after": "。", "mark_type": "dunder"}], "footnote": "敌军依托公路机动日行百里，红军主力受军委纵队拖累，彻底丧失先机。"}}, {"id": "P09", "chapter_id": "ch03", "chapter_name": "白崇禧空城计", "index_in_chapter": 0, "thumb_label": "小诸葛白崇禧", "visual": {"type": "photo_wiki", "asset": "assets/existing/photo_02_baichongxi.jpg", "badge": "史料档案 · 白崇禧", "motion": {"from_scale": 1.0, "to_scale": 1.06, "from_x": -0.015, "to_x": 0.015}, "fallback_asset": "assets/existing/photo_02_baichongxi-fallback.svg"}, "lines": [{"id": "L22", "text": "就在这千钧一发之际，地图上突然出现了第二个意想不到的变量——广西的“小诸葛”白崇禧。", "spoken_chars": 36}, {"id": "L23", "text": "蒋介石的算盘打得很精：让湘军从北边压，中央军从东边追，桂军从南边顶，三面把红军包饺子摁死在湘江边。", "spoken_chars": 44}, {"id": "L24", "text": "可白崇禧跟陈济棠一样，是个把算盘珠子打到骨子里的地方实力派。他心里清清楚楚：如果桂军在湘江边跟红军死磕，哪怕赢了也是两败俱伤，到时候尾随而来的蒋介石中央军顺势开进广西，广西就姓蒋不姓李、白了。", "spoken_chars": 88}], "svg_triggers": [], "journal": {"kicker": "白崇禧空城计 · P09", "title": "桂系的自保算盘", "lines": [{"id": "p09_j1", "line_id": "L22", "before": "意外变量：广西“小诸葛”", "mark": "白崇禧", "after": "。", "mark_type": "circle"}, {"id": "p09_j2", "line_id": "L24", "before": "怕桂军拼残后中央军入桂，", "mark": "广西改姓蒋", "after": "。", "mark_type": "hl"}], "footnote": "档案照：白崇禧（Wikimedia Commons File:Bai_Chongxi.jpg，公有领域）。桂系李宗仁、白崇禧长期警惕蒋介石借剿共吞并广西。"}}, {"id": "P10", "chapter_id": "ch03", "chapter_name": "白崇禧空城计", "index_in_chapter": 1, "thumb_label": "桂军南撤空门", "visual": {"type": "svg_route", "asset": "assets/svg/ep02_svg_05_bai_withdrawal.svg", "badge": "动态走线 · 空出60里", "motion": {"from_scale": 1.0, "to_scale": 1.0, "from_x": 0.0, "to_x": 0.0}}, "lines": [{"id": "L25", "text": "于是11月21日，白崇禧干了一件把蒋介石气得半死的事：他居然下令把原本死守全州、灌阳一线的桂军主力，整体向南撤了出去，把湘江渡口彻底空了出来！", "spoken_chars": 65}, {"id": "L26", "text": "他的算盘很简单：红军你赶紧过江，往湖南、贵州走，把蒋介石的中央军从我广西引走！", "spoken_chars": 34}], "svg_triggers": [{"line_id": "L25", "phrase": "南撤", "step": 1}, {"line_id": "L25", "phrase": "空了出来", "step": 2}, {"line_id": "L26", "phrase": "过江", "step": 3}], "journal": {"kicker": "白崇禧空城计 · P10", "title": "11.21 主动撤兵", "lines": [{"id": "p10_j1", "line_id": "L25", "before": "11月21日，桂军从全州、灌阳", "mark": "整体向南撤出", "after": "。", "mark_type": "circle"}, {"id": "p10_j2", "line_id": "L26", "before": "意图：放红军过江，把", "mark": "中央军引出广西", "after": "。", "mark_type": "dunder"}], "footnote": "白崇禧将桂军廖磊第7军、夏威第15军撤至恭城、龙虎关一线，客观上敞开了湘江界首至屏山渡防线。"}}, {"id": "P11", "chapter_id": "ch03", "chapter_name": "白崇禧空城计", "index_in_chapter": 2, "thumb_label": "红军手绘原图", "visual": {"type": "photo_wiki", "asset": "assets/existing/photo_03_redstar_map.jpg", "badge": "馆藏文物 · 1934手绘地图", "motion": {"from_scale": 1.01, "to_scale": 1.07, "from_x": 0.0, "to_x": -0.018}, "fallback_asset": "assets/existing/photo_03_redstar_map-fallback.svg"}, "lines": [{"id": "L27", "text": "11月27日，红一军团的先头部队顺顺当当抢占了从界首到屏山渡长达六十华里的湘江两岸渡口。", "spoken_chars": 42}, {"id": "L28", "text": "这时候，军委纵队离湘江已经不到八十公里。", "spoken_chars": 18}], "svg_triggers": [], "journal": {"kicker": "白崇禧空城计 · P11", "title": "六十里渡口在握", "lines": [{"id": "p11_j1", "line_id": "L27", "before": "11月27日先头部队抢占界首—屏山渡", "mark": "六十华里渡口", "after": "。", "mark_type": "hl"}, {"id": "p11_j2", "line_id": "L28", "before": "军委纵队距湘江已", "mark": "不到八十公里", "after": "。", "mark_type": "circle"}], "footnote": "真实文物：1934年红星司令部抢渡湘江前手绘地图（Wikimedia Commons）。"}}, {"id": "P12", "chapter_id": "ch03", "chapter_name": "白崇禧空城计", "index_in_chapter": 3, "thumb_label": "渡口干等四天", "visual": {"type": "art_local", "asset": "assets/art/ep02_art_04_waiting_at_jieshou.jpg", "badge": "水墨复原 · 空等四天", "motion": {"from_scale": 1.05, "to_scale": 1.0, "from_x": -0.012, "to_x": 0.012}}, "lines": [{"id": "L29", "text": "如果立刻甩掉所有机器、急行军一天一夜，八万大军完全可以从容过江，湘江血战根本不会发生。", "spoken_chars": 39}, {"id": "L30", "text": "可李德和博古舍不得扔掉那些坛坛罐罐。整整四天！先头部队站在敞开的渡口边干等，硬生生等着中间那条长蛇一步一挪地爬过来。", "spoken_chars": 54}], "svg_triggers": [], "journal": {"kicker": "白崇禧空城计 · P12", "title": "错失最后生机", "lines": [{"id": "p12_j1", "line_id": "L29", "before": "若甩掉机器急行一天一夜，", "mark": "血战根本不会发生", "after": "。", "mark_type": "hl"}, {"id": "p12_j2", "line_id": "L30", "before": "舍不得坛坛罐罐，渡口边白白", "mark": "干等整整四天", "after": "！", "mark_type": "wave"}], "footnote": "11月27日至30日，本可轻装从容渡江的四天黄金窗口，因军委纵队行动迟缓被彻底贻误。"}}, {"id": "P13", "chapter_id": "ch04", "chapter_name": "铁钳合拢", "index_in_chapter": 0, "thumb_label": "两扇铁门闭合", "visual": {"type": "svg_route", "asset": "assets/svg/ep02_svg_06_iron_doors.svg", "badge": "动态沙盘 · 铁钳合拢", "motion": {"from_scale": 1.0, "to_scale": 1.0, "from_x": 0.0, "to_x": 0.0}}, "lines": [{"id": "L31", "text": "四天时间，足以让对手把所有破绽补齐。", "spoken_chars": 16}, {"id": "L32", "text": "北面，湖南军阀何键手下的湘军刘建绪部，抢先一步占领了全州县城，顺着桂黄公路猛扑下来；", "spoken_chars": 38}, {"id": "L33", "text": "南面，白崇禧一看红军行动慢得离谱、蒋介石又连发电报严厉催逼，立刻变脸，命令桂军掉头向北反扑，直插红军侧翼和渡口。", "spoken_chars": 50}, {"id": "L34", "text": "敞开的大门，瞬间变成了两扇正在急速合拢的铁门。", "spoken_chars": 21}], "svg_triggers": [{"line_id": "L32", "phrase": "全州", "step": 1}, {"line_id": "L33", "phrase": "向北反扑", "step": 2}, {"line_id": "L34", "phrase": "合拢的铁门", "step": 3}], "journal": {"kicker": "铁钳合拢 · P13", "title": "铁门急速合拢", "lines": [{"id": "p13_j1", "line_id": "L32", "before": "北面：湘军刘建绪占", "mark": "全州", "after": "沿公路猛扑。", "mark_type": "hl"}, {"id": "p13_j2", "line_id": "L33", "before": "南面：白崇禧变脸，桂军", "mark": "掉头向北反扑", "after": "。", "mark_type": "circle"}, {"id": "p13_j3", "line_id": "L34", "before": "敞开的大门瞬间变成", "mark": "合拢的铁门", "after": "。", "mark_type": "wave"}], "footnote": "11月27日晚湘军抢占全州，次日桂军主力自灌阳北进，南北两翼夹击态势形成。"}}, {"id": "P14", "chapter_id": "ch04", "chapter_name": "铁钳合拢", "index_in_chapter": 1, "thumb_label": "东岸抢渡", "visual": {"type": "art_local", "asset": "assets/art/ep02_art_05_rush_east_bank.jpg", "badge": "水墨复原 · 大军抢渡", "motion": {"from_scale": 1.06, "to_scale": 1.0, "from_x": 0.015, "to_x": -0.012}}, "lines": [{"id": "L35", "text": "为了把门缝硬生生撑住、给中间的军委纵队争取过江时间，", "spoken_chars": 24}], "svg_triggers": [], "journal": {"kicker": "铁钳合拢 · P14", "title": "抢时间撑住门缝", "lines": [{"id": "p14_j1", "line_id": "L35", "before": "必须硬生生撑住门缝，掩护", "mark": "军委纵队过江", "after": "。", "mark_type": "dunder"}], "footnote": "此时东岸仍有中央机关与大批主力尚未过河，头顶敌机不断轰炸扫射。"}}, {"id": "P15", "chapter_id": "ch04", "chapter_name": "铁钳合拢", "index_in_chapter": 2, "thumb_label": "三大阻击点", "visual": {"type": "svg_route", "asset": "assets/svg/ep02_svg_07_three_blocks_triangle.svg", "badge": "动态沙盘 · 三角血防", "motion": {"from_scale": 1.0, "to_scale": 1.0, "from_x": 0.0, "to_x": 0.0}}, "lines": [{"id": "L36", "text": "红军把最精锐的野战主力全部押了上去，在湘江两岸同时打响了三场惨烈到极点的阻击战。", "spoken_chars": 38}], "svg_triggers": [{"line_id": "L36", "phrase": "主力", "step": 1}, {"line_id": "L36", "phrase": "两岸", "step": 2}, {"line_id": "L36", "phrase": "阻击战", "step": 3}], "journal": {"kicker": "铁钳合拢 · P15", "title": "三大血色阻击战", "lines": [{"id": "p15_j1", "line_id": "L36", "before": "北守脚山铺、南堵新圩、核心保", "mark": "光华铺", "after": "。", "mark_type": "dunder"}], "footnote": "红一军团北阻湘军于脚山铺，红三军团五师南阻桂军于新圩、四师十团急守光华铺护卫界首渡口。"}}, {"id": "P16", "chapter_id": "ch05", "chapter_name": "新圩光华铺", "index_in_chapter": 0, "thumb_label": "新圩血战", "visual": {"type": "art_local", "asset": "assets/art/ep02_art_06_xinwei_defense.jpg", "badge": "水墨复原 · 新圩丘陵", "motion": {"from_scale": 1.05, "to_scale": 1.0, "from_x": -0.012, "to_x": 0.012}}, "lines": [{"id": "L37", "text": "最先炸响的是南面的新圩阻击战。", "spoken_chars": 14}, {"id": "L38", "text": "11月28日，红三军团第五师三千九百多人赶到灌阳新圩，一头撞上了气势汹汹北上的桂军主力。", "spoken_chars": 41}, {"id": "L39", "text": "桂军是民国出了名的钢军，装备精良、极其凶悍。红五师在毫无险要可守的丘陵间死扛了整整两天两夜，连师参谋长胡震都在阵地上牺牲，全师伤亡过半，硬是把桂军死死钉在了新圩以南。", "spoken_chars": 76}], "svg_triggers": [], "journal": {"kicker": "新圩光华铺 · P16", "title": "新圩：两天两夜", "lines": [{"id": "p16_j1", "line_id": "L38", "before": "11月28日，红五师", "mark": "3,900余人", "after": "迎战钢军桂军。", "mark_type": "hl"}, {"id": "p16_j2", "line_id": "L39", "before": "师参谋长胡震牺牲，全师", "mark": "伤亡过半", "after": "钉死南敌。", "mark_type": "wave"}], "footnote": "新圩阻击战（11.28–30），红五师以不到四千之众硬抗桂军两个师猛攻，战后缩编仅余两千余人。"}}, {"id": "P17", "chapter_id": "ch05", "chapter_name": "新圩光华铺", "index_in_chapter": 1, "thumb_label": "光华铺夜袭", "visual": {"type": "art_local", "asset": "assets/art/ep02_art_07_guanghuapu_night_raid.jpg", "badge": "水墨复原 · 深夜突袭", "motion": {"from_scale": 1.0, "to_scale": 1.06, "from_x": -0.015, "to_x": 0.015}}, "lines": [{"id": "L40", "text": "几乎同时，离界首主渡口只有几公里的光华铺，战火烧到了眼皮底下。", "spoken_chars": 28}, {"id": "L41", "text": "11月29日深夜，桂军一部借着夜色偷袭光华铺，竟然直接捅穿阵地，一度冲到了界首渡口西岸，距离中央纵队要过的浮桥只剩几百米！", "spoken_chars": 56}], "svg_triggers": [], "journal": {"kicker": "新圩光华铺 · P17", "title": "火烧眼皮底下", "lines": [{"id": "p17_j1", "line_id": "L40", "before": "光华铺距界首主渡口仅", "mark": "几公里", "after": "。", "mark_type": "hl"}, {"id": "p17_j2", "line_id": "L41", "before": "桂军夜袭捅穿阵地，距浮桥", "mark": "只剩几百米", "after": "！", "mark_type": "circle"}], "footnote": "11月29日夜，桂军夏威部第15军奇袭光华铺，危及中央红军唯一核心渡江点界首。"}}, {"id": "P18", "chapter_id": "ch05", "chapter_name": "新圩光华铺", "index_in_chapter": 2, "thumb_label": "刺刀夺渡口", "visual": {"type": "art_local", "asset": "assets/art/ep02_art_08_jieshou_counterattack.jpg", "badge": "水墨复原 · 黎明反冲锋", "motion": {"from_scale": 1.06, "to_scale": 1.0, "from_x": 0.015, "to_x": -0.012}}, "lines": [{"id": "L42", "text": "如果渡口丢了，全军立刻就是灭顶之灾。", "spoken_chars": 16}, {"id": "L43", "text": "天还没亮，红三军团第十团团长沈述清拎着驳壳枪，带着两个营发起决死反冲锋，硬是用刺刀一寸一寸把渡口抢了回来。", "spoken_chars": 49}, {"id": "L44", "text": "仅仅几个小时后，沈述清在阵地上中弹牺牲；接替他的新团长杜中美，也很快倒在了同一片山坡上。", "spoken_chars": 40}], "svg_triggers": [], "journal": {"kicker": "新圩光华铺 · P18", "title": "两位团长接连牺牲", "lines": [{"id": "p18_j1", "line_id": "L43", "before": "团长", "mark": "沈述清", "after": "率两营用刺刀夺回渡口。", "mark_type": "hl"}, {"id": "p18_j2", "line_id": "L44", "before": "沈述清牺牲，接任团长", "mark": "杜中美", "after": "亦倒在同一山坡。", "mark_type": "wave"}], "footnote": "光华铺之战，红十团两任团长沈述清、杜中美同日先后殉国，换来界首渡口化险为夷。"}}, {"id": "P19", "chapter_id": "ch05", "chapter_name": "新圩光华铺", "index_in_chapter": 3, "thumb_label": "数百米生死线", "visual": {"type": "svg_route", "asset": "assets/svg/ep02_svg_08_200m_lifeline.svg", "badge": "动态标尺 · 浮桥生死线", "motion": {"from_scale": 1.0, "to_scale": 1.0, "from_x": 0.0, "to_x": 0.0}}, "lines": [{"id": "L45", "text": "界首浮桥就在这几百米的生死拉锯间，硬生生被血肉保住了。", "spoken_chars": 25}], "svg_triggers": [{"line_id": "L45", "phrase": "几百米", "step": 1}, {"line_id": "L45", "phrase": "生死", "step": 2}, {"line_id": "L45", "phrase": "保住了", "step": 3}], "journal": {"kicker": "新圩光华铺 · P19", "title": "守住核心浮桥", "lines": [{"id": "p19_j1", "line_id": "L45", "before": "几百米生死线，用血肉保住", "mark": "界首浮桥", "after": "。", "mark_type": "dunder"}], "footnote": "光华铺距界首仅约7公里，敌尖兵最远曾抵渡口附近高地，被红十团死战击退。"}}, {"id": "P20", "chapter_id": "ch06", "chapter_name": "脚山铺血战", "index_in_chapter": 0, "thumb_label": "一万抵三万", "visual": {"type": "svg_route", "asset": "assets/svg/ep02_svg_09_jiaoshanpu_ratio.svg", "badge": "动态沙盘 · 兵力悬殊", "motion": {"from_scale": 1.0, "to_scale": 1.0, "from_x": 0.0, "to_x": 0.0}}, "lines": [{"id": "L46", "text": "比南面更惨烈的，是北面全州的脚山铺阻击战。", "spoken_chars": 19}, {"id": "L47", "text": "11月29日凌晨，湘军刘建绪三个师三万多人在飞机和大炮掩护下，像潮水一样扑向林彪指挥的红一军团。", "spoken_chars": 45}, {"id": "L48", "text": "红一军团满打满算不到一万人，面对三倍于己的强敌，没有退路，背后就是正在过江的中央机关。", "spoken_chars": 39}], "svg_triggers": [{"line_id": "L47", "phrase": "三万多人", "step": 1}, {"line_id": "L48", "phrase": "不到一万人", "step": 2}, {"line_id": "L48", "phrase": "中央机关", "step": 3}], "journal": {"kicker": "脚山铺血战 · P20", "title": "脚山铺：北门生死线", "lines": [{"id": "p20_j1", "line_id": "L47", "before": "湘军三个师", "mark": "三万多人", "after": "在机炮掩护下猛扑。", "mark_type": "hl"}, {"id": "p20_j2", "line_id": "L48", "before": "红一军团", "mark": "不到一万人", "after": "，背后即中央机关。", "mark_type": "circle"}], "footnote": "脚山铺位于全州西南约15公里桂黄公路咽喉，红一军团第1、第2师在此抗击湘军第15、16、19、62师轮番进攻。"}}, {"id": "P21", "chapter_id": "ch06", "chapter_name": "脚山铺血战", "index_in_chapter": 1, "thumb_label": "焦土肉搏", "visual": {"type": "art_local", "asset": "assets/art/ep02_art_09_jiaoshanpu_melee.jpg", "badge": "水墨复原 · 脚山铺山头", "motion": {"from_scale": 1.0, "to_scale": 1.06, "from_x": -0.015, "to_x": 0.015}}, "lines": [{"id": "L49", "text": "山头上连战壕都被炮弹犁平了。", "spoken_chars": 13}, {"id": "L50", "text": "红二师、红一师的战士打光了子弹就拼刺刀，拼断了刺刀就拿枪托砸、拿石头砸。林彪和聂荣臻把警卫连、炊事班全都拉上了山头。", "spoken_chars": 52}], "svg_triggers": [], "journal": {"kicker": "脚山铺血战 · P21", "title": "枪托石头死守山头", "lines": [{"id": "p21_j1", "line_id": "L49", "before": "战壕被炮弹彻底", "mark": "犁平", "after": "。", "mark_type": "wave"}, {"id": "p21_j2", "line_id": "L50", "before": "拼刺刀、拿石头砸，", "mark": "警卫连、炊事班", "after": "全拉上山头。", "mark_type": "hl"}], "footnote": "11月30日至12月1日，脚山铺怀中抱月、米花山、尖峰岭等阵地反复易手，伤亡极其惨重。"}}, {"id": "P22", "chapter_id": "ch06", "chapter_name": "脚山铺血战", "index_in_chapter": 2, "thumb_label": "凌晨绝望急电", "visual": {"type": "art_local", "asset": "assets/art/ep02_art_10_urgent_telegram.jpg", "badge": "水墨复原 · 12.1 急电", "motion": {"from_scale": 1.06, "to_scale": 1.0, "from_x": 0.015, "to_x": -0.012}}, "lines": [{"id": "L51", "text": "12月1日凌晨一点半，中革军委发出了长征史上最绝望的一封电报：红军还有三分之二没过江，命令红一军团“不惜一切代价，死守阵地”。", "spoken_chars": 56}], "svg_triggers": [], "journal": {"kicker": "脚山铺血战 · P22", "title": "12月1日凌晨1:30", "lines": [{"id": "p22_j1", "line_id": "L51", "before": "凌晨一点半急电：还有", "mark": "三分之二没过江", "after": "，", "mark_type": "circle"}, {"id": "p22_j2", "line_id": "L51", "before": "命令红一军团", "mark": "不惜一切代价死守", "after": "！", "mark_type": "dunder"}], "footnote": "1934年12月1日1时30分中革军委联名急电：要求红一、三军团无论如何将敌阻于12月1日12时以后。"}}, {"id": "P23", "chapter_id": "ch06", "chapter_name": "脚山铺血战", "index_in_chapter": 3, "thumb_label": "砸毁机器沉江", "visual": {"type": "art_local", "asset": "assets/art/ep02_art_11_sink_machines.jpg", "badge": "水墨复原 · 沉江卸负", "motion": {"from_scale": 1.01, "to_scale": 1.07, "from_x": 0.0, "to_x": -0.018}}, "lines": [{"id": "L52", "text": "这一刻，李德和博古终于扛不住了——军委下令，把那些一路抬了一个多月的笨重印刷机、造币机和文件箱，统统就地砸毁、沉入湘江。", "spoken_chars": 52}], "svg_triggers": [], "journal": {"kicker": "脚山铺血战 · P23", "title": "坛坛罐罐沉入湘江", "lines": [{"id": "p23_j1", "line_id": "L52", "before": "终于扛不住，下令将", "mark": "印刷机、造币机", "after": "统统砸毁沉江。", "mark_type": "dunder"}], "footnote": "呼应 EP01：从瑞金费尽心血抬出来的大批重型机器与档案箱，最终在湘江边被迫销毁丢弃。"}}, {"id": "P24", "chapter_id": "ch06", "chapter_name": "脚山铺血战", "index_in_chapter": 4, "thumb_label": "涉滩强渡", "visual": {"type": "art_local", "asset": "assets/art/ep02_art_12_wade_xiangjiang.jpg", "badge": "水墨复原 · 强渡湘江", "motion": {"from_scale": 1.05, "to_scale": 1.0, "from_x": -0.012, "to_x": 0.012}}, "lines": [{"id": "L53", "text": "12月1日中午，军委纵队踩着临时架起的浮桥和冰冷刺骨的浅滩，终于磕磕绊绊挤过了湘江。", "spoken_chars": 39}], "svg_triggers": [], "journal": {"kicker": "脚山铺血战 · P24", "title": "主力终于挤过湘江", "lines": [{"id": "p24_j1", "line_id": "L53", "before": "12月1日中午，踩浮桥与冰冷浅滩", "mark": "挤过湘江", "after": "。", "mark_type": "hl"}], "footnote": "12月1日中午前后，中共中央与军委纵队在敌机轰炸下经界首、屏山渡等处渡过湘江。"}}, {"id": "P25", "chapter_id": "ch07", "chapter_name": "34师殿后", "index_in_chapter": 0, "thumb_label": "含泪炸浮桥", "visual": {"type": "art_local", "asset": "assets/art/ep02_art_13_blow_pontoon_bridge.jpg", "badge": "水墨复原 · 15:00 炸桥", "motion": {"from_scale": 1.0, "to_scale": 1.06, "from_x": -0.015, "to_x": 0.015}}, "lines": [{"id": "L54", "text": "下午三点，为了阻挡紧咬在屁股后面的追兵，工兵含泪炸毁了界首浮桥。", "spoken_chars": 29}, {"id": "L55", "text": "主力过江了。可有一支部队，被永远留在了湘江以东——红五军团第三十四师。", "spoken_chars": 30}], "svg_triggers": [], "journal": {"kicker": "34师殿后 · P25", "title": "永远留在湘江以东", "lines": [{"id": "p25_j1", "line_id": "L54", "before": "下午三点，工兵含泪", "mark": "炸毁界首浮桥", "after": "。", "mark_type": "wave"}, {"id": "p25_j2", "line_id": "L55", "before": "被永远留在东岸的部队：", "mark": "红三十四师", "after": "。", "mark_type": "circle"}], "footnote": "12月1日下午，追兵迫近东岸渡口，中央主力已过江，界首浮桥奉命炸毁。"}}, {"id": "P26", "chapter_id": "ch07", "chapter_name": "34师殿后", "index_in_chapter": 1, "thumb_label": "退路斩断", "visual": {"type": "svg_route", "asset": "assets/svg/ep02_svg_10_34div_cutoff.svg", "badge": "动态沙盘 · 孤军断后", "motion": {"from_scale": 1.0, "to_scale": 1.0, "from_x": 0.0, "to_x": 0.0}}, "lines": [{"id": "L56", "text": "这支大约六千人的闽西子弟兵，承担了全军最绝望的任务：断后。", "spoken_chars": 26}, {"id": "L57", "text": "他们挡在湘江东岸，用血肉之躯死死拖住背后扑上来的十几万追兵，直到主力全部过江，自己却彻底被切断了退路。", "spoken_chars": 47}], "svg_triggers": [{"line_id": "L56", "phrase": "断后", "step": 1}, {"line_id": "L57", "phrase": "湘江东岸", "step": 2}, {"line_id": "L57", "phrase": "切断了退路", "step": 3}], "journal": {"kicker": "34师殿后 · P26", "title": "六千闽西子弟兵", "lines": [{"id": "p26_j1", "line_id": "L56", "before": "约六千名闽西子弟兵，承担最绝望的", "mark": "断后任务", "after": "。", "mark_type": "hl"}, {"id": "p26_j2", "line_id": "L57", "before": "拖住十几万追兵，自己", "mark": "彻底断了退路", "after": "。", "mark_type": "wave"}], "footnote": "红34师辖第100、101、102团，主要由福建闽西子弟组成，为掩护中央纵队耗尽最后生机。"}}, {"id": "P27", "chapter_id": "ch07", "chapter_name": "34师殿后", "index_in_chapter": 2, "thumb_label": "孤丘血战", "visual": {"type": "art_local", "asset": "assets/art/ep02_art_14_34div_last_stand.jpg", "badge": "水墨复原 · 东岸死战", "motion": {"from_scale": 1.01, "to_scale": 1.07, "from_x": 0.0, "to_x": -0.018}}, "lines": [{"id": "L58", "text": "突围无望，全师绝大部分战士战死在湘江东岸。", "spoken_chars": 19}], "svg_triggers": [], "journal": {"kicker": "34师殿后 · P27", "title": "绝命血战湘江东", "lines": [{"id": "p27_j1", "line_id": "L58", "before": "突围无望，绝大部分将士", "mark": "战死湘江东岸", "after": "。", "mark_type": "dunder"}], "footnote": "红34师转战灌阳、道县、江华一带反复突围未果，政委程翠林、政治部主任蔡中及绝大多数指战员壮烈牺牲。"}}, {"id": "P28", "chapter_id": "ch07", "chapter_name": "34师殿后", "index_in_chapter": 3, "thumb_label": "师长陈树湘", "visual": {"type": "art_local", "asset": "assets/art/ep02_art_15_chen_shuxiang_spirit.jpg", "badge": "水墨写意 · 铁血气节", "motion": {"from_scale": 1.05, "to_scale": 1.0, "from_x": -0.012, "to_x": 0.012}}, "lines": [{"id": "L59", "text": "年仅二十九岁的师长陈树湘，在腹部中弹、肠子流出的情况下被俘。", "spoken_chars": 27}, {"id": "L60", "text": "敌人把他抬在担架上准备去长沙领赏，半路上，陈树湘趁敌不备，把手伸进伤口，生生扯断了自己的肠子，壮烈牺牲。", "spoken_chars": 46}], "svg_triggers": [], "journal": {"kicker": "34师殿后 · P28", "title": "断肠明志 · 29岁", "lines": [{"id": "p28_j1", "line_id": "L59", "before": "年仅29岁的师长", "mark": "陈树湘", "after": "重伤被俘。", "mark_type": "circle"}, {"id": "p28_j2", "line_id": "L60", "before": "半路生生扯断肠子，", "mark": "断肠明志", "after": "壮烈牺牲。", "mark_type": "dunder"}], "footnote": "1934年12月18日，陈树湘在湖南道县石马神村担架上自断肠子殉国，践行“为苏维埃新中国流尽最后一滴血”。"}}, {"id": "P29", "chapter_id": "ch08", "chapter_name": "湘江水赤", "index_in_chapter": 0, "thumb_label": "湘江水赤", "visual": {"type": "art_local", "asset": "assets/art/ep02_art_16_silent_river_sandals.jpg", "badge": "水墨复原 · 战后渡口", "motion": {"from_scale": 1.0, "to_scale": 1.06, "from_x": -0.015, "to_x": 0.015}}, "lines": [{"id": "L61", "text": "12月1日傍晚，枪声渐渐沉寂下来。", "spoken_chars": 15}, {"id": "L62", "text": "桂北民间后来流传着一句让人听完脊背发凉的话：“三年不饮湘江水，十年不食湘江鱼。”", "spoken_chars": 35}, {"id": "L63", "text": "清点人数时，所有人都沉默了。", "spoken_chars": 12}], "svg_triggers": [], "journal": {"kicker": "湘江水赤 · P29", "title": "枪声沉寂之后", "lines": [{"id": "p29_j1", "line_id": "L62", "before": "“三年不饮湘江水，", "mark": "十年不食湘江鱼", "after": "。”", "mark_type": "wave"}, {"id": "p29_j2", "line_id": "L63", "before": "清点人数时，全军", "mark": "陷入沉默", "after": "。", "mark_type": "hl"}], "footnote": "1934年11月27日至12月1日，湘江战役历时五昼夜，是中央红军长征途中最惨烈的一战。"}}, {"id": "P30", "chapter_id": "ch08", "chapter_name": "湘江水赤", "index_in_chapter": 1, "thumb_label": "锐减至三万", "visual": {"type": "svg_route", "asset": "assets/svg/ep02_svg_11_casualty_dotmatrix.svg", "badge": "动态点阵 · 折损过半", "motion": {"from_scale": 1.0, "to_scale": 1.0, "from_x": 0.0, "to_x": 0.0}}, "lines": [{"id": "L64", "text": "一个多月前从于都河出发时的八万六千八百多人，经过湘江一战，锐减到了只剩三万多。", "spoken_chars": 36}, {"id": "L65", "text": "红八军团被打残撤销编制，红三十四师几乎全军覆没，一半以上的年轻生命，永远留在了湘江两岸的荒草和泥水里。", "spoken_chars": 47}], "svg_triggers": [{"line_id": "L64", "phrase": "八万六千八百多人", "step": 1}, {"line_id": "L64", "phrase": "只剩三万多", "step": 2}], "journal": {"kicker": "湘江水赤 · P30", "title": "86,859 → 三万余", "lines": [{"id": "p30_j1", "line_id": "L64", "before": "从86,859人出发，锐减至", "mark": "只剩三万多", "after": "。", "mark_type": "dunder"}, {"id": "p30_j2", "line_id": "L65", "before": "红八军团撤销、34师几乎覆没，", "mark": "过半生命长眠湘江", "after": "。", "mark_type": "wave"}], "footnote": "湘江战后中央红军实剩约3万余人，折损（含牺牲、失散、被俘）超过出发兵力的一半。"}}, {"id": "P31", "chapter_id": "ch08", "chapter_name": "湘江水赤", "index_in_chapter": 2, "thumb_label": "湘江纪念馆", "visual": {"type": "photo_wiki", "asset": "assets/existing/photo_04_xiangjiang_memorial.jpg", "badge": "实景 · 全州纪念馆", "motion": {"from_scale": 1.01, "to_scale": 1.07, "from_x": 0.0, "to_x": -0.018}, "fallback_asset": "assets/existing/photo_04_xiangjiang_memorial-fallback.svg"}, "lines": [{"id": "L66", "text": "惨痛的血债，让全军上下彻底看清了教条主义瞎指挥的代价。", "spoken_chars": 25}], "svg_triggers": [], "journal": {"kicker": "湘江水赤 · P31", "title": "血色觉醒", "lines": [{"id": "p31_j1", "line_id": "L66", "before": "血债让全军看清了", "mark": "瞎指挥的代价", "after": "。", "mark_type": "circle"}], "footnote": "实景：广西全州红军长征湘江战役纪念馆（Wikimedia Commons，2025年实拍）。"}}, {"id": "P32", "chapter_id": "ch08", "chapter_name": "湘江水赤", "index_in_chapter": 3, "thumb_label": "夜攀老山界", "visual": {"type": "art_local", "asset": "assets/art/ep02_art_17_laoshanjie_night.jpg", "badge": "水墨复原 · 翻越老山界", "motion": {"from_scale": 1.05, "to_scale": 1.0, "from_x": -0.012, "to_x": 0.012}}, "lines": [{"id": "L67", "text": "12月3日到6日，精疲力竭的红军拖着残破的队伍，翻过了长征路上的第一座高山——老山界。", "spoken_chars": 38}], "svg_triggers": [], "journal": {"kicker": "湘江水赤 · P32", "title": "翻越第一座高山", "lines": [{"id": "p32_j1", "line_id": "L67", "before": "12月3–6日，残部翻越第一座高山：", "mark": "老山界", "after": "。", "mark_type": "hl"}], "footnote": "越城岭主峰支脉老山界（雷公岩）海拔陡升，陆定一名篇《老山界》即记录此次寒夜火把攀登。"}}, {"id": "P33", "chapter_id": "ch09", "chapter_name": "绝境转向", "index_in_chapter": 0, "thumb_label": "北钻还是西转", "visual": {"type": "svg_route", "asset": "assets/svg/ep02_svg_12_turn_west_fork.svg", "badge": "动态走线 · 生死分叉", "motion": {"from_scale": 1.0, "to_scale": 1.0, "from_x": 0.0, "to_x": 0.0}}, "lines": [{"id": "L68", "text": "按理说，打了这么惨的一仗，所有人都该清醒了吧？", "spoken_chars": 20}, {"id": "L69", "text": "并没有。过江之后，李德和博古竟然还死抱着原计划不放——命令残存的三万红军继续往北走，去湘西找贺龙会师！", "spoken_chars": 45}, {"id": "L70", "text": "可蒋介石早就把二十万大军布成了口袋阵，张着血盆大口就在湘西等着。按照原计划继续往北钻，剩下的这三万人，十有八九全军覆没。", "spoken_chars": 55}], "svg_triggers": [{"line_id": "L69", "phrase": "继续往北走", "step": 1}, {"line_id": "L70", "phrase": "全军覆没", "step": 2}, {"line_id": "L70", "phrase": "剩下", "step": 3}], "journal": {"kicker": "绝境转向 · P33", "title": "一道送命题", "lines": [{"id": "p33_j1", "line_id": "L69", "before": "李德、博古竟仍死抱原计划：", "mark": "继续北上湘西", "after": "！", "mark_type": "wave"}, {"id": "p33_j2", "line_id": "L70", "before": "湘西二十万口袋等着，北钻十有八九", "mark": "全军覆没", "after": "。", "mark_type": "circle"}], "footnote": "此时蒋介石已在城步、绥宁、靖县、通道以北构筑四重堵截阵地，专候红军北上入瓮。"}}, {"id": "P34", "chapter_id": "ch09", "chapter_name": "绝境转向", "index_in_chapter": 1, "thumb_label": "力主转兵贵州", "visual": {"type": "art_local", "asset": "assets/art/ep02_art_18_stretcher_debate.jpg", "badge": "水墨复原 · 通道前夕", "motion": {"from_scale": 1.06, "to_scale": 1.0, "from_x": 0.015, "to_x": -0.012}}, "lines": [{"id": "L71", "text": "部队里积压了一整年的怒火和质疑，终于在湘桂边境彻底爆发了。", "spoken_chars": 27}, {"id": "L72", "text": "一直在担架上沉默观察的毛泽东，站了出来，提出了一个足以挽救整个红军命运的大胆建议：不去湘西了，调头向西，杀进贵州！", "spoken_chars": 51}], "svg_triggers": [], "journal": {"kicker": "绝境转向 · P34", "title": "不去湘西，杀进贵州", "lines": [{"id": "p34_j1", "line_id": "L71", "before": "积压一年的质疑在湘桂边境", "mark": "彻底爆发", "after": "。", "mark_type": "hl"}, {"id": "p34_j2", "line_id": "L72", "before": "毛泽东力主：", "mark": "不去湘西，调头杀进贵州", "after": "！", "mark_type": "dunder"}], "footnote": "1934年12月12日通道会议，毛泽东力陈放弃北进湘西、改向敌力薄弱的贵州进军，获多数将领赞同。"}}, {"id": "P35", "chapter_id": "ch09", "chapter_name": "绝境转向", "index_in_chapter": 2, "thumb_label": "下站转兵贵州", "visual": {"type": "art_local", "asset": "assets/existing/scene2-guizhou-turn.png", "badge": "下集预告 · 转兵贵州", "motion": {"from_scale": 1.01, "to_scale": 1.07, "from_x": 0.0, "to_x": -0.018}}, "lines": [{"id": "L73", "text": "下一站，咱们看红军如何在全军覆没前的最后关头，完成长征史上的第一次生死大转向——通道转兵、遵义会议与避实击虚杀进贵州。", "spoken_chars": 53}], "svg_triggers": [], "journal": {"kicker": "绝境转向 · P35", "title": "下一站：转兵贵州", "lines": [{"id": "p35_j1", "line_id": "L73", "before": "通道转兵、遵义会议与", "mark": "避实击虚杀进贵州", "after": "。", "mark_type": "dunder"}], "footnote": "复用宣纸水墨图 scene2-guizhou-turn.png，无缝衔接 EP03《转向贵州与遵义会议》。"}}]};
+const INLINE_SVGS = {"assets/svg/ep02_svg_01_three_blockades.svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 540\" width=\"960\" height=\"540\" class=\"v6-svg\">\n  <title>连破三道封锁线动态走线<\/title>\n  <defs>\n    <marker id=\"arr-red\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#c31b1b\"/>\n    <\/marker>\n    <marker id=\"arr-blue\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#2b4c7e\"/>\n    <\/marker>\n    <marker id=\"arr-gold\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#b0893e\"/>\n    <\/marker>\n    <style>\n      .serif { font-family: \"Songti SC\", \"STSong\", \"Noto Serif SC\", serif; }\n      .sans { font-family: \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif; }\n      .place { font-size: 20px; fill: #2c261f; font-weight: 700; }\n      .place-r { font-size: 22px; fill: #c31b1b; font-weight: 700; }\n      .place-b { font-size: 19px; fill: #2b4c7e; font-weight: 700; }\n      .place-g { font-size: 19px; fill: #8a6017; font-weight: 700; }\n      .tag { font-size: 15px; fill: #6e675c; font-weight: 600; }\n      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }\n      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.38; }\n    <\/style>\n  <\/defs>\n  <rect width=\"960\" height=\"540\" fill=\"#f6f1e6\"/>\n  <!-- Subtle topographic contour lines -->\n  <path class=\"contour\" d=\"M-20,90 C160,60 280,140 480,100 C690,60 810,120 980,85\"/>\n  <path class=\"contour\" d=\"M-20,455 C190,415 340,490 560,445 C740,410 850,475 980,440\"/>\n  <path class=\"contour\" d=\"M120,-10 C150,150 90,340 160,550\" opacity=\"0.5\"/>\n  <path class=\"contour\" d=\"M780,-10 C750,160 830,360 760,550\" opacity=\"0.5\"/>\n\n  <!-- Three blockade lines (East to West) -->\n  <g data-step=\"1\" data-anim=\"fade\">\n    <line x1=\"690\" y1=\"88\" x2=\"660\" y2=\"452\" stroke=\"#b0893e\" stroke-width=\"3.5\" stroke-dasharray=\"10 7\"/>\n    <text x=\"675\" y=\"72\" text-anchor=\"middle\" class=\"sans place-g\">一 · 信丰<\/text>\n    <line x1=\"470\" y1=\"88\" x2=\"445\" y2=\"452\" stroke=\"#b0893e\" stroke-width=\"3.5\" stroke-dasharray=\"10 7\"/>\n    <text x=\"458\" y=\"72\" text-anchor=\"middle\" class=\"sans place-g\">二 · 城口<\/text>\n    <line x1=\"255\" y1=\"88\" x2=\"235\" y2=\"452\" stroke=\"#2b4c7e\" stroke-width=\"3.5\" stroke-dasharray=\"10 7\"/>\n    <text x=\"245\" y=\"72\" text-anchor=\"middle\" class=\"sans place-b\">三 · 粤汉路<\/text>\n  <\/g>\n  <!-- Yue Army retreating south -->\n  <g data-step=\"2\" data-anim=\"draw\">\n    <path d=\"M676,320 L692,430\" fill=\"none\" stroke=\"#b0893e\" stroke-width=\"3\" stroke-dasharray=\"6 4\" pathLength=\"1\" marker-end=\"url(#arr-gold)\"/>\n    <path d=\"M458,325 L472,430\" fill=\"none\" stroke=\"#b0893e\" stroke-width=\"3\" stroke-dasharray=\"6 4\" pathLength=\"1\" marker-end=\"url(#arr-gold)\"/>\n  <\/g>\n  <text x=\"580\" y=\"472\" text-anchor=\"middle\" class=\"serif place-g\" data-step=\"2\" data-anim=\"fade\">粤军南撤让路<\/text>\n  <!-- Red Army straight thrust piercing all 3 -->\n  <circle cx=\"855\" cy=\"272\" r=\"9\" fill=\"#c31b1b\" stroke=\"#fbf7ef\" stroke-width=\"2.5\"/>\n  <text x=\"855\" y=\"246\" text-anchor=\"middle\" class=\"serif place\">于都<\/text>\n  <path data-step=\"1\" data-anim=\"draw\" d=\"M846,272 C790,270 735,274 662,276\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"6\" stroke-linecap=\"round\" pathLength=\"1\"/>\n  <path data-step=\"2\" data-anim=\"draw\" d=\"M662,276 C590,278 525,268 446,270\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"6\" stroke-linecap=\"round\" pathLength=\"1\"/>\n  <path data-step=\"3\" data-anim=\"draw\" d=\"M446,270 C360,272 250,264 118,256\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"6.5\" stroke-linecap=\"round\" pathLength=\"1\" marker-end=\"url(#arr-red)\"/>\n  <text x=\"108\" y=\"226\" text-anchor=\"middle\" class=\"serif place-r\" data-step=\"3\" data-anim=\"fade\">湘西<\/text>\n\n<\/svg>", "assets/svg/ep02_svg_02_railway_breach.svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 540\" width=\"960\" height=\"540\" class=\"v6-svg\">\n  <title>越过粤汉铁路第三道封锁线<\/title>\n  <defs>\n    <marker id=\"arr-red\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#c31b1b\"/>\n    <\/marker>\n    <marker id=\"arr-blue\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#2b4c7e\"/>\n    <\/marker>\n    <marker id=\"arr-gold\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#b0893e\"/>\n    <\/marker>\n    <style>\n      .serif { font-family: \"Songti SC\", \"STSong\", \"Noto Serif SC\", serif; }\n      .sans { font-family: \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif; }\n      .place { font-size: 20px; fill: #2c261f; font-weight: 700; }\n      .place-r { font-size: 22px; fill: #c31b1b; font-weight: 700; }\n      .place-b { font-size: 19px; fill: #2b4c7e; font-weight: 700; }\n      .place-g { font-size: 19px; fill: #8a6017; font-weight: 700; }\n      .tag { font-size: 15px; fill: #6e675c; font-weight: 600; }\n      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }\n      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.38; }\n    <\/style>\n  <\/defs>\n  <rect width=\"960\" height=\"540\" fill=\"#f6f1e6\"/>\n  <!-- Subtle topographic contour lines -->\n  <path class=\"contour\" d=\"M-20,90 C160,60 280,140 480,100 C690,60 810,120 980,85\"/>\n  <path class=\"contour\" d=\"M-20,455 C190,415 340,490 560,445 C740,410 850,475 980,440\"/>\n  <path class=\"contour\" d=\"M120,-10 C150,150 90,340 160,550\" opacity=\"0.5\"/>\n  <path class=\"contour\" d=\"M780,-10 C750,160 830,360 760,550\" opacity=\"0.5\"/>\n\n  <!-- North-South Canton-Hankou Railway -->\n  <g stroke=\"#3a332c\" opacity=\"0.82\">\n    <line x1=\"510\" y1=\"36\" x2=\"450\" y2=\"504\" stroke-width=\"3.5\"/>\n    <line x1=\"526\" y1=\"36\" x2=\"466\" y2=\"504\" stroke-width=\"3.5\"/>\n    <line x1=\"518\" y1=\"42\" x2=\"458\" y2=\"498\" stroke-width=\"18\" stroke-dasharray=\"4 16\"/>\n  <\/g>\n  <text x=\"546\" y=\"76\" class=\"serif place\">粤汉铁路<\/text>\n  <!-- Yizhang & Liangtian -->\n  <circle cx=\"496\" cy=\"210\" r=\"7\" fill=\"#2b4c7e\"/>\n  <text x=\"518\" y=\"216\" class=\"serif place-b\">良田<\/text>\n  <circle cx=\"476\" cy=\"355\" r=\"7\" fill=\"#2b4c7e\"/>\n  <text x=\"498\" y=\"361\" class=\"serif place-b\">宜章<\/text>\n  <!-- Red breach arrows -->\n  <path data-step=\"1\" data-anim=\"draw\" d=\"M810,276 C680,272 560,282 475,280\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"6\" stroke-linecap=\"round\" pathLength=\"1\"/>\n  <path data-step=\"2\" data-anim=\"draw\" d=\"M475,280 C370,278 275,255 150,242\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"6.5\" stroke-linecap=\"round\" pathLength=\"1\" marker-end=\"url(#arr-red)\"/>\n  <g data-step=\"2\" data-anim=\"fade\" transform=\"translate(486,280)\">\n    <circle r=\"30\" fill=\"rgba(195,27,27,0.14)\" stroke=\"#c31b1b\" stroke-width=\"2.2\" stroke-dasharray=\"5 3\"/>\n    <text x=\"0\" y=\"-42\" text-anchor=\"middle\" class=\"serif place-r\">11.13–15 突破<\/text>\n  <\/g>\n\n<\/svg>", "assets/svg/ep02_svg_03_xiangxi_pocket.svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 540\" width=\"960\" height=\"540\" class=\"v6-svg\">\n  <title>湘西二十万口袋与湘江封锁线<\/title>\n  <defs>\n    <marker id=\"arr-red\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#c31b1b\"/>\n    <\/marker>\n    <marker id=\"arr-blue\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#2b4c7e\"/>\n    <\/marker>\n    <marker id=\"arr-gold\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#b0893e\"/>\n    <\/marker>\n    <style>\n      .serif { font-family: \"Songti SC\", \"STSong\", \"Noto Serif SC\", serif; }\n      .sans { font-family: \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif; }\n      .place { font-size: 20px; fill: #2c261f; font-weight: 700; }\n      .place-r { font-size: 22px; fill: #c31b1b; font-weight: 700; }\n      .place-b { font-size: 19px; fill: #2b4c7e; font-weight: 700; }\n      .place-g { font-size: 19px; fill: #8a6017; font-weight: 700; }\n      .tag { font-size: 15px; fill: #6e675c; font-weight: 600; }\n      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }\n      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.38; }\n    <\/style>\n  <\/defs>\n  <rect width=\"960\" height=\"540\" fill=\"#f6f1e6\"/>\n  <!-- Subtle topographic contour lines -->\n  <path class=\"contour\" d=\"M-20,90 C160,60 280,140 480,100 C690,60 810,120 980,85\"/>\n  <path class=\"contour\" d=\"M-20,455 C190,415 340,490 560,445 C740,410 850,475 980,440\"/>\n  <path class=\"contour\" d=\"M120,-10 C150,150 90,340 160,550\" opacity=\"0.5\"/>\n  <path class=\"contour\" d=\"M780,-10 C750,160 830,360 760,550\" opacity=\"0.5\"/>\n\n  <!-- Xiangjiang River vertical barrier -->\n  <path class=\"river\" d=\"M455,35 C475,160 440,340 420,510\" stroke-width=\"34\"/>\n  <path d=\"M455,35 C475,160 440,340 420,510\" fill=\"none\" stroke=\"#4a6b7c\" stroke-width=\"2.5\" stroke-dasharray=\"8 6\"/>\n  <text x=\"405\" y=\"492\" text-anchor=\"end\" class=\"serif place-b\">湘江<\/text>\n  <!-- Huge U-shaped pocket in Western Hunan -->\n  <path data-step=\"1\" data-anim=\"draw\" d=\"M425,105 C260,80 120,125 110,260 C105,395 255,445 410,420\" fill=\"rgba(43,76,126,0.10)\" stroke=\"#2b4c7e\" stroke-width=\"5\" stroke-dasharray=\"12 7\" pathLength=\"1\"/>\n  <text x=\"245\" y=\"270\" text-anchor=\"middle\" class=\"serif place-b\" font-size=\"26\" data-step=\"1\" data-anim=\"fade\">湘西口袋 · 20万<\/text>\n  <!-- Converging enemy arrows -->\n  <g data-step=\"2\" data-anim=\"draw\">\n    <path d=\"M510,60 L470,175\" fill=\"none\" stroke=\"#2b4c7e\" stroke-width=\"4.5\" pathLength=\"1\" marker-end=\"url(#arr-blue)\"/>\n    <path d=\"M515,475 L465,365\" fill=\"none\" stroke=\"#2b4c7e\" stroke-width=\"4.5\" pathLength=\"1\" marker-end=\"url(#arr-blue)\"/>\n    <path d=\"M840,275 L695,275\" fill=\"none\" stroke=\"#2b4c7e\" stroke-width=\"4.5\" pathLength=\"1\" marker-end=\"url(#arr-blue)\"/>\n  <\/g>\n  <text x=\"560\" y=\"92\" class=\"sans place-b\" data-step=\"2\" data-anim=\"fade\">北 · 湘军<\/text>\n  <text x=\"565\" y=\"458\" class=\"sans place-b\" data-step=\"2\" data-anim=\"fade\">南 · 桂军<\/text>\n  <text x=\"795\" y=\"246\" text-anchor=\"middle\" class=\"sans place-b\" data-step=\"2\" data-anim=\"fade\">东 · 中央军<\/text>\n  <!-- Red army heading west toward zipper -->\n  <path data-step=\"3\" data-anim=\"draw\" d=\"M685,275 L485,275\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"6.5\" pathLength=\"1\" marker-end=\"url(#arr-red)\"/>\n  <circle cx=\"448\" cy=\"275\" r=\"22\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"3\" data-step=\"3\" data-anim=\"fade\"/>\n\n<\/svg>", "assets/svg/ep02_svg_04_speed_race.svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 540\" width=\"960\" height=\"540\" class=\"v6-svg\">\n  <title>生死赛跑：速度对比<\/title>\n  <defs>\n    <marker id=\"arr-red\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#c31b1b\"/>\n    <\/marker>\n    <marker id=\"arr-blue\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#2b4c7e\"/>\n    <\/marker>\n    <marker id=\"arr-gold\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#b0893e\"/>\n    <\/marker>\n    <style>\n      .serif { font-family: \"Songti SC\", \"STSong\", \"Noto Serif SC\", serif; }\n      .sans { font-family: \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif; }\n      .place { font-size: 20px; fill: #2c261f; font-weight: 700; }\n      .place-r { font-size: 22px; fill: #c31b1b; font-weight: 700; }\n      .place-b { font-size: 19px; fill: #2b4c7e; font-weight: 700; }\n      .place-g { font-size: 19px; fill: #8a6017; font-weight: 700; }\n      .tag { font-size: 15px; fill: #6e675c; font-weight: 600; }\n      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }\n      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.38; }\n    <\/style>\n  <\/defs>\n  <rect width=\"960\" height=\"540\" fill=\"#f6f1e6\"/>\n  <!-- Subtle topographic contour lines -->\n  <path class=\"contour\" d=\"M-20,90 C160,60 280,140 480,100 C690,60 810,120 980,85\"/>\n  <path class=\"contour\" d=\"M-20,455 C190,415 340,490 560,445 C740,410 850,475 980,440\"/>\n  <path class=\"contour\" d=\"M120,-10 C150,150 90,340 160,550\" opacity=\"0.5\"/>\n  <path class=\"contour\" d=\"M780,-10 C750,160 830,360 760,550\" opacity=\"0.5\"/>\n\n  <!-- Finish line: Xiangjiang -->\n  <path class=\"river\" d=\"M770,50 L770,490\" stroke-width=\"38\"/>\n  <line x1=\"770\" y1=\"50\" x2=\"770\" y2=\"490\" stroke=\"#2b4c7e\" stroke-width=\"2.5\" stroke-dasharray=\"8 6\"/>\n  <text x=\"770\" y=\"42\" text-anchor=\"middle\" class=\"serif place-b\">湘江渡口<\/text>\n\n  <!-- Track 1: Nationalist mobile armies (fast) -->\n  <line x1=\"110\" y1=\"190\" x2=\"770\" y2=\"190\" stroke=\"#d8ceb7\" stroke-width=\"10\" stroke-linecap=\"round\"/>\n  <path data-step=\"1\" data-anim=\"draw\" d=\"M110,190 L750,190\" fill=\"none\" stroke=\"#2b4c7e\" stroke-width=\"12\" stroke-linecap=\"round\" pathLength=\"1\" marker-end=\"url(#arr-blue)\"/>\n  <text x=\"110\" y=\"156\" class=\"serif place-b\">追剿敌军 · 轻装公路<\/text>\n  <text x=\"720\" y=\"156\" text-anchor=\"end\" class=\"sans place-b\" data-step=\"2\" data-anim=\"fade\">抢先合围<\/text>\n\n  <!-- Track 2: Red Army heavy moving column (slow) -->\n  <line x1=\"110\" y1=\"350\" x2=\"770\" y2=\"350\" stroke=\"#d8ceb7\" stroke-width=\"10\" stroke-linecap=\"round\"/>\n  <path data-step=\"1\" data-anim=\"draw\" d=\"M110,350 L440,350\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"12\" stroke-linecap=\"round\" pathLength=\"1\" marker-end=\"url(#arr-red)\"/>\n  <text x=\"110\" y=\"316\" class=\"serif place-r\">大搬家纵队 · 10–20km/日<\/text>\n\n  <!-- Lost time gap indicator -->\n  <g data-step=\"2\" data-anim=\"fade\">\n    <line x1=\"465\" y1=\"350\" x2=\"748\" y2=\"350\" stroke=\"#c31b1b\" stroke-width=\"2.5\" stroke-dasharray=\"6 5\"/>\n    <text x=\"606\" y=\"395\" text-anchor=\"middle\" class=\"serif place-r\">时间差被拖光<\/text>\n  <\/g>\n\n<\/svg>", "assets/svg/ep02_svg_05_bai_withdrawal.svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 540\" width=\"960\" height=\"540\" class=\"v6-svg\">\n  <title>白崇禧南撤空出60里湘江渡口<\/title>\n  <defs>\n    <marker id=\"arr-red\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#c31b1b\"/>\n    <\/marker>\n    <marker id=\"arr-blue\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#2b4c7e\"/>\n    <\/marker>\n    <marker id=\"arr-gold\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#b0893e\"/>\n    <\/marker>\n    <style>\n      .serif { font-family: \"Songti SC\", \"STSong\", \"Noto Serif SC\", serif; }\n      .sans { font-family: \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif; }\n      .place { font-size: 20px; fill: #2c261f; font-weight: 700; }\n      .place-r { font-size: 22px; fill: #c31b1b; font-weight: 700; }\n      .place-b { font-size: 19px; fill: #2b4c7e; font-weight: 700; }\n      .place-g { font-size: 19px; fill: #8a6017; font-weight: 700; }\n      .tag { font-size: 15px; fill: #6e675c; font-weight: 600; }\n      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }\n      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.38; }\n    <\/style>\n  <\/defs>\n  <rect width=\"960\" height=\"540\" fill=\"#f6f1e6\"/>\n  <!-- Subtle topographic contour lines -->\n  <path class=\"contour\" d=\"M-20,90 C160,60 280,140 480,100 C690,60 810,120 980,85\"/>\n  <path class=\"contour\" d=\"M-20,455 C190,415 340,490 560,445 C740,410 850,475 980,440\"/>\n  <path class=\"contour\" d=\"M120,-10 C150,150 90,340 160,550\" opacity=\"0.5\"/>\n  <path class=\"contour\" d=\"M780,-10 C750,160 830,360 760,550\" opacity=\"0.5\"/>\n\n  <!-- Xiangjiang River -->\n  <path class=\"river\" d=\"M510,36 C495,180 465,345 430,505\" stroke-width=\"34\"/>\n  <!-- Key points -->\n  <circle cx=\"504\" cy=\"128\" r=\"7\" fill=\"#2c261f\"/><text x=\"526\" y=\"135\" class=\"serif place\">全州<\/text>\n  <circle cx=\"484\" cy=\"242\" r=\"8\" fill=\"#c31b1b\"/><text x=\"458\" y=\"248\" text-anchor=\"end\" class=\"serif place-r\">屏山渡<\/text>\n  <circle cx=\"462\" cy=\"348\" r=\"9\" fill=\"#c31b1b\"/><text x=\"436\" y=\"354\" text-anchor=\"end\" class=\"serif place-r\">界首<\/text>\n  <circle cx=\"605\" cy=\"378\" r=\"7\" fill=\"#8a6017\"/><text x=\"625\" y=\"384\" class=\"serif place-g\">灌阳<\/text>\n\n  <!-- Open 60-li corridor highlight -->\n  <rect data-step=\"2\" data-anim=\"fade\" x=\"432\" y=\"220\" width=\"84\" height=\"150\" rx=\"14\" fill=\"rgba(195,27,27,0.14)\" stroke=\"#c31b1b\" stroke-width=\"2.5\" stroke-dasharray=\"7 4\"/>\n  <text x=\"335\" y=\"302\" text-anchor=\"end\" class=\"serif place-r\" data-step=\"2\" data-anim=\"fade\">60华里空渡口<\/text>\n\n  <!-- Bai Chongxi Guangxi army pulling south -->\n  <g data-step=\"1\" data-anim=\"draw\">\n    <path d=\"M515,158 C535,235 555,340 572,465\" fill=\"none\" stroke=\"#b0893e\" stroke-width=\"5\" stroke-dasharray=\"10 6\" pathLength=\"1\" marker-end=\"url(#arr-gold)\"/>\n    <path d=\"M598,392 L620,478\" fill=\"none\" stroke=\"#b0893e\" stroke-width=\"4.5\" stroke-dasharray=\"10 6\" pathLength=\"1\" marker-end=\"url(#arr-gold)\"/>\n  <\/g>\n  <text x=\"660\" y=\"458\" class=\"serif place-g\" data-step=\"1\" data-anim=\"fade\">11.21 桂军南撤<\/text>\n\n  <!-- Red vanguard seizing crossing -->\n  <path data-step=\"3\" data-anim=\"draw\" d=\"M775,280 C665,285 570,295 478,298\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"6\" pathLength=\"1\" marker-end=\"url(#arr-red)\"/>\n  <text x=\"775\" y=\"254\" text-anchor=\"middle\" class=\"sans place-r\" data-step=\"3\" data-anim=\"fade\">11.27 抢占渡口<\/text>\n\n<\/svg>", "assets/svg/ep02_svg_06_iron_doors.svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 540\" width=\"960\" height=\"540\" class=\"v6-svg\">\n  <title>南北铁门急速合拢<\/title>\n  <defs>\n    <marker id=\"arr-red\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#c31b1b\"/>\n    <\/marker>\n    <marker id=\"arr-blue\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#2b4c7e\"/>\n    <\/marker>\n    <marker id=\"arr-gold\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#b0893e\"/>\n    <\/marker>\n    <style>\n      .serif { font-family: \"Songti SC\", \"STSong\", \"Noto Serif SC\", serif; }\n      .sans { font-family: \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif; }\n      .place { font-size: 20px; fill: #2c261f; font-weight: 700; }\n      .place-r { font-size: 22px; fill: #c31b1b; font-weight: 700; }\n      .place-b { font-size: 19px; fill: #2b4c7e; font-weight: 700; }\n      .place-g { font-size: 19px; fill: #8a6017; font-weight: 700; }\n      .tag { font-size: 15px; fill: #6e675c; font-weight: 600; }\n      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }\n      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.38; }\n    <\/style>\n  <\/defs>\n  <rect width=\"960\" height=\"540\" fill=\"#f6f1e6\"/>\n  <!-- Subtle topographic contour lines -->\n  <path class=\"contour\" d=\"M-20,90 C160,60 280,140 480,100 C690,60 810,120 980,85\"/>\n  <path class=\"contour\" d=\"M-20,455 C190,415 340,490 560,445 C740,410 850,475 980,440\"/>\n  <path class=\"contour\" d=\"M120,-10 C150,150 90,340 160,550\" opacity=\"0.5\"/>\n  <path class=\"contour\" d=\"M780,-10 C750,160 830,360 760,550\" opacity=\"0.5\"/>\n\n  <!-- Xiangjiang River -->\n  <path class=\"river\" d=\"M485,32 C475,180 460,350 445,510\" stroke-width=\"34\"/>\n  <!-- North Iron Door: Xiang Army slamming down from Quanzhou -->\n  <path data-step=\"1\" data-anim=\"draw\" d=\"M495,55 L478,218\" fill=\"none\" stroke=\"#2b4c7e\" stroke-width=\"14\" stroke-linecap=\"round\" pathLength=\"1\" marker-end=\"url(#arr-blue)\"/>\n  <text x=\"530\" y=\"108\" class=\"serif place-b\">北 · 湘军占全州猛扑<\/text>\n\n  <!-- South Iron Door: Guangxi Army snapping back north -->\n  <path data-step=\"2\" data-anim=\"draw\" d=\"M450,492 L462,332\" fill=\"none\" stroke=\"#b0893e\" stroke-width=\"14\" stroke-linecap=\"round\" pathLength=\"1\" marker-end=\"url(#arr-gold)\"/>\n  <text x=\"504\" y=\"456\" class=\"serif place-g\">南 · 桂军掉头北扑<\/text>\n\n  <!-- Narrowing crossing gap in center -->\n  <g data-step=\"3\" data-anim=\"fade\">\n    <line x1=\"400\" y1=\"242\" x2=\"535\" y2=\"242\" stroke=\"#c31b1b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n    <line x1=\"400\" y1=\"312\" x2=\"535\" y2=\"312\" stroke=\"#c31b1b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n  <\/g>\n  <path data-step=\"3\" data-anim=\"draw\" d=\"M770,276 L210,276\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"7\" pathLength=\"1\" marker-end=\"url(#arr-red)\"/>\n  <text x=\"278\" y=\"250\" text-anchor=\"middle\" class=\"serif place-r\" data-step=\"3\" data-anim=\"fade\">拼死撑住门缝<\/text>\n\n<\/svg>", "assets/svg/ep02_svg_07_three_blocks_triangle.svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 540\" width=\"960\" height=\"540\" class=\"v6-svg\">\n  <title>湘江三大阻击战三角锁位<\/title>\n  <defs>\n    <marker id=\"arr-red\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#c31b1b\"/>\n    <\/marker>\n    <marker id=\"arr-blue\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#2b4c7e\"/>\n    <\/marker>\n    <marker id=\"arr-gold\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#b0893e\"/>\n    <\/marker>\n    <style>\n      .serif { font-family: \"Songti SC\", \"STSong\", \"Noto Serif SC\", serif; }\n      .sans { font-family: \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif; }\n      .place { font-size: 20px; fill: #2c261f; font-weight: 700; }\n      .place-r { font-size: 22px; fill: #c31b1b; font-weight: 700; }\n      .place-b { font-size: 19px; fill: #2b4c7e; font-weight: 700; }\n      .place-g { font-size: 19px; fill: #8a6017; font-weight: 700; }\n      .tag { font-size: 15px; fill: #6e675c; font-weight: 600; }\n      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }\n      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.38; }\n    <\/style>\n  <\/defs>\n  <rect width=\"960\" height=\"540\" fill=\"#f6f1e6\"/>\n  <!-- Subtle topographic contour lines -->\n  <path class=\"contour\" d=\"M-20,90 C160,60 280,140 480,100 C690,60 810,120 980,85\"/>\n  <path class=\"contour\" d=\"M-20,455 C190,415 340,490 560,445 C740,410 850,475 980,440\"/>\n  <path class=\"contour\" d=\"M120,-10 C150,150 90,340 160,550\" opacity=\"0.5\"/>\n  <path class=\"contour\" d=\"M780,-10 C750,160 830,360 760,550\" opacity=\"0.5\"/>\n\n  <!-- Xiangjiang River -->\n  <path class=\"river\" d=\"M475,35 C460,185 445,350 425,508\" stroke-width=\"34\"/>\n  <!-- Central crossing corridor -->\n  <path data-step=\"1\" data-anim=\"draw\" d=\"M760,266 L215,266\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"6\" stroke-dasharray=\"10 6\" pathLength=\"1\" marker-end=\"url(#arr-red)\"/>\n  <text x=\"340\" y=\"246\" text-anchor=\"middle\" class=\"sans place-r\">界首—屏山渡口<\/text>\n\n  <!-- 1. North: Jiaoshanpu -->\n  <g data-step=\"1\" data-anim=\"fade\">\n    <path d=\"M412,135 Q475,105 538,135\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"5.5\" stroke-linecap=\"round\"/>\n    <circle cx=\"475\" cy=\"122\" r=\"9\" fill=\"#c31b1b\"/>\n    <text x=\"556\" y=\"132\" class=\"serif place-r\">脚山铺（红一军团）<\/text>\n  <\/g>\n  <path data-step=\"1\" data-anim=\"draw\" d=\"M475,45 L475,104\" fill=\"none\" stroke=\"#2b4c7e\" stroke-width=\"4.5\" pathLength=\"1\" marker-end=\"url(#arr-blue)\"/>\n\n  <!-- 2. South-West: Guanghuapu -->\n  <g data-step=\"2\" data-anim=\"fade\">\n    <path d=\"M365,375 Q418,402 472,375\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"5.5\" stroke-linecap=\"round\"/>\n    <circle cx=\"418\" cy=\"388\" r=\"9\" fill=\"#c31b1b\"/>\n    <text x=\"346\" y=\"395\" text-anchor=\"end\" class=\"serif place-r\">光华铺（红三军团）<\/text>\n  <\/g>\n  <path data-step=\"2\" data-anim=\"draw\" d=\"M418,478 L418,408\" fill=\"none\" stroke=\"#b0893e\" stroke-width=\"4.5\" pathLength=\"1\" marker-end=\"url(#arr-gold)\"/>\n\n  <!-- 3. South-East: Xinwei -->\n  <g data-step=\"3\" data-anim=\"fade\">\n    <path d=\"M585,392 Q645,420 705,392\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"5.5\" stroke-linecap=\"round\"/>\n    <circle cx=\"645\" cy=\"405\" r=\"9\" fill=\"#c31b1b\"/>\n    <text x=\"720\" y=\"412\" class=\"serif place-r\">新圩（红五师）<\/text>\n  <\/g>\n  <path data-step=\"3\" data-anim=\"draw\" d=\"M645,495 L645,424\" fill=\"none\" stroke=\"#b0893e\" stroke-width=\"4.5\" pathLength=\"1\" marker-end=\"url(#arr-gold)\"/>\n\n<\/svg>", "assets/svg/ep02_svg_08_200m_lifeline.svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 540\" width=\"960\" height=\"540\" class=\"v6-svg\">\n  <title>光华铺距浮桥仅数百米生死线<\/title>\n  <defs>\n    <marker id=\"arr-red\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#c31b1b\"/>\n    <\/marker>\n    <marker id=\"arr-blue\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#2b4c7e\"/>\n    <\/marker>\n    <marker id=\"arr-gold\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#b0893e\"/>\n    <\/marker>\n    <style>\n      .serif { font-family: \"Songti SC\", \"STSong\", \"Noto Serif SC\", serif; }\n      .sans { font-family: \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif; }\n      .place { font-size: 20px; fill: #2c261f; font-weight: 700; }\n      .place-r { font-size: 22px; fill: #c31b1b; font-weight: 700; }\n      .place-b { font-size: 19px; fill: #2b4c7e; font-weight: 700; }\n      .place-g { font-size: 19px; fill: #8a6017; font-weight: 700; }\n      .tag { font-size: 15px; fill: #6e675c; font-weight: 600; }\n      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }\n      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.38; }\n    <\/style>\n  <\/defs>\n  <rect width=\"960\" height=\"540\" fill=\"#f6f1e6\"/>\n  <!-- Subtle topographic contour lines -->\n  <path class=\"contour\" d=\"M-20,90 C160,60 280,140 480,100 C690,60 810,120 980,85\"/>\n  <path class=\"contour\" d=\"M-20,455 C190,415 340,490 560,445 C740,410 850,475 980,440\"/>\n  <path class=\"contour\" d=\"M120,-10 C150,150 90,340 160,550\" opacity=\"0.5\"/>\n  <path class=\"contour\" d=\"M780,-10 C750,160 830,360 760,550\" opacity=\"0.5\"/>\n\n  <!-- River & Pontoon bridge on right -->\n  <path class=\"river\" d=\"M735,45 L710,495\" stroke-width=\"46\"/>\n  <rect x=\"678\" y=\"254\" width=\"90\" height=\"32\" rx=\"3\" fill=\"#c8bc9f\" stroke=\"#2c261f\" stroke-width=\"2\"/>\n  <text x=\"723\" y=\"238\" text-anchor=\"middle\" class=\"serif place\">界首浮桥<\/text>\n\n  <!-- Danger distance ruler -->\n  <line x1=\"210\" y1=\"270\" x2=\"670\" y2=\"270\" stroke=\"#c31b1b\" stroke-width=\"2.5\" stroke-dasharray=\"6 5\"/>\n  <!-- Guangxi raid arrow pushing right -->\n  <path data-step=\"1\" data-anim=\"draw\" d=\"M135,270 L535,270\" fill=\"none\" stroke=\"#b0893e\" stroke-width=\"9\" stroke-linecap=\"round\" pathLength=\"1\" marker-end=\"url(#arr-gold)\"/>\n  <text x=\"150\" y=\"236\" class=\"serif place-g\" data-step=\"1\" data-anim=\"fade\">桂军夜袭光华铺<\/text>\n\n  <!-- Red remaining gap callout -->\n  <g data-step=\"2\" data-anim=\"fade\">\n    <rect x=\"548\" y=\"248\" width=\"120\" height=\"44\" rx=\"22\" fill=\"#c31b1b\"/>\n    <text x=\"608\" y=\"277\" text-anchor=\"middle\" class=\"serif\" font-size=\"20\" font-weight=\"700\" fill=\"#fff\">仅数百米<\/text>\n  <\/g>\n\n  <!-- Red 10th Regt bayonet counterattack pushing left -->\n  <path data-step=\"3\" data-anim=\"draw\" d=\"M655,345 L265,345\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"8\" stroke-linecap=\"round\" pathLength=\"1\" marker-end=\"url(#arr-red)\"/>\n  <text x=\"460\" y=\"388\" text-anchor=\"middle\" class=\"serif place-r\" data-step=\"3\" data-anim=\"fade\">红十团黎明刺刀反夺渡口<\/text>\n\n<\/svg>", "assets/svg/ep02_svg_09_jiaoshanpu_ratio.svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 540\" width=\"960\" height=\"540\" class=\"v6-svg\">\n  <title>脚山铺一万抵三万兵力对比<\/title>\n  <defs>\n    <marker id=\"arr-red\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#c31b1b\"/>\n    <\/marker>\n    <marker id=\"arr-blue\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#2b4c7e\"/>\n    <\/marker>\n    <marker id=\"arr-gold\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#b0893e\"/>\n    <\/marker>\n    <style>\n      .serif { font-family: \"Songti SC\", \"STSong\", \"Noto Serif SC\", serif; }\n      .sans { font-family: \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif; }\n      .place { font-size: 20px; fill: #2c261f; font-weight: 700; }\n      .place-r { font-size: 22px; fill: #c31b1b; font-weight: 700; }\n      .place-b { font-size: 19px; fill: #2b4c7e; font-weight: 700; }\n      .place-g { font-size: 19px; fill: #8a6017; font-weight: 700; }\n      .tag { font-size: 15px; fill: #6e675c; font-weight: 600; }\n      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }\n      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.38; }\n    <\/style>\n  <\/defs>\n  <rect width=\"960\" height=\"540\" fill=\"#f6f1e6\"/>\n  <!-- Subtle topographic contour lines -->\n  <path class=\"contour\" d=\"M-20,90 C160,60 280,140 480,100 C690,60 810,120 980,85\"/>\n  <path class=\"contour\" d=\"M-20,455 C190,415 340,490 560,445 C740,410 850,475 980,440\"/>\n  <path class=\"contour\" d=\"M120,-10 C150,150 90,340 160,550\" opacity=\"0.5\"/>\n  <path class=\"contour\" d=\"M780,-10 C750,160 830,360 760,550\" opacity=\"0.5\"/>\n\n  <!-- Three massive blue enemy waves pressing down from north -->\n  <g data-step=\"1\" data-anim=\"draw\">\n    <path d=\"M295,70 L390,235\" fill=\"none\" stroke=\"#2b4c7e\" stroke-width=\"11\" stroke-linecap=\"round\" pathLength=\"1\" marker-end=\"url(#arr-blue)\"/>\n    <path d=\"M480,58 L480,230\" fill=\"none\" stroke=\"#2b4c7e\" stroke-width=\"13\" stroke-linecap=\"round\" pathLength=\"1\" marker-end=\"url(#arr-blue)\"/>\n    <path d=\"M665,70 L570,235\" fill=\"none\" stroke=\"#2b4c7e\" stroke-width=\"11\" stroke-linecap=\"round\" pathLength=\"1\" marker-end=\"url(#arr-blue)\"/>\n  <\/g>\n  <text x=\"480\" y=\"46\" text-anchor=\"middle\" class=\"serif place-b\" font-size=\"24\">湘军三师 · 30,000+<\/text>\n\n  <!-- Thin resolute red arc bending under pressure -->\n  <path data-step=\"2\" data-anim=\"draw\" d=\"M250,275 Q480,355 710,275\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"9\" stroke-linecap=\"round\" pathLength=\"1\"/>\n  <text x=\"480\" y=\"352\" text-anchor=\"middle\" class=\"serif place-r\" font-size=\"24\" data-step=\"2\" data-anim=\"fade\">红一军团 · 不足 10,000<\/text>\n\n  <!-- Behind the line: central column crossing -->\n  <path data-step=\"3\" data-anim=\"draw\" d=\"M770,440 L190,440\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"4\" stroke-dasharray=\"10 6\" pathLength=\"1\" marker-end=\"url(#arr-red)\"/>\n  <text x=\"480\" y=\"478\" text-anchor=\"middle\" class=\"sans tag\" data-step=\"3\" data-anim=\"fade\">背后即中央机关渡江通道 · 退无可退<\/text>\n\n<\/svg>", "assets/svg/ep02_svg_10_34div_cutoff.svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 540\" width=\"960\" height=\"540\" class=\"v6-svg\">\n  <title>炸桥与红34师孤悬湘江东岸<\/title>\n  <defs>\n    <marker id=\"arr-red\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#c31b1b\"/>\n    <\/marker>\n    <marker id=\"arr-blue\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#2b4c7e\"/>\n    <\/marker>\n    <marker id=\"arr-gold\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#b0893e\"/>\n    <\/marker>\n    <style>\n      .serif { font-family: \"Songti SC\", \"STSong\", \"Noto Serif SC\", serif; }\n      .sans { font-family: \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif; }\n      .place { font-size: 20px; fill: #2c261f; font-weight: 700; }\n      .place-r { font-size: 22px; fill: #c31b1b; font-weight: 700; }\n      .place-b { font-size: 19px; fill: #2b4c7e; font-weight: 700; }\n      .place-g { font-size: 19px; fill: #8a6017; font-weight: 700; }\n      .tag { font-size: 15px; fill: #6e675c; font-weight: 600; }\n      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }\n      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.38; }\n    <\/style>\n  <\/defs>\n  <rect width=\"960\" height=\"540\" fill=\"#f6f1e6\"/>\n  <!-- Subtle topographic contour lines -->\n  <path class=\"contour\" d=\"M-20,90 C160,60 280,140 480,100 C690,60 810,120 980,85\"/>\n  <path class=\"contour\" d=\"M-20,455 C190,415 340,490 560,445 C740,410 850,475 980,440\"/>\n  <path class=\"contour\" d=\"M120,-10 C150,150 90,340 160,550\" opacity=\"0.5\"/>\n  <path class=\"contour\" d=\"M780,-10 C750,160 830,360 760,550\" opacity=\"0.5\"/>\n\n  <!-- Xiangjiang River -->\n  <path class=\"river\" d=\"M450,30 C445,190 435,350 420,510\" stroke-width=\"42\"/>\n  <text x=\"365\" y=\"75\" text-anchor=\"end\" class=\"serif place\">湘江西岸（主力已过）<\/text>\n  <text x=\"515\" y=\"75\" class=\"serif place-r\">湘江东岸<\/text>\n\n  <!-- Main force safely west -->\n  <path data-step=\"1\" data-anim=\"draw\" d=\"M385,270 L125,270\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"5.5\" stroke-dasharray=\"9 6\" pathLength=\"1\" marker-end=\"url(#arr-red)\"/>\n\n  <!-- Blown bridge X -->\n  <g data-step=\"1\" data-anim=\"fade\" transform=\"translate(438,270)\">\n    <path d=\"M-22,-22 L22,22 M22,-22 L-22,22\" stroke=\"#c31b1b\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n    <text x=\"0\" y=\"48\" text-anchor=\"middle\" class=\"sans place-r\">15:00 炸毁浮桥<\/text>\n  <\/g>\n\n  <!-- Red 34th Division encircled on east bank -->\n  <g data-step=\"2\" data-anim=\"fade\" transform=\"translate(690,275)\">\n    <circle r=\"44\" fill=\"rgba(195,27,27,0.18)\" stroke=\"#c31b1b\" stroke-width=\"3\"/>\n    <text x=\"0\" y=\"-4\" text-anchor=\"middle\" class=\"serif place-r\">红34师<\/text>\n    <text x=\"0\" y=\"22\" text-anchor=\"middle\" class=\"sans tag\">~6,000人<\/text>\n  <\/g>\n\n  <!-- Encircling blue arrows -->\n  <g data-step=\"3\" data-anim=\"draw\">\n    <path d=\"M690,115 L690,218\" fill=\"none\" stroke=\"#2b4c7e\" stroke-width=\"4.5\" pathLength=\"1\" marker-end=\"url(#arr-blue)\"/>\n    <path d=\"M855,275 L748,275\" fill=\"none\" stroke=\"#2b4c7e\" stroke-width=\"4.5\" pathLength=\"1\" marker-end=\"url(#arr-blue)\"/>\n    <path d=\"M690,435 L690,332\" fill=\"none\" stroke=\"#2b4c7e\" stroke-width=\"4.5\" pathLength=\"1\" marker-end=\"url(#arr-blue)\"/>\n  <\/g>\n\n<\/svg>", "assets/svg/ep02_svg_11_casualty_dotmatrix.svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 540\" width=\"960\" height=\"540\" class=\"v6-svg\">\n  <title>86,859至三万余兵力锐减点阵图<\/title>\n  <defs>\n    <marker id=\"arr-red\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#c31b1b\"/>\n    <\/marker>\n    <marker id=\"arr-blue\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#2b4c7e\"/>\n    <\/marker>\n    <marker id=\"arr-gold\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#b0893e\"/>\n    <\/marker>\n    <style>\n      .serif { font-family: \"Songti SC\", \"STSong\", \"Noto Serif SC\", serif; }\n      .sans { font-family: \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif; }\n      .place { font-size: 20px; fill: #2c261f; font-weight: 700; }\n      .place-r { font-size: 22px; fill: #c31b1b; font-weight: 700; }\n      .place-b { font-size: 19px; fill: #2b4c7e; font-weight: 700; }\n      .place-g { font-size: 19px; fill: #8a6017; font-weight: 700; }\n      .tag { font-size: 15px; fill: #6e675c; font-weight: 600; }\n      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }\n      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.38; }\n    <\/style>\n  <\/defs>\n  <rect width=\"960\" height=\"540\" fill=\"#f6f1e6\"/>\n  <!-- Subtle topographic contour lines -->\n  <path class=\"contour\" d=\"M-20,90 C160,60 280,140 480,100 C690,60 810,120 980,85\"/>\n  <path class=\"contour\" d=\"M-20,455 C190,415 340,490 560,445 C740,410 850,475 980,440\"/>\n  <path class=\"contour\" d=\"M120,-10 C150,150 90,340 160,550\" opacity=\"0.5\"/>\n  <path class=\"contour\" d=\"M780,-10 C750,160 830,360 760,550\" opacity=\"0.5\"/>\n\n  <text x=\"112\" y=\"102\" class=\"serif place\" font-size=\"26\">于都出发：86,859<\/text>\n  <text x=\"848\" y=\"102\" text-anchor=\"end\" class=\"serif place-r\" font-size=\"26\" data-step=\"2\" data-anim=\"fade\">湘江后：三万余<\/text>\n  <g id=\"dot-grid\">\n    <circle cx=\"122.0\" cy=\"185.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"159.8\" cy=\"185.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"197.6\" cy=\"185.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"235.4\" cy=\"185.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"273.2\" cy=\"185.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"311.0\" cy=\"185.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"348.8\" cy=\"185.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"386.6\" cy=\"185.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"424.4\" cy=\"185.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"462.2\" cy=\"185.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"500.0\" cy=\"185.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"537.8\" cy=\"185.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"575.6\" cy=\"185.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"613.4\" cy=\"185.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"651.2\" cy=\"185.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"689.0\" cy=\"185.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"726.8\" cy=\"185.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"764.6\" cy=\"185.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"802.4\" cy=\"185.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"840.2\" cy=\"185.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"122.0\" cy=\"233.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"159.8\" cy=\"233.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"197.6\" cy=\"233.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"235.4\" cy=\"233.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"273.2\" cy=\"233.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"311.0\" cy=\"233.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"348.8\" cy=\"233.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"386.6\" cy=\"233.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"424.4\" cy=\"233.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"462.2\" cy=\"233.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"500.0\" cy=\"233.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"537.8\" cy=\"233.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"575.6\" cy=\"233.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"613.4\" cy=\"233.0\" r=\"11\" fill=\"#c31b1b\"/><circle cx=\"651.2\" cy=\"233.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"35\" cx=\"689.0\" cy=\"233.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"36\" cx=\"726.8\" cy=\"233.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"37\" cx=\"764.6\" cy=\"233.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"38\" cx=\"802.4\" cy=\"233.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"39\" cx=\"840.2\" cy=\"233.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"40\" cx=\"122.0\" cy=\"281.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"41\" cx=\"159.8\" cy=\"281.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"42\" cx=\"197.6\" cy=\"281.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"43\" cx=\"235.4\" cy=\"281.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"44\" cx=\"273.2\" cy=\"281.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"45\" cx=\"311.0\" cy=\"281.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"46\" cx=\"348.8\" cy=\"281.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"47\" cx=\"386.6\" cy=\"281.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"48\" cx=\"424.4\" cy=\"281.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"49\" cx=\"462.2\" cy=\"281.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"50\" cx=\"500.0\" cy=\"281.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"51\" cx=\"537.8\" cy=\"281.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"52\" cx=\"575.6\" cy=\"281.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"53\" cx=\"613.4\" cy=\"281.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"54\" cx=\"651.2\" cy=\"281.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"55\" cx=\"689.0\" cy=\"281.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"56\" cx=\"726.8\" cy=\"281.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"57\" cx=\"764.6\" cy=\"281.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"58\" cx=\"802.4\" cy=\"281.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"59\" cx=\"840.2\" cy=\"281.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"60\" cx=\"122.0\" cy=\"329.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"61\" cx=\"159.8\" cy=\"329.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"62\" cx=\"197.6\" cy=\"329.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"63\" cx=\"235.4\" cy=\"329.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"64\" cx=\"273.2\" cy=\"329.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"65\" cx=\"311.0\" cy=\"329.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"66\" cx=\"348.8\" cy=\"329.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"67\" cx=\"386.6\" cy=\"329.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"68\" cx=\"424.4\" cy=\"329.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"69\" cx=\"462.2\" cy=\"329.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"70\" cx=\"500.0\" cy=\"329.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"71\" cx=\"537.8\" cy=\"329.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"72\" cx=\"575.6\" cy=\"329.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"73\" cx=\"613.4\" cy=\"329.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"74\" cx=\"651.2\" cy=\"329.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"75\" cx=\"689.0\" cy=\"329.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"76\" cx=\"726.8\" cy=\"329.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"77\" cx=\"764.6\" cy=\"329.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"78\" cx=\"802.4\" cy=\"329.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"79\" cx=\"840.2\" cy=\"329.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"80\" cx=\"122.0\" cy=\"377.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"81\" cx=\"159.8\" cy=\"377.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"82\" cx=\"197.6\" cy=\"377.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"83\" cx=\"235.4\" cy=\"377.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"84\" cx=\"273.2\" cy=\"377.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"85\" cx=\"311.0\" cy=\"377.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"86\" cx=\"348.8\" cy=\"377.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"87\" cx=\"386.6\" cy=\"377.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"88\" cx=\"424.4\" cy=\"377.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"89\" cx=\"462.2\" cy=\"377.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"90\" cx=\"500.0\" cy=\"377.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"91\" cx=\"537.8\" cy=\"377.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"92\" cx=\"575.6\" cy=\"377.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"93\" cx=\"613.4\" cy=\"377.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"94\" cx=\"651.2\" cy=\"377.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"95\" cx=\"689.0\" cy=\"377.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"96\" cx=\"726.8\" cy=\"377.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"97\" cx=\"764.6\" cy=\"377.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"98\" cx=\"802.4\" cy=\"377.0\" r=\"11\" fill=\"#c31b1b\"/><circle class=\"dot-lost\" data-idx=\"99\" cx=\"840.2\" cy=\"377.0\" r=\"11\" fill=\"#c31b1b\"/>\n  <\/g>\n  <text x=\"480\" y=\"458\" text-anchor=\"middle\" class=\"sans tag\" data-step=\"2\" data-anim=\"fade\">每一点 ≈ 870 名年轻红军 · 过半长眠湘江两岸<\/text>\n\n<\/svg>", "assets/svg/ep02_svg_12_turn_west_fork.svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 540\" width=\"960\" height=\"540\" class=\"v6-svg\">\n  <title>不去湘西、调头向西杀进贵州<\/title>\n  <defs>\n    <marker id=\"arr-red\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#c31b1b\"/>\n    <\/marker>\n    <marker id=\"arr-blue\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#2b4c7e\"/>\n    <\/marker>\n    <marker id=\"arr-gold\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 Z\" fill=\"#b0893e\"/>\n    <\/marker>\n    <style>\n      .serif { font-family: \"Songti SC\", \"STSong\", \"Noto Serif SC\", serif; }\n      .sans { font-family: \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif; }\n      .place { font-size: 20px; fill: #2c261f; font-weight: 700; }\n      .place-r { font-size: 22px; fill: #c31b1b; font-weight: 700; }\n      .place-b { font-size: 19px; fill: #2b4c7e; font-weight: 700; }\n      .place-g { font-size: 19px; fill: #8a6017; font-weight: 700; }\n      .tag { font-size: 15px; fill: #6e675c; font-weight: 600; }\n      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }\n      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.38; }\n    <\/style>\n  <\/defs>\n  <rect width=\"960\" height=\"540\" fill=\"#f6f1e6\"/>\n  <!-- Subtle topographic contour lines -->\n  <path class=\"contour\" d=\"M-20,90 C160,60 280,140 480,100 C690,60 810,120 980,85\"/>\n  <path class=\"contour\" d=\"M-20,455 C190,415 340,490 560,445 C740,410 850,475 980,440\"/>\n  <path class=\"contour\" d=\"M120,-10 C150,150 90,340 160,550\" opacity=\"0.5\"/>\n  <path class=\"contour\" d=\"M780,-10 C750,160 830,360 760,550\" opacity=\"0.5\"/>\n\n  <!-- Starting point: Xiang-Gui border -->\n  <circle cx=\"670\" cy=\"390\" r=\"10\" fill=\"#c31b1b\" stroke=\"#fbf7ef\" stroke-width=\"2.5\"/>\n  <text x=\"670\" y=\"428\" text-anchor=\"middle\" class=\"serif place\">湘桂边境（仅余三万）<\/text>\n\n  <!-- North path into Xiangxi pocket (with huge Red X) -->\n  <ellipse data-step=\"1\" data-anim=\"fade\" cx=\"650\" cy=\"135\" rx=\"145\" ry=\"72\" fill=\"rgba(43,76,126,0.14)\" stroke=\"#2b4c7e\" stroke-width=\"3\" stroke-dasharray=\"8 5\"/>\n  <text x=\"650\" y=\"142\" text-anchor=\"middle\" class=\"serif place-b\" font-size=\"24\" data-step=\"1\" data-anim=\"fade\">湘西 · 20万口袋<\/text>\n  <path data-step=\"1\" data-anim=\"draw\" d=\"M668,378 L654,218\" fill=\"none\" stroke=\"#8a7f70\" stroke-width=\"5\" stroke-dasharray=\"10 6\" pathLength=\"1\" marker-end=\"url(#arr-blue)\"/>\n  <g data-step=\"2\" data-anim=\"fade\" transform=\"translate(660,295)\">\n    <path d=\"M-24,-24 L24,24 M24,-24 L-24,24\" stroke=\"#c31b1b\" stroke-width=\"7.5\" stroke-linecap=\"round\"/>\n  <\/g>\n\n  <!-- West turn path into Guizhou -->\n  <path data-step=\"3\" data-anim=\"draw\" d=\"M656,386 C520,378 360,342 182,282\" fill=\"none\" stroke=\"#c31b1b\" stroke-width=\"8\" stroke-linecap=\"round\" pathLength=\"1\" marker-end=\"url(#arr-red)\"/>\n  <text x=\"200\" y=\"246\" text-anchor=\"middle\" class=\"serif place-r\" font-size=\"28\" data-step=\"3\" data-anim=\"fade\">调头向西 · 杀进贵州<\/text>\n\n<\/svg>"};
+
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, u) => a + (b - a) * u;
+const fmt = (t) => {
+  t = Math.max(0, t || 0);
+  const m = Math.floor(t / 60), s = Math.floor(t % 60);
+  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+};
+
+let speechRate = EP02_SCRIPT.timing_config.speech_rate || 4.3;
+let alignData = null;
+let hasAudio = false;
+let timeline = null;
+
+let playing = false;
+let seeking = false;
+let curTime = 0;
+let lastRaf = performance.now();
+let lastRenderClock = -999;
+
+const vo = document.getElementById('vo');
+const elBadge = document.getElementById('badge');
+const elClockPill = document.getElementById('clock-pill');
+const elStrip = document.getElementById('strip');
+const elSlotA = document.getElementById('lt-slot-a');
+const elSlotB = document.getElementById('lt-slot-b');
+const elJKicker = document.getElementById('j-kicker');
+const elJTitleTxt = document.getElementById('j-title-txt');
+const elJTitleUle = document.getElementById('j-title-ule');
+const elJBody = document.getElementById('j-body');
+const elJFootnote = document.getElementById('j-footnote');
+const elSub = document.getElementById('subtitles');
+const elSeek = document.getElementById('seek');
+const elTimeLab = document.getElementById('time-lab');
+const elPlay = document.getElementById('btn-play');
+const elGate = document.getElementById('start-gate');
+const elRate = document.getElementById('rate-slider');
+const elRateVal = document.getElementById('rate-val');
+const elChSel = document.getElementById('ch-select');
+
+let activeChapterId = '';
+let activePlateId = '';
+let activeSlotKey = 'a';
+
+function compileTimeline() {
+  const cfg = EP02_SCRIPT.timing_config;
+  const base = cfg.line_base_sec;
+  const gap = cfg.line_gap_sec;
+  const chGap = cfg.chapter_extra_gap_sec;
+  const linesOut = [];
+  const lineMap = {};
+  const platesOut = [];
+  const chMap = {};
+  EP02_SCRIPT.chapters.forEach(c => chMap[c.id] = c);
+
+  let cursor = 0.0;
+  let prevCh = null;
+
+  for (const p of EP02_SCRIPT.plates) {
+    if (!alignData && prevCh !== null && p.chapter_id !== prevCh) cursor += chGap;
+    prevCh = p.chapter_id;
+
+    let pStart = Infinity, pEnd = 0;
+    const pLines = [];
+
+    for (const ln of p.lines) {
+      let s, e;
+      if (alignData && alignData.lines && alignData.lines[ln.id]) {
+        s = Number(alignData.lines[ln.id].start);
+        e = Number(alignData.lines[ln.id].end);
+      } else {
+        s = cursor;
+        const dur = base + (ln.spoken_chars || 8) / speechRate;
+        e = s + dur;
+        cursor = e + gap;
+      }
+      const rec = { id: ln.id, text: ln.text, start: s, end: e, plate_id: p.id, chapter_id: p.chapter_id };
+      linesOut.push(rec);
+      lineMap[ln.id] = rec;
+      pLines.push(rec);
+      if (s < pStart) pStart = s;
+      if (e > pEnd) pEnd = e;
+    }
+
+    const jLines = p.journal.lines.map(jl => {
+      const lr = lineMap[jl.line_id] || pLines[0];
+      const dur = Math.max(0.5, lr.end - lr.start);
+      const fullTxt = lr.text || '';
+      const posIdx = jl.mark ? fullTxt.indexOf(jl.mark) : -1;
+      const frac = posIdx >= 0 ? clamp(posIdx / Math.max(1, fullTxt.length), 0.1, 0.72) : 0.30;
+      return {
+        ...jl,
+        at_sec: lr.start,
+        mark_at_sec: lr.start + dur * frac
+      };
+    });
+
+    const stepTimes = { 1: pStart + 0.25 };
+    (p.svg_triggers || []).forEach(tr => {
+      const lr = lineMap[tr.line_id] || pLines[0];
+      const dur = Math.max(0.5, lr.end - lr.start);
+      const idx = tr.phrase ? (lr.text || '').indexOf(tr.phrase) : -1;
+      const frac = idx >= 0 ? clamp(idx / Math.max(1, lr.text.length), 0.05, 0.75) : 0.25;
+      const tFire = lr.start + dur * frac;
+      if (stepTimes[tr.step] === undefined || tFire < stepTimes[tr.step]) {
+        stepTimes[tr.step] = tFire;
+      }
+    });
+
+    platesOut.push({
+      ...p,
+      start: pStart,
+      end: pEnd,
+      duration: Math.max(0.5, pEnd - pStart),
+      resolved_lines: pLines,
+      resolved_journal_lines: jLines,
+      step_times: stepTimes
+    });
+  }
+
+  const totalDur = (alignData && alignData.duration)
+    ? Number(alignData.duration)
+    : (platesOut.length ? platesOut[platesOut.length - 1].end + cfg.outro_hold_sec : 60);
+
+  elChSel.innerHTML = '';
+  EP02_SCRIPT.chapters.forEach(c => {
+    const firstP = platesOut.find(p => p.chapter_id === c.id);
+    const opt = document.createElement('option');
+    opt.value = firstP ? firstP.start.toFixed(2) : '0';
+    opt.textContent = `${c.name} (${c.plate_count}页)`;
+    opt.dataset.ch = c.id;
+    elChSel.appendChild(opt);
+  });
+
+  timeline = {
+    mode: alignData ? 'align' : 'estimate',
+    speechRate,
+    totalDuration: totalDur,
+    plates: platesOut,
+    lines: linesOut,
+    chMap
+  };
+
+  elClockPill.textContent = alignData
+    ? `时钟：Whisper 毫秒对齐 (${fmt(totalDur)})`
+    : `时钟：语速推演 ${speechRate.toFixed(1)} 字/秒 (${fmt(totalDur)})`;
+}
+
+function plateAt(t) {
+  const ps = timeline.plates;
+  for (let i = ps.length - 1; i >= 0; i--) {
+    if (t >= ps[i].start - 0.02) return ps[i];
+  }
+  return ps[0];
+}
+
+function lineAt(t) {
+  const ls = timeline.lines;
+  for (let i = ls.length - 1; i >= 0; i--) {
+    const s = ls[i];
+    if (t >= s.start - 0.04 && t <= s.end + 0.22) return s;
+  }
+  return null;
+}
+
+function syncChapterStrip(plate) {
+  if (plate.chapter_id !== activeChapterId) {
+    activeChapterId = plate.chapter_id;
+    const ch = timeline.chMap[activeChapterId];
+    elStrip.innerHTML = '';
+    ch.plate_ids.forEach(pid => {
+      const p = timeline.plates.find(x => x.id === pid);
+      const fig = document.createElement('figure');
+      fig.className = 'thumb' + (p.visual.type === 'photo_wiki' ? ' is-photo' : '');
+      fig.dataset.pid = pid;
+      const img = document.createElement('img');
+      img.src = p.visual.asset;
+      img.alt = p.thumb_label;
+      if (p.visual.fallback_asset) {
+        img.onerror = () => { img.onerror = null; img.src = p.visual.fallback_asset; };
+      }
+      const cap = document.createElement('figcaption');
+      cap.textContent = p.thumb_label;
+      fig.appendChild(img);
+      fig.appendChild(cap);
+      fig.addEventListener('click', () => seekTo(p.start + 0.05));
+      elStrip.appendChild(fig);
+    });
+    for (const opt of elChSel.options) {
+      if (opt.dataset.ch === activeChapterId) { elChSel.value = opt.value; break; }
+    }
+  }
+  elStrip.querySelectorAll('.thumb').forEach(el => {
+    el.classList.toggle('held', el.dataset.pid === plate.id);
+  });
+}
+
+function fillSlot(slotEl, plate) {
+  const v = plate.visual;
+  slotEl.innerHTML = '';
+  const wrap = document.createElement('div');
+  wrap.className = 'lt-media';
+
+  if (v.type === 'svg_route' && INLINE_SVGS[v.asset]) {
+    const host = document.createElement('div');
+    host.className = 'svg-host';
+    host.innerHTML = INLINE_SVGS[v.asset];
+    host.querySelectorAll('[data-anim="draw"], [data-anim="draw"] path').forEach(el => {
+      if (el.tagName.toLowerCase() === 'path') {
+        el.style.strokeDasharray = '1';
+        el.style.strokeDashoffset = '1';
+      }
+    });
+    wrap.appendChild(host);
+  } else {
+    const img = document.createElement('img');
+    img.className = 'lt-img' + (v.type === 'photo_wiki' ? ' wiki-photo' : '');
+    img.src = v.asset;
+    img.alt = plate.thumb_label;
+    if (v.fallback_asset) {
+      img.onerror = () => { img.onerror = null; img.src = v.fallback_asset; img.classList.remove('wiki-photo'); };
+    }
+    wrap.appendChild(img);
+  }
+
+  const badge = document.createElement('span');
+  badge.className = 'lt-badge';
+  badge.textContent = v.badge;
+  wrap.appendChild(badge);
+  slotEl.appendChild(wrap);
+}
+
+function buildJournalDOM(plate) {
+  elJKicker.textContent = plate.journal.kicker;
+  elJTitleTxt.textContent = plate.journal.title;
+  elJFootnote.textContent = plate.journal.footnote;
+  elJBody.innerHTML = '';
+
+  plate.resolved_journal_lines.forEach(jl => {
+    const p = document.createElement('p');
+    p.className = 'j-line';
+    p.dataset.jid = jl.id;
+    p.style.opacity = '0';
+
+    let decor = '';
+    if (jl.mark_type === 'hl') {
+      decor = '<span class="hl-bar"></span>';
+    } else if (jl.mark_type === 'circle') {
+      decor = '<svg class="circle-svg" viewBox="0 0 120 40" preserveAspectRatio="none"><ellipse cx="60" cy="20" rx="56" ry="17" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;"/></svg>';
+    } else if (jl.mark_type === 'wave') {
+      decor = '<svg class="wave-svg" viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M1,5 Q8,1 16,5 T31,5 T46,5 T61,5 T76,5 T91,5 T100,5" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;"/></svg>';
+    } else if (jl.mark_type === 'dunder') {
+      decor = '<svg class="dunder-svg" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0,3 L100,3" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;"/><path d="M0,7.5 L100,7.5" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;"/></svg>';
+    }
+
+    p.innerHTML = `${jl.before}<span class="mark is-${jl.mark_type}">${decor}<span class="mark-txt">${jl.mark}</span></span>${jl.after}`;
+    elJBody.appendChild(p);
+  });
+}
+
+function animateActivePlate(plate, slotEl, t) {
+  const u = clamp((t - plate.start) / plate.duration, 0, 1);
+
+  const img = slotEl.querySelector('img.lt-img');
+  if (img && plate.visual.motion) {
+    const m = plate.visual.motion;
+    const sc = lerp(m.from_scale, m.to_scale, u);
+    const tx = lerp(m.from_x, m.to_x, u) * 100;
+    img.style.transform = `scale(${sc.toFixed(4)}) translateX(${tx.toFixed(3)}%)`;
+  }
+
+  const svg = slotEl.querySelector('svg.v6-svg');
+  if (svg) {
+    const stepTimes = plate.step_times || {};
+    svg.querySelectorAll('[data-step]').forEach(el => {
+      const st = Number(el.getAttribute('data-step')) || 1;
+      const anim = el.getAttribute('data-anim') || 'fade';
+      const t0 = stepTimes[st] !== undefined ? stepTimes[st] : (plate.start + (st - 1) * (plate.duration / 3.2));
+      const p = clamp((t - t0) / 1.15, 0, 1);
+
+      if (anim === 'draw') {
+        const paths = el.tagName.toLowerCase() === 'path' ? [el] : Array.from(el.querySelectorAll('path'));
+        paths.forEach(pt => {
+          pt.style.strokeDasharray = '1';
+          pt.style.strokeDashoffset = String(1 - p);
+        });
+        el.style.opacity = p > 0.01 ? '1' : '0';
+      } else {
+        el.style.opacity = String(p);
+      }
+    });
+
+    const lostDots = svg.querySelectorAll('.dot-lost');
+    if (lostDots.length) {
+      const tDrop = stepTimes[2] !== undefined ? stepTimes[2] : (plate.start + plate.duration * 0.35);
+      const dropSpan = Math.max(1.8, plate.end - tDrop - 0.6);
+      const prog = clamp((t - tDrop) / dropSpan, 0, 1);
+      lostDots.forEach((dot, idx) => {
+        const thr = idx / lostDots.length;
+        const dim = clamp((prog - thr) * 8, 0, 1);
+        dot.style.opacity = String(lerp(1.0, 0.16, dim));
+        dot.setAttribute('fill', dim > 0.5 ? '#8e8577' : '#c31b1b');
+      });
+    }
+  }
+
+  const titleProg = clamp((t - plate.start) / 0.65, 0, 1);
+  elJTitleUle.style.strokeDasharray = '1';
+  elJTitleUle.style.strokeDashoffset = String(1 - titleProg);
+
+  plate.resolved_journal_lines.forEach(jl => {
+    const row = elJBody.querySelector(`.j-line[data-jid="${jl.id}"]`);
+    if (!row) return;
+    const pLine = clamp((t - jl.at_sec + 0.12) / 0.42, 0, 1);
+    row.style.opacity = String(pLine);
+    row.style.transform = `translateY(${((1 - pLine) * 8).toFixed(2)}px)`;
+
+    const pMark = clamp((t - jl.mark_at_sec) / 0.45, 0, 1);
+    if (jl.mark_type === 'hl') {
+      const bar = row.querySelector('.hl-bar');
+      if (bar) bar.style.transform = `scaleX(${pMark.toFixed(4)})`;
+    } else if (jl.mark_type === 'circle') {
+      const ell = row.querySelector('.circle-svg ellipse');
+      if (ell) ell.style.strokeDashoffset = String(1 - pMark);
+    } else if (jl.mark_type === 'wave') {
+      const pt = row.querySelector('.wave-svg path');
+      if (pt) pt.style.strokeDashoffset = String(1 - pMark);
+    } else if (jl.mark_type === 'dunder') {
+      const pts = row.querySelectorAll('.dunder-svg path');
+      if (pts[0]) pts[0].style.strokeDashoffset = String(1 - clamp(pMark * 1.3, 0, 1));
+      if (pts[1]) pts[1].style.strokeDashoffset = String(1 - clamp((pMark - 0.25) * 1.35, 0, 1));
+    }
+  });
+}
+
+function renderAt(t, forceInstant = false) {
+  t = clamp(t, 0, timeline.totalDuration);
+  const jump = forceInstant || Math.abs(t - lastRenderClock) > 0.65;
+  lastRenderClock = t;
+
+  const plate = plateAt(t);
+  const ch = timeline.chMap[plate.chapter_id];
+  elBadge.textContent = `血战湘江 · ${ch.name}（${plate.index_in_chapter + 1}/${ch.plate_count}）`;
+
+  syncChapterStrip(plate);
+
+  if (plate.id !== activePlateId) {
+    activePlateId = plate.id;
+    const nextKey = activeSlotKey === 'a' ? 'b' : 'a';
+    const nextSlot = nextKey === 'a' ? elSlotA : elSlotB;
+    const prevSlot = activeSlotKey === 'a' ? elSlotA : elSlotB;
+    activeSlotKey = nextKey;
+
+    fillSlot(nextSlot, plate);
+    nextSlot.classList.toggle('instant', jump);
+    prevSlot.classList.toggle('instant', jump);
+
+    if (jump) {
+      prevSlot.classList.remove('on', 'leaving');
+      nextSlot.classList.remove('leaving');
+      nextSlot.classList.add('on');
+    } else {
+      prevSlot.classList.remove('on');
+      prevSlot.classList.add('leaving');
+      void nextSlot.offsetWidth;
+      nextSlot.classList.remove('leaving');
+      nextSlot.classList.add('on');
+    }
+    buildJournalDOM(plate);
+  }
+
+  const curSlot = activeSlotKey === 'a' ? elSlotA : elSlotB;
+  animateActivePlate(plate, curSlot, t);
+
+  const spoken = lineAt(t);
+  elSub.innerHTML = spoken ? `<span>${spoken.text}</span>` : '';
+  elTimeLab.textContent = `${fmt(t)} / ${fmt(timeline.totalDuration)}`;
+  if (!seeking) elSeek.value = String(Math.round((t / timeline.totalDuration) * 1000));
+}
+
+function tick(now) {
+  const dt = Math.min(0.1, (now - lastRaf) / 1000);
+  lastRaf = now;
+  if (playing) {
+    if (hasAudio && !vo.paused) {
+      curTime = vo.currentTime || 0;
+      if (vo.ended || curTime >= timeline.totalDuration) {
+        pauseAll();
+        curTime = timeline.totalDuration;
+      }
+    } else {
+      curTime += dt;
+      if (curTime >= timeline.totalDuration) {
+        pauseAll();
+        curTime = timeline.totalDuration;
+      }
+    }
+    renderAt(curTime, false);
+  }
+  requestAnimationFrame(tick);
+}
+
+function playFrom(t) {
+  curTime = clamp(t, 0, timeline.totalDuration);
+  playing = true;
+  lastRaf = performance.now();
+  elPlay.textContent = '暂停';
+  elGate.style.display = 'none';
+  if (hasAudio) {
+    try { vo.currentTime = curTime; vo.play().catch(() => {}); } catch (e) {}
+  }
+  renderAt(curTime, true);
+}
+
+function pauseAll() {
+  playing = false;
+  elPlay.textContent = '播放';
+  if (hasAudio) { try { vo.pause(); } catch (e) {} }
+}
+
+function seekTo(t) {
+  curTime = clamp(t, 0, timeline.totalDuration);
+  if (hasAudio) { try { vo.currentTime = curTime; } catch (e) {} }
+  renderAt(curTime, true);
+}
+
+function setSpeechRate(rate) {
+  if (alignData) return;
+  speechRate = clamp(Number(rate) || 4.3, 3.0, 6.0);
+  alignData = null;
+  elRate.value = speechRate.toFixed(1);
+  elRateVal.textContent = `${speechRate.toFixed(1)}字/s`;
+  const ratio = timeline ? curTime / timeline.totalDuration : 0;
+  compileTimeline();
+  activePlateId = '';
+  curTime = ratio * timeline.totalDuration;
+  renderAt(curTime, true);
+}
+
+function loadAlignment(obj) {
+  alignData = obj;
+  compileTimeline();
+  activePlateId = '';
+  renderAt(curTime, true);
+}
+
+window.seek = seekTo;
+window.__paint = function (t) {
+  curTime = clamp(t, 0, timeline.totalDuration);
+  renderAt(curTime, true);
+};
+window.playFrom = playFrom;
+window.pauseAll = pauseAll;
+window.setSpeechRate = setSpeechRate;
+window.loadAlignment = loadAlignment;
+window.getTimelineSummary = () => ({
+  mode: timeline.mode,
+  speechRate: timeline.speechRate,
+  totalDuration: timeline.totalDuration,
+  plateCount: timeline.plates.length,
+  lineCount: timeline.lines.length
+});
+
+elGate.addEventListener('click', () => playFrom(0));
+elPlay.addEventListener('click', () => playing ? pauseAll() : playFrom(curTime >= timeline.totalDuration - 0.1 ? 0 : curTime));
+document.getElementById('btn-replay').addEventListener('click', () => playFrom(0));
+document.getElementById('btn-export').addEventListener('click', async (ev) => {
+  const btn = ev.currentTarget;
+  btn.disabled = true;
+  const old = btn.textContent;
+  btn.textContent = '导出中…';
+  try {
+    const r = await fetch('http://127.0.0.1:8766/export', { method: 'POST' });
+    const data = await r.json();
+    btn.textContent = data.already ? '导出中' : '已开始';
+    alert((data.already ? '已经在导出。' : '开始导出，大约要几十分钟。') + '\n完成后文件在：\n' + data.out);
+  } catch (e) {
+    btn.textContent = old;
+    alert('本机导出程序没开。请双击素材包里的「一键导出.command」。');
+  }
+  btn.disabled = false;
+});
+document.getElementById('btn-sub').addEventListener('click', (ev) => {
+  const off = elSub.classList.toggle('off');
+  ev.target.textContent = off ? '字幕关' : '字幕开';
+});
+elSeek.addEventListener('mousedown', () => { seeking = true; });
+elSeek.addEventListener('touchstart', () => { seeking = true; }, { passive: true });
+elSeek.addEventListener('input', () => seekTo((Number(elSeek.value) / 1000) * timeline.totalDuration));
+['mouseup', 'touchend', 'change'].forEach(ev => elSeek.addEventListener(ev, () => { seeking = false; }));
+elRate.addEventListener('input', () => setSpeechRate(elRate.value));
+elChSel.addEventListener('change', () => seekTo(Number(elChSel.value) + 0.05));
+
+document.getElementById('inp-align').addEventListener('change', (ev) => {
+  const file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      loadAlignment(JSON.parse(r.result));
+      alert('✅ 已切换到 Whisper 精确对齐时钟！');
+    } catch (err) {
+      alert('align.json 解析失败：' + err.message);
+    }
+  };
+  r.readAsText(file, 'utf-8');
+});
+
+document.getElementById('inp-audio').addEventListener('change', (ev) => {
+  const file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  vo.src = URL.createObjectURL(file);
+  hasAudio = true;
+  elClockPill.textContent += ' · 已挂载配音';
+});
+
+compileTimeline();
+vo.src = 'voice-ep02.mp3';
+hasAudio = true;
+loadAlignment({"source":"voice-ep02.mp3 clip boundaries (G11). whisper json kept at whisper_out/voice-ep02.json; automatic align drifted past the audio.","duration":538.104,"lines":{"L01":{"start":0.0,"end":8.161},"L02":{"start":8.441,"end":14.931},"L03":{"start":15.211,"end":18.484},"L04":{"start":18.764,"end":28.193},"L05":{"start":28.473,"end":36.1},"L06":{"start":36.38,"end":42.95},"L07":{"start":43.23,"end":53.229},"L08":{"start":53.509,"end":57.395},"L09":{"start":57.675,"end":64.176},"L10":{"start":64.456,"end":71.927},"L11":{"start":72.207,"end":78.025},"L12":{"start":78.305,"end":80.981},"L13":{"start":81.261,"end":90.705},"L14":{"start":90.985,"end":95.802},"L15":{"start":96.082,"end":102.748},"L16":{"start":103.028,"end":107.899},"L17":{"start":108.179,"end":116.039},"L18":{"start":116.319,"end":121.827},"L19":{"start":122.107,"end":133.391},"L20":{"start":133.671,"end":143.005},"L21":{"start":143.285,"end":150.944},"L22":{"start":151.224,"end":157.876},"L23":{"start":158.156,"end":166.407},"L24":{"start":166.687,"end":180.995},"L25":{"start":181.275,"end":193.739},"L26":{"start":194.019,"end":200.96},"L27":{"start":201.24,"end":209.063},"L28":{"start":209.343,"end":212.934},"L29":{"start":213.214,"end":220.724},"L30":{"start":221.004,"end":231.279},"L31":{"start":231.559,"end":234.793},"L32":{"start":235.073,"end":242.282},"L33":{"start":242.562,"end":252.805},"L34":{"start":253.085,"end":257.337},"L35":{"start":257.617,"end":262.474},"L36":{"start":262.754,"end":269.746},"L37":{"start":270.026,"end":272.88},"L38":{"start":273.16,"end":280.727},"L39":{"start":281.007,"end":295.119},"L40":{"start":295.399,"end":301.14},"L41":{"start":301.42,"end":311.793},"L42":{"start":312.073,"end":315.228},"L43":{"start":315.508,"end":325.141},"L44":{"start":325.421,"end":333.327},"L45":{"start":333.607,"end":338.444},"L46":{"start":338.724,"end":342.543},"L47":{"start":342.823,"end":351.618},"L48":{"start":351.898,"end":358.442},"L49":{"start":358.722,"end":361.69},"L50":{"start":361.97,"end":372.513},"L51":{"start":372.793,"end":383.593},"L52":{"start":383.873,"end":394.042},"L53":{"start":394.322,"end":401.598},"L54":{"start":401.878,"end":407.503},"L55":{"start":407.783,"end":413.602},"L56":{"start":413.882,"end":418.403},"L57":{"start":418.683,"end":428.042},"L58":{"start":428.322,"end":432.346},"L59":{"start":432.626,"end":437.947},"L60":{"start":438.227,"end":447.428},"L61":{"start":447.708,"end":450.938},"L62":{"start":451.218,"end":457.997},"L63":{"start":458.277,"end":460.553},"L64":{"start":460.833,"end":467.662},"L65":{"start":467.942,"end":476.676},"L66":{"start":476.956,"end":481.622},"L67":{"start":481.902,"end":488.925},"L68":{"start":489.205,"end":493.085},"L69":{"start":493.365,"end":501.822},"L70":{"start":502.102,"end":512.723},"L71":{"start":513.003,"end":518.123},"L72":{"start":518.403,"end":527.652},"L73":{"start":527.932,"end":538.105}}});
+renderAt(0, true);
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

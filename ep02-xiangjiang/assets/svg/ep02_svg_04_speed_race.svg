@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" class="v6-svg">
+  <title>生死赛跑：速度对比</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .place { font-size: 20px; fill: #2c261f; font-weight: 700; }
+      .place-r { font-size: 22px; fill: #c31b1b; font-weight: 700; }
+      .place-b { font-size: 19px; fill: #2b4c7e; font-weight: 700; }
+      .place-g { font-size: 19px; fill: #8a6017; font-weight: 700; }
+      .tag { font-size: 15px; fill: #6e675c; font-weight: 600; }
+      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }
+      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.38; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f6f1e6"/>
+  <!-- Subtle topographic contour lines -->
+  <path class="contour" d="M-20,90 C160,60 280,140 480,100 C690,60 810,120 980,85"/>
+  <path class="contour" d="M-20,455 C190,415 340,490 560,445 C740,410 850,475 980,440"/>
+  <path class="contour" d="M120,-10 C150,150 90,340 160,550" opacity="0.5"/>
+  <path class="contour" d="M780,-10 C750,160 830,360 760,550" opacity="0.5"/>
+
+  <!-- Finish line: Xiangjiang -->
+  <path class="river" d="M770,50 L770,490" stroke-width="38"/>
+  <line x1="770" y1="50" x2="770" y2="490" stroke="#2b4c7e" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <text x="770" y="42" text-anchor="middle" class="serif place-b">湘江渡口</text>
+
+  <!-- Track 1: Nationalist mobile armies (fast) -->
+  <line x1="110" y1="190" x2="770" y2="190" stroke="#d8ceb7" stroke-width="10" stroke-linecap="round"/>
+  <path data-step="1" data-anim="draw" d="M110,190 L750,190" fill="none" stroke="#2b4c7e" stroke-width="12" stroke-linecap="round" pathLength="1" marker-end="url(#arr-blue)"/>
+  <text x="110" y="156" class="serif place-b">追剿敌军 · 轻装公路</text>
+  <text x="720" y="156" text-anchor="end" class="sans place-b" data-step="2" data-anim="fade">抢先合围</text>
+
+  <!-- Track 2: Red Army heavy moving column (slow) -->
+  <line x1="110" y1="350" x2="770" y2="350" stroke="#d8ceb7" stroke-width="10" stroke-linecap="round"/>
+  <path data-step="1" data-anim="draw" d="M110,350 L440,350" fill="none" stroke="#c31b1b" stroke-width="12" stroke-linecap="round" pathLength="1" marker-end="url(#arr-red)"/>
+  <text x="110" y="316" class="serif place-r">大搬家纵队 · 10–20km/日</text>
+
+  <!-- Lost time gap indicator -->
+  <g data-step="2" data-anim="fade">
+    <line x1="465" y1="350" x2="748" y2="350" stroke="#c31b1b" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <text x="606" y="395" text-anchor="middle" class="serif place-r">时间差被拖光</text>
+  </g>
+
+</svg>

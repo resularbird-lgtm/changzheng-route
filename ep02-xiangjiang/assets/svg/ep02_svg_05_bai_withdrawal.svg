@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" class="v6-svg">
+  <title>白崇禧南撤空出60里湘江渡口</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .place { font-size: 20px; fill: #2c261f; font-weight: 700; }
+      .place-r { font-size: 22px; fill: #c31b1b; font-weight: 700; }
+      .place-b { font-size: 19px; fill: #2b4c7e; font-weight: 700; }
+      .place-g { font-size: 19px; fill: #8a6017; font-weight: 700; }
+      .tag { font-size: 15px; fill: #6e675c; font-weight: 600; }
+      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }
+      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.38; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f6f1e6"/>
+  <!-- Subtle topographic contour lines -->
+  <path class="contour" d="M-20,90 C160,60 280,140 480,100 C690,60 810,120 980,85"/>
+  <path class="contour" d="M-20,455 C190,415 340,490 560,445 C740,410 850,475 980,440"/>
+  <path class="contour" d="M120,-10 C150,150 90,340 160,550" opacity="0.5"/>
+  <path class="contour" d="M780,-10 C750,160 830,360 760,550" opacity="0.5"/>
+
+  <!-- Xiangjiang River -->
+  <path class="river" d="M510,36 C495,180 465,345 430,505" stroke-width="34"/>
+  <!-- Key points -->
+  <circle cx="504" cy="128" r="7" fill="#2c261f"/><text x="526" y="135" class="serif place">全州</text>
+  <circle cx="484" cy="242" r="8" fill="#c31b1b"/><text x="458" y="248" text-anchor="end" class="serif place-r">屏山渡</text>
+  <circle cx="462" cy="348" r="9" fill="#c31b1b"/><text x="436" y="354" text-anchor="end" class="serif place-r">界首</text>
+  <circle cx="605" cy="378" r="7" fill="#8a6017"/><text x="625" y="384" class="serif place-g">灌阳</text>
+
+  <!-- Open 60-li corridor highlight -->
+  <rect data-step="2" data-anim="fade" x="432" y="220" width="84" height="150" rx="14" fill="rgba(195,27,27,0.14)" stroke="#c31b1b" stroke-width="2.5" stroke-dasharray="7 4"/>
+  <text x="335" y="302" text-anchor="end" class="serif place-r" data-step="2" data-anim="fade">60华里空渡口</text>
+
+  <!-- Bai Chongxi Guangxi army pulling south -->
+  <g data-step="1" data-anim="draw">
+    <path d="M515,158 C535,235 555,340 572,465" fill="none" stroke="#b0893e" stroke-width="5" stroke-dasharray="10 6" pathLength="1" marker-end="url(#arr-gold)"/>
+    <path d="M598,392 L620,478" fill="none" stroke="#b0893e" stroke-width="4.5" stroke-dasharray="10 6" pathLength="1" marker-end="url(#arr-gold)"/>
+  </g>
+  <text x="660" y="458" class="serif place-g" data-step="1" data-anim="fade">11.21 桂军南撤</text>
+
+  <!-- Red vanguard seizing crossing -->
+  <path data-step="3" data-anim="draw" d="M775,280 C665,285 570,295 478,298" fill="none" stroke="#c31b1b" stroke-width="6" pathLength="1" marker-end="url(#arr-red)"/>
+  <text x="775" y="254" text-anchor="middle" class="sans place-r" data-step="3" data-anim="fade">11.27 抢占渡口</text>
+
+</svg>

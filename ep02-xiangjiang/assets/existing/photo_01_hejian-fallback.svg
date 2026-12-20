@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" class="v6-svg">
+  <title>湖南军阀 · 何键（追剿军总司令）</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .place { font-size: 20px; fill: #2c261f; font-weight: 700; }
+      .place-r { font-size: 22px; fill: #c31b1b; font-weight: 700; }
+      .place-b { font-size: 19px; fill: #2b4c7e; font-weight: 700; }
+      .place-g { font-size: 19px; fill: #8a6017; font-weight: 700; }
+      .tag { font-size: 15px; fill: #6e675c; font-weight: 600; }
+      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }
+      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.38; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f6f1e6"/>
+  <!-- Subtle topographic contour lines -->
+  <path class="contour" d="M-20,90 C160,60 280,140 480,100 C690,60 810,120 980,85"/>
+  <path class="contour" d="M-20,455 C190,415 340,490 560,445 C740,410 850,475 980,440"/>
+  <path class="contour" d="M120,-10 C150,150 90,340 160,550" opacity="0.5"/>
+  <path class="contour" d="M780,-10 C750,160 830,360 760,550" opacity="0.5"/>
+
+  <rect x="76" y="76" width="808" height="388" rx="8" fill="#fbf7ef" stroke="#c8bc9f" stroke-width="1.8" stroke-dasharray="8 5"/>
+  <text x="480" y="156" text-anchor="middle" class="sans tag" letter-spacing="2">WIKIMEDIA COMMONS · 历史档案照</text>
+  <text x="480" y="222" text-anchor="middle" class="serif place" font-size="30">湖南军阀 · 何键（追剿军总司令）</text>
+  <text x="480" y="274" text-anchor="middle" class="sans" font-size="18" fill="#3a332c">蒋介石急电何键统筹湘军、桂军与中央军，在湘西布下二十万大口袋</text>
+  <text x="480" y="328" text-anchor="middle" class="sans tag">File:He_Jian.jpg（公有领域）</text>
+  <rect x="235" y="366" width="490" height="46" rx="6" fill="#f2dfd9" stroke="#c31b1b" stroke-width="1.4"/>
+  <text x="480" y="396" text-anchor="middle" class="sans" font-size="15" font-weight="700" fill="#8a2a22">运行 bash scripts/download_wiki_photos.sh 一键拉取真实史料原图</text>
+
+</svg>

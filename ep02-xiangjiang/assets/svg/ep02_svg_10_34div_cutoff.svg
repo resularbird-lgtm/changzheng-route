@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" class="v6-svg">
+  <title>炸桥与红34师孤悬湘江东岸</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .place { font-size: 20px; fill: #2c261f; font-weight: 700; }
+      .place-r { font-size: 22px; fill: #c31b1b; font-weight: 700; }
+      .place-b { font-size: 19px; fill: #2b4c7e; font-weight: 700; }
+      .place-g { font-size: 19px; fill: #8a6017; font-weight: 700; }
+      .tag { font-size: 15px; fill: #6e675c; font-weight: 600; }
+      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }
+      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.38; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f6f1e6"/>
+  <!-- Subtle topographic contour lines -->
+  <path class="contour" d="M-20,90 C160,60 280,140 480,100 C690,60 810,120 980,85"/>
+  <path class="contour" d="M-20,455 C190,415 340,490 560,445 C740,410 850,475 980,440"/>
+  <path class="contour" d="M120,-10 C150,150 90,340 160,550" opacity="0.5"/>
+  <path class="contour" d="M780,-10 C750,160 830,360 760,550" opacity="0.5"/>
+
+  <!-- Xiangjiang River -->
+  <path class="river" d="M450,30 C445,190 435,350 420,510" stroke-width="42"/>
+  <text x="365" y="75" text-anchor="end" class="serif place">湘江西岸（主力已过）</text>
+  <text x="515" y="75" class="serif place-r">湘江东岸</text>
+
+  <!-- Main force safely west -->
+  <path data-step="1" data-anim="draw" d="M385,270 L125,270" fill="none" stroke="#c31b1b" stroke-width="5.5" stroke-dasharray="9 6" pathLength="1" marker-end="url(#arr-red)"/>
+
+  <!-- Blown bridge X -->
+  <g data-step="1" data-anim="fade" transform="translate(438,270)">
+    <path d="M-22,-22 L22,22 M22,-22 L-22,22" stroke="#c31b1b" stroke-width="7" stroke-linecap="round"/>
+    <text x="0" y="48" text-anchor="middle" class="sans place-r">15:00 炸毁浮桥</text>
+  </g>
+
+  <!-- Red 34th Division encircled on east bank -->
+  <g data-step="2" data-anim="fade" transform="translate(690,275)">
+    <circle r="44" fill="rgba(195,27,27,0.18)" stroke="#c31b1b" stroke-width="3"/>
+    <text x="0" y="-4" text-anchor="middle" class="serif place-r">红34师</text>
+    <text x="0" y="22" text-anchor="middle" class="sans tag">~6,000人</text>
+  </g>
+
+  <!-- Encircling blue arrows -->
+  <g data-step="3" data-anim="draw">
+    <path d="M690,115 L690,218" fill="none" stroke="#2b4c7e" stroke-width="4.5" pathLength="1" marker-end="url(#arr-blue)"/>
+    <path d="M855,275 L748,275" fill="none" stroke="#2b4c7e" stroke-width="4.5" pathLength="1" marker-end="url(#arr-blue)"/>
+    <path d="M690,435 L690,332" fill="none" stroke="#2b4c7e" stroke-width="4.5" pathLength="1" marker-end="url(#arr-blue)"/>
+  </g>
+
+</svg>

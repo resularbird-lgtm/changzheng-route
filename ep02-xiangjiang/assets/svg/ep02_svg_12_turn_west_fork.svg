@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" class="v6-svg">
+  <title>不去湘西、调头向西杀进贵州</title>
+  <defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c31b1b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2b4c7e"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b0893e"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; }
+      .sans { font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .place { font-size: 20px; fill: #2c261f; font-weight: 700; }
+      .place-r { font-size: 22px; fill: #c31b1b; font-weight: 700; }
+      .place-b { font-size: 19px; fill: #2b4c7e; font-weight: 700; }
+      .place-g { font-size: 19px; fill: #8a6017; font-weight: 700; }
+      .tag { font-size: 15px; fill: #6e675c; font-weight: 600; }
+      .contour { fill: none; stroke: #dfd4be; stroke-width: 1.2; }
+      .river { fill: none; stroke: #6f8b99; stroke-linecap: round; opacity: 0.38; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f6f1e6"/>
+  <!-- Subtle topographic contour lines -->
+  <path class="contour" d="M-20,90 C160,60 280,140 480,100 C690,60 810,120 980,85"/>
+  <path class="contour" d="M-20,455 C190,415 340,490 560,445 C740,410 850,475 980,440"/>
+  <path class="contour" d="M120,-10 C150,150 90,340 160,550" opacity="0.5"/>
+  <path class="contour" d="M780,-10 C750,160 830,360 760,550" opacity="0.5"/>
+
+  <!-- Starting point: Xiang-Gui border -->
+  <circle cx="670" cy="390" r="10" fill="#c31b1b" stroke="#fbf7ef" stroke-width="2.5"/>
+  <text x="670" y="428" text-anchor="middle" class="serif place">湘桂边境（仅余三万）</text>
+
+  <!-- North path into Xiangxi pocket (with huge Red X) -->
+  <ellipse data-step="1" data-anim="fade" cx="650" cy="135" rx="145" ry="72" fill="rgba(43,76,126,0.14)" stroke="#2b4c7e" stroke-width="3" stroke-dasharray="8 5"/>
+  <text x="650" y="142" text-anchor="middle" class="serif place-b" font-size="24" data-step="1" data-anim="fade">湘西 · 20万口袋</text>
+  <path data-step="1" data-anim="draw" d="M668,378 L654,218" fill="none" stroke="#8a7f70" stroke-width="5" stroke-dasharray="10 6" pathLength="1" marker-end="url(#arr-blue)"/>
+  <g data-step="2" data-anim="fade" transform="translate(660,295)">
+    <path d="M-24,-24 L24,24 M24,-24 L-24,24" stroke="#c31b1b" stroke-width="7.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- West turn path into Guizhou -->
+  <path data-step="3" data-anim="draw" d="M656,386 C520,378 360,342 182,282" fill="none" stroke="#c31b1b" stroke-width="8" stroke-linecap="round" pathLength="1" marker-end="url(#arr-red)"/>
+  <text x="200" y="246" text-anchor="middle" class="serif place-r" font-size="28" data-step="3" data-anim="fade">调头向西 · 杀进贵州</text>
+
+</svg>
